@@ -307,7 +307,12 @@ window.addEventListener("mousemove", e => {
     })();
 
     
+const isTouchDevice =
+    window.matchMedia("(pointer: coarse)").matches;
 
+if (!isTouchDevice) {
+    requestAnimationFrame(updateTextPosition);
+}
 
 
 
