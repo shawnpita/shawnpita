@@ -550,3 +550,95 @@ document.addEventListener("DOMContentLoaded", () => {
 
       items.forEach(i => observer.observe(i));
     })();
+
+
+     /* ── Carousel Navigation ── */
+
+        let activeIndexMDDR = 0;
+        const slidesMDDR = document.getElementsByTagName("article");
+
+        const handleLeftClickMDDR = () => {
+            const nextIndex = activeIndexMDDR - 1 >= 0 ? activeIndexMDDR - 1 : slidesMDDR.length - 1;
+            const currentSlide = document.querySelector(`[data-index="${activeIndexMDDR}"]`);
+            const nextSlide = document.querySelector(`[data-index="${nextIndex}"]`);
+
+            currentSlide.dataset.status = "after";
+            nextSlide.dataset.status = "becoming-active-from-before";
+
+            setTimeout(() => {
+                nextSlide.dataset.status = "active";
+                activeIndexMDDR = nextIndex;
+            }, 50);
+        };
+
+        const handleRightClickMDDR = () => {
+            const nextIndex = activeIndexMDDR + 1 <= slidesMDDR.length - 1 ? activeIndexMDDR + 1 : 0;
+            const currentSlide = document.querySelector(`[data-index="${activeIndexMDDR}"]`);
+            const nextSlide = document.querySelector(`[data-index="${nextIndex}"]`);
+
+            currentSlide.dataset.status = "before";
+            nextSlide.dataset.status = "becoming-active-from-after";
+
+            setTimeout(() => {
+                nextSlide.dataset.status = "active";
+                activeIndexMDDR = nextIndex;
+            }, 50);
+        };
+
+        /* ── Mobile Nav Toggle ── */
+
+        const navMDDR = document.querySelector("nav");
+
+        const handleNavToggleMDDR = () => {
+            navMDDR.dataset.transitionable = "true";
+            navMDDR.dataset.toggled = navMDDR.dataset.toggled === "true" ? "false" : "true";
+        };
+
+        window.matchMedia("(max-width: 800px)").onchange = (e) => {
+            navMDDR.dataset.transitionable = "false";
+            navMDDR.dataset.toggled = "false";
+        };
+
+        /* ── Intersection Observer: smooth entrance ── */
+
+        const wrapperMDDR = document.getElementById("carouselWrapper-MDDR");
+
+        const observerMDDR = new IntersectionObserver(
+            (entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        wrapperMDDR.classList.add("visible-MDDR");
+                        observerMDDR.unobserve(wrapperMDDR);
+                    }
+                });
+            }, {
+                threshold: 0.15,
+                rootMargin: "0px 0px -40px 0px"
+            }
+        );
+
+        if (wrapperMDDR.getBoundingClientRect().top < window.innerHeight * 0.85) {
+            wrapperMDDR.classList.add("visible-MDDR");
+        } else {
+            observerMDDR.observe(wrapperMDDR);
+        }
+
+        let resizeTimerMDDR;
+        window.addEventListener("resize", () => {
+            clearTimeout(resizeTimerMDDR);
+            resizeTimerMDDR = setTimeout(() => {
+                if (!wrapperMDDR.classList.contains("visible-MDDR")) {
+                    const rect = wrapperMDDR.getBoundingClientRect();
+                    if (rect.top < window.innerHeight * 0.85) {
+                        wrapperMDDR.classList.add("visible-MDDR");
+                        observerMDDR.unobserve(wrapperMDDR);
+                    }
+                }
+            }, 200);
+        });
+
+        /* ── Keyboard navigation ── */
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "ArrowLeft") handleLeftClickMDDR();
+            if (e.key === "ArrowRight") handleRightClickMDDR();
+        });
