@@ -1284,6 +1284,129 @@ header .footer-wave {
 }
 
 
+
+
+
+
+/* =========================================
+   MOBILE RESPONSIVENESS — HERO
+   Desktop remains untouched
+========================================= */
+
+@media screen and (max-width: 768px) {
+
+    /* Prevent horizontal page overflow */
+    html,
+    body {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: hidden;
+    }
+
+    body {
+        margin: 0;
+    }
+
+    /* HERO */
+    .hero {
+        width: 100%;
+        max-width: 100%;
+        overflow: hidden;
+        position: relative;
+    }
+
+    /* Background image */
+    .hero-image {
+        width: 110%;
+        max-width: none;
+        height: 100%;
+        left: -5%;
+        top: -5%;
+        clip-path: none;
+    }
+
+    /* Floating elements stay inside the hero */
+    .parallax-layer,
+    .floating-shape {
+        pointer-events: none;
+    }
+
+    /* HERO CONTENT */
+    .hero-content {
+        left: 16px;
+        right: 16px;
+        bottom: 15%;
+
+        width: auto;
+        max-width: calc(100% - 32px);
+
+        box-sizing: border-box;
+        align-items: flex-start;
+    }
+
+    /* WAVE HEADING */
+    .wave-container {
+        max-width: 100%;
+        width: fit-content;
+    }
+
+    .wave-header {
+        max-width: 100%;
+    }
+
+    .wave-header h1,
+    .wave-header span.copy {
+        font-size: clamp(2.4rem, 10vw, 4rem);
+        max-width: 100%;
+        white-space: nowrap;
+    }
+
+    /* DESCRIPTION */
+    .fade-text3 {
+        max-width: 100%;
+        width: 100%;
+
+        font-size: clamp(0.95rem, 3.8vw, 1.1rem);
+
+        padding-bottom: 3rem;
+        box-sizing: border-box;
+        line-height: 1.5;
+    }
+
+    /* BUTTON */
+    .magnetic-btn {
+        max-width: 100%;
+        font-size: clamp(15px, 4vw, 18px);
+    }
+
+}
+
+
+/* =========================================
+   SMALLER PHONES
+========================================= */
+
+@media screen and (max-width: 400px) {
+
+    .hero-content {
+        left: 14px;
+        right: 14px;
+        bottom: 12%;
+    }
+
+    .wave-header h1,
+    .wave-header span.copy {
+        font-size: clamp(2.2rem, 10vw, 2.5rem);
+    }
+
+    .fade-text3 {
+        font-size: 0.95rem;
+        padding-bottom: 2rem;
+    }
+
+}
+
+
 /* =========================================
    TOP
    ========================================= */
@@ -1447,6 +1570,72 @@ header .footer-wave {
 
 
 
+
+
+
+
+
+
+
+
+
+/* =========================================
+   MOBILE RESPONSIVENESS
+   Desktop styles remain unchanged.
+   ========================================= */
+
+@media (max-width: 600px) {
+
+    .parental-label {
+        /* Fit inside the available screen width */
+        width: min(450px, calc(100vw - 32px));
+        max-width: 450px;
+
+        /* Preserve the original label proportions */
+        height: auto;
+        aspect-ratio: 450 / 260;
+
+        /* Remove the fixed horizontal offset */
+        margin-left: auto;
+        margin-right: auto;
+
+        box-sizing: border-box;
+    }
+
+    /* TOP SECTION */
+    .parental-label .label-top {
+        height: 30.77%;
+        flex: 0 0 30.77%;
+    }
+
+    .parental-label .label-top-text {
+        font-size: clamp(25px, 10.5vw, 50px);
+        letter-spacing: clamp(8px, 4vw, 20px);
+        transform: translateX(clamp(4px, 2vw, 10px));
+    }
+
+    /* MIDDLE SECTION */
+    .parental-label .label-middle {
+        height: 38.46%;
+        flex: 0 0 38.46%;
+    }
+
+    .parental-label .label-middle-text {
+        font-size: clamp(38px, 16.5vw, 80px);
+        letter-spacing: clamp(1px, 0.4vw, 2px);
+    }
+
+    /* BOTTOM SECTION */
+    .parental-label .label-bottom {
+        height: 30.77%;
+        flex: 0 0 30.77%;
+    }
+
+    .parental-label .label-bottom-text {
+        font-size: clamp(16px, 7vw, 40px);
+        letter-spacing: clamp(3px, 1.8vw, 10px);
+    }
+}
 
 
 
@@ -3131,6 +3320,10 @@ border-radius: 0 500px 500px 0;
             color: var(--highlight-color-MDDR);
         }
 
+
+
+
+
         /* ── Carousel Wrapper (entrance animation target) ── */
         .carousel-wrapper-MDDR {
             opacity: 0;
@@ -3153,32 +3346,7 @@ border-radius: 0 500px 500px 0;
 
         
 
-        /* ── Navigation ── */
-        nav {
-            display: flex;
-            width: 100%;
-            border-bottom: 1px solid var(--border-color-MDDR);
-            flex-shrink: 0;
-            background-color: var(--background-color-MDDR);
-            position: relative;
-            z-index: 10;
-            backdrop-filter: blur(2px);
-        }
-
-        nav .nav-section-MDDR {
-            padding: 2rem 2rem;
-            display: flex;
-            gap: 1rem;
-            border-left: 1px solid var(--border-color-MDDR);
-            align-items: center;
-            justify-content: center;
-        }
-
-        #nav-mobile-section-MDDR {
-            display: flex;
-            flex-basis: calc(100% * (2 / 3));
-            z-index: 2;
-        }
+        
 
         /* ── Creative Badge (replaces menu toggle) ── */
         #creative-badge-MDDR {
@@ -3411,6 +3579,9 @@ border-radius: 0 500px 500px 0;
             transform: scale(1.03);
         }
 
+
+
+
         /* ── Main Carousel ── */
         main {
             flex-grow: 1;
@@ -3600,18 +3771,7 @@ border-radius: 0 500px 500px 0;
             display: inline;
         }
 
-        /* ── Scrollbar ── */
-        ::-webkit-scrollbar {
-            width: 4px;
-        }
-        ::-webkit-scrollbar-track {
-            background: var(--background-color-MDDR);
-        }
-        ::-webkit-scrollbar-thumb {
-            background: var(--highlight-color-MDDR);
-            border-radius: 4px;
-        }
-
+        
         /* ── Responsive ── */
         @media(max-width:1200px) {
             #nav-mobile-section-MDDR {
@@ -3834,3 +3994,239 @@ border-radius: 0 500px 500px 0;
                 font-size: 0.9rem;
             }
         }
+
+
+/* =====================================================
+   MDDR CAROUSEL — MOBILE LAYOUT FIX
+   Desktop design remains unchanged
+===================================================== */
+
+@media screen and (max-width: 800px) {
+
+    /* Main carousel wrapper */
+    #carouselWrapper-MDDR {
+        position: relative;
+        isolation: isolate;
+        z-index: 0;
+
+        display: flex;
+        flex-direction: column;
+
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+        min-height: 0;
+
+        box-sizing: border-box;
+
+        /* Proper separation from the previous section */
+        margin: 3rem auto 4rem;
+        padding: 0 12px;
+
+        overflow: visible;
+        flex-shrink: 0;
+    }
+
+
+    /* Carousel viewport */
+    #carouselWrapper-MDDR > main {
+        position: relative;
+
+        width: 100%;
+        max-width: 100%;
+
+        height: clamp(680px, 86svh, 820px);
+        min-height: 680px;
+
+        flex: 0 0 auto;
+
+        overflow: hidden;
+        box-sizing: border-box;
+    }
+
+
+    /* Each slide */
+    #carouselWrapper-MDDR main > article {
+        position: absolute;
+
+        top: 0;
+        left: 0;
+
+        width: 100%;
+        height: 100%;
+
+        min-width: 0;
+        box-sizing: border-box;
+
+        /* FOUR rows for FOUR slide sections */
+        display: grid;
+
+        grid-template-columns: minmax(0, 1fr);
+
+        grid-template-rows:
+            minmax(220px, 38%)
+            minmax(95px, auto)
+            minmax(180px, 1fr)
+            64px;
+
+        overflow: hidden;
+    }
+
+
+    /* Reset slide sections */
+    #carouselWrapper-MDDR main > article > .article-section-MDDR {
+        width: 100%;
+        height: auto;
+        min-width: 0;
+        min-height: 0;
+        box-sizing: border-box;
+    }
+
+
+    /* Image */
+    #carouselWrapper-MDDR .article-image-section-MDDR {
+        grid-column: 1;
+        grid-row: 1;
+
+        min-height: 0;
+        background-position: center;
+        background-size: cover;
+    }
+
+
+    /* Title */
+    #carouselWrapper-MDDR .article-title-section-MDDR {
+        grid-column: 1;
+        grid-row: 2;
+
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+
+        padding: 1rem 1.2rem;
+
+        min-width: 0;
+        overflow: hidden;
+    }
+
+    #carouselWrapper-MDDR .article-title-section-MDDR > h2 {
+        flex: 1 1 auto;
+        min-width: 0;
+
+        font-size: clamp(1.15rem, 4.9vw, 1.8rem);
+        line-height: 1.2;
+
+        overflow-wrap: anywhere;
+        margin: 0;
+    }
+
+    #carouselWrapper-MDDR .article-title-section-MDDR > i {
+        flex-shrink: 0;
+        margin-left: 12px;
+        font-size: 1.7rem;
+    }
+
+
+    /* Description */
+    #carouselWrapper-MDDR .article-description-section-MDDR {
+        grid-column: 1;
+        grid-row: 3;
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        padding: 1.2rem;
+
+        min-height: 0;
+        overflow-y: auto;
+        box-sizing: border-box;
+
+        border-left: none;
+    }
+
+    #carouselWrapper-MDDR .article-description-section-MDDR > p {
+        width: 100%;
+        max-width: 100%;
+
+        margin: 0;
+
+        font-size: clamp(0.9rem, 3.5vw, 1rem);
+        line-height: 1.65;
+
+        overflow-wrap: break-word;
+    }
+
+
+    /* Previous / Next controls */
+    #carouselWrapper-MDDR .article-nav-section-MDDR {
+        grid-column: 1;
+        grid-row: 4;
+
+        display: flex;
+        width: 100%;
+        height: 64px;
+
+        border-left: none;
+        border-top: 1px solid var(--border-color-MDDR);
+    }
+
+    #carouselWrapper-MDDR .article-nav-section-MDDR
+    .article-nav-button-MDDR {
+        flex: 1 1 50%;
+        min-width: 0;
+        height: 100%;
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        font-size: 1.8rem;
+    }
+
+
+    /* Keep slide transitions inside the carousel */
+    #carouselWrapper-MDDR main > article[data-status="active"],
+    #carouselWrapper-MDDR main > article[data-status="before"],
+    #carouselWrapper-MDDR main > article[data-status="after"] {
+        max-width: 100%;
+    }
+
+}
+
+
+/* =====================================================
+   VERY SMALL PHONES
+===================================================== */
+
+@media screen and (max-width: 380px) {
+
+    #carouselWrapper-MDDR {
+        padding-left: 8px;
+        padding-right: 8px;
+        margin-top: 2rem;
+    }
+
+    #carouselWrapper-MDDR > main {
+        height: 700px;
+        min-height: 700px;
+    }
+
+    #carouselWrapper-MDDR main > article {
+        grid-template-rows:
+            minmax(200px, 36%)
+            minmax(100px, auto)
+            minmax(190px, 1fr)
+            60px;
+    }
+
+    #carouselWrapper-MDDR .article-title-section-MDDR {
+        padding: 0.9rem 1rem;
+    }
+
+    #carouselWrapper-MDDR .article-title-section-MDDR > h2 {
+        font-size: 1.1rem;
+    }
+
+}
+
