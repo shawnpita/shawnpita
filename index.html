@@ -28,9 +28,7 @@
 <div id="wipe-effect"></div>
 
 
-<!-- CUSTOM CURSOR -->
-<div class="cursor-dot"></div>
-<div class="cursor-ring"></div>
+
 
 <!-- NAVBAR -->
 <nav class="navbar">
@@ -335,137 +333,150 @@
 
 
 
-  <div class="carousel-wrapper-MDDR" id="carouselWrapper-MDDR">
-        <!-- ─── NAV ─── -->
-        <nav data-toggled="false" data-transitionable="false">
-            <div id="nav-logo-section-MDDR" class="nav-section-MDDR">
-                <a href="#">
-                    <i class="fa-solid fa-code"></i>
-                    <span class="logo-text-MDDR">Code<span>Studio</span></span>
-                </a>
+  
+<div class="carousel-wrapper-MDDR" id="carouselWrapper-MDDR">
+
+    <!-- CAROUSEL -->
+    <main aria-label="Our services">
+
+        <!-- SLIDE 1: SOFTWARE DEVELOPMENT -->
+        <article data-index="0" data-status="active">
+
+            <div class="article-image-section-MDDR article-section-MDDR"></div>
+
+            <div class="article-description-section-MDDR article-section-MDDR">
+                <p>
+                    Turning ideas into functional digital products.
+                    We develop custom websites, web applications,
+                    business systems, APIs and powerful software
+                    solutions built around your needs.
+                </p>
             </div>
 
-            <div id="nav-mobile-section-MDDR">
-                <div id="nav-link-section-MDDR" class="nav-section-MDDR">
-                    <a href="#">Studio</a>
-                    <a href="#">Work</a>
-                    <a href="#">Insights</a>
-                </div>
-                <div id="nav-social-section-MDDR" class="nav-section-MDDR">
-                    <a href="#"><i class="fa-brands fa-twitter"></i></a>
-                    <a href="#"><i class="fa-brands fa-github"></i></a>
-                    <a href="#"><i class="fa-brands fa-codepen"></i></a>
-                </div>
-                <div id="nav-contact-section-MDDR" class="nav-section-MDDR">
-                    <a href="#">Let's Talk</a>
-                </div>
+            <div class="article-title-section-MDDR article-section-MDDR">
+                <h2>Software Development</h2>
+                <i class="fa-solid fa-plus"></i>
             </div>
 
-            <!-- ✨ Creative Badge – replaces the old menu toggle -->
-            <button id="creative-badge-MDDR" type="button" onclick="handleNavToggleMDDR()">
-                <span class="badge-icon-MDDR">✦</span>
-                <span class="badge-text-MDDR">Creative</span>
-                <span class="badge-dot-MDDR"></span>
-            </button>
-        </nav>
+            <div class="article-nav-section-MDDR article-section-MDDR">
+                <button class="article-nav-button-MDDR" type="button"
+                    onclick="handleLeftClickMDDR()" aria-label="Previous service">
+                    <i class="fa-solid fa-arrow-left-long"></i>
+                </button>
 
-        <!-- ─── CAROUSEL ─── -->
-        <main>
-            <!-- Slide 1 -->
-            <article data-index="0" data-status="active">
-                <div class="article-image-section-MDDR article-section-MDDR"></div>
-                <div class="article-description-section-MDDR article-section-MDDR">
-                    <p>
-                        Creative coding meets design thinking. We craft web apps, mobile experiences, and
-                        interactive animations that inspire.
-                        <a class="source-link-MDDR" href="https://www.youtube.com/@ShawnpitaStudio" target="_blank" rel="noopener noreferrer">Explore our process</a>
-                        <span class="yt-link-MDDR"><i class="fa-brands fa-youtube"></i></span>
-                    </p>
-                </div>
-                <div class="article-title-section-MDDR article-section-MDDR">
-                    <h2>Crafting Digital Magic</h2>
-                    <i class="fa-solid fa-plus"></i>
-                </div>
-                <div class="article-nav-section-MDDR article-section-MDDR">
-                    <button class="article-nav-button-MDDR" type="button" onclick="handleLeftClickMDDR()">
-                       <i class="fa-solid fa-arrow-left-long"></i>
-                    </button>
-                    <button class="article-nav-button-MDDR" type="button" onclick="handleRightClickMDDR()">
-                       <i class="fa-solid fa-arrow-right-long"></i>
-                    </button>
-                </div>
-            </article>
+                <button class="article-nav-button-MDDR" type="button"
+                    onclick="handleRightClickMDDR()" aria-label="Next service">
+                    <i class="fa-solid fa-arrow-right-long"></i>
+                </button>
+            </div>
 
-            <!-- Slide 2 -->
-            <article data-index="1" data-status="inactive">
-                <div class="article-image-section-MDDR article-section-MDDR"></div>
-                <div class="article-description-section-MDDR article-section-MDDR">
-                    <p>
-                        From concept to code, we bring ideas to life. Our work spans responsive web, native apps,
-                        and immersive digital experiences that users love.
-                    </p>
-                </div>
-                <div class="article-title-section-MDDR article-section-MDDR">
-                    <h2>Web &amp; Mobile Innovation</h2>
-                    <i class="fa-solid fa-plus"></i>
-                </div>
-                <div class="article-nav-section-MDDR article-section-MDDR">
-                    <button class="article-nav-button-MDDR" type="button" onclick="handleLeftClickMDDR()">
-                        <i class="fa-solid fa-arrow-left-long"></i>
-                    </button>
-                    <button class="article-nav-button-MDDR" type="button" onclick="handleRightClickMDDR()">
-                       <i class="fa-solid fa-arrow-right-long"></i>
-                    </button>
-                </div>
-            </article>
+        </article>
 
-            <!-- Slide 3 -->
-            <article data-index="2" data-status="inactive">
-                <div class="article-image-section-MDDR article-section-MDDR"></div>
-                <div class="article-description-section-MDDR article-section-MDDR">
-                    <p>
-                        Bringing interfaces to life with fluid motion and delightful interactions.
-                        Every pixel tells a story of creative passion and technical precision.
-                    </p>
-                </div>
-                <div class="article-title-section-MDDR article-section-MDDR">
-                    <h2>Motion &amp; Animation Lab</h2>
-                    <i class="fa-solid fa-plus"></i>
-                </div>
-                <div class="article-nav-section-MDDR article-section-MDDR">
-                    <button class="article-nav-button-MDDR" type="button" onclick="handleLeftClickMDDR()">
-                       <i class="fa-solid fa-arrow-left-long"></i>
-                    </button>
-                    <button class="article-nav-button-MDDR" type="button" onclick="handleRightClickMDDR()">
-                       <i class="fa-solid fa-arrow-right-long"></i>
-                    </button>
-                </div>
-            </article>
 
-            <!-- Slide 4 -->
-            <article data-index="3" data-status="inactive">
-                <div class="article-image-section-MDDR article-section-MDDR"></div>
-                <div class="article-description-section-MDDR article-section-MDDR">
-                    <p>
-                        Exploring the intersection of technology and art. Creative programming that
-                        transforms bold ideas into interactive, memorable digital realities.
-                    </p>
-                </div>
-                <div class="article-title-section-MDDR article-section-MDDR">
-                    <h2>Digital Artistry</h2>
-                    <i class="fa-solid fa-plus"></i>
-                </div>
-                <div class="article-nav-section-MDDR article-section-MDDR">
-                    <button class="article-nav-button-MDDR" type="button" onclick="handleLeftClickMDDR()">
-                       <i class="fa-solid fa-arrow-left-long"></i>
-                    </button>
-                    <button class="article-nav-button-MDDR" type="button" onclick="handleRightClickMDDR()">
-                      <i class="fa-solid fa-arrow-right-long"></i>
-                    </button>
-                </div>
-            </article>
-        </main>
-    </div>
+        <!-- SLIDE 2: MOBILE DEVELOPMENT -->
+        <article data-index="1" data-status="inactive">
+
+            <div class="article-image-section-MDDR article-section-MDDR"></div>
+
+            <div class="article-description-section-MDDR article-section-MDDR">
+                <p>
+                    Creating seamless digital experiences across devices.
+                    From native mobile applications and progressive
+                    web apps to e-commerce platforms and interactive
+                    digital products, we build technology that works.
+                </p>
+            </div>
+
+            <div class="article-title-section-MDDR article-section-MDDR">
+                <h2>Mobile Apps &amp; Digital Products</h2>
+                <i class="fa-solid fa-plus"></i>
+            </div>
+
+            <div class="article-nav-section-MDDR article-section-MDDR">
+                <button class="article-nav-button-MDDR" type="button"
+                    onclick="handleLeftClickMDDR()" aria-label="Previous service">
+                    <i class="fa-solid fa-arrow-left-long"></i>
+                </button>
+
+                <button class="article-nav-button-MDDR" type="button"
+                    onclick="handleRightClickMDDR()" aria-label="Next service">
+                    <i class="fa-solid fa-arrow-right-long"></i>
+                </button>
+            </div>
+
+        </article>
+
+
+        <!-- SLIDE 3: VIDEO EDITING -->
+        <article data-index="2" data-status="inactive">
+
+            <div class="article-image-section-MDDR article-section-MDDR"></div>
+
+            <div class="article-description-section-MDDR article-section-MDDR">
+                <p>
+                    Bringing stories to life through visual creativity.
+                    We create engaging video content, promotional
+                    videos, social media reels, motion graphics,
+                    cinematic edits and digital storytelling experiences.
+                </p>
+            </div>
+
+            <div class="article-title-section-MDDR article-section-MDDR">
+                <h2>Video Editing &amp; Motion Design</h2>
+                <i class="fa-solid fa-plus"></i>
+            </div>
+
+            <div class="article-nav-section-MDDR article-section-MDDR">
+                <button class="article-nav-button-MDDR" type="button"
+                    onclick="handleLeftClickMDDR()" aria-label="Previous service">
+                    <i class="fa-solid fa-arrow-left-long"></i>
+                </button>
+
+                <button class="article-nav-button-MDDR" type="button"
+                    onclick="handleRightClickMDDR()" aria-label="Next service">
+                    <i class="fa-solid fa-arrow-right-long"></i>
+                </button>
+            </div>
+
+        </article>
+
+
+        <!-- SLIDE 4: ACCOUNT MANAGEMENT -->
+        <article data-index="3" data-status="inactive">
+
+            <div class="article-image-section-MDDR article-section-MDDR"></div>
+
+            <div class="article-description-section-MDDR article-section-MDDR">
+                <p>
+                    Building and managing meaningful digital presence.
+                    We handle social media accounts, content planning,
+                    publishing, community engagement, brand consistency
+                    and performance analytics to help businesses grow.
+                </p>
+            </div>
+
+            <div class="article-title-section-MDDR article-section-MDDR">
+                <h2>Social Media &amp; Account Management</h2>
+                <i class="fa-solid fa-plus"></i>
+            </div>
+
+            <div class="article-nav-section-MDDR article-section-MDDR">
+                <button class="article-nav-button-MDDR" type="button"
+                    onclick="handleLeftClickMDDR()" aria-label="Previous service">
+                    <i class="fa-solid fa-arrow-left-long"></i>
+                </button>
+
+                <button class="article-nav-button-MDDR" type="button"
+                    onclick="handleRightClickMDDR()" aria-label="Next service">
+                    <i class="fa-solid fa-arrow-right-long"></i>
+                </button>
+            </div>
+
+        </article>
+
+    </main>
+
+</div>
 
 
 
@@ -754,57 +765,5 @@
 
 <script src="script.js"></script>
 
-
-
-
-
-
-
-
-<script>
-
-const character = document.querySelector(".character-wrap");
-
-let currentScroll = 0;
-let targetScroll = 0;
-
-window.addEventListener("scroll", () => {
-
-    targetScroll = window.scrollY;
-
-});
-
-
-function animateCharacter() {
-
-    /* Smooth scrolling value */
-    currentScroll +=
-        (targetScroll - currentScroll) * 0.06;
-
-
-    /*
-        How far the model moves downward.
-
-        0px  = starting position
-        350px = maximum movement
-    */
-
-    const movement = Math.min(
-        currentScroll * 0.22,
-        350
-    );
-
-
-    character.style.transform =
-        `translate3d(0, ${movement}px, 0)`;
-
-
-    requestAnimationFrame(animateCharacter);
-
-}
-
-animateCharacter();
-
-</script>
 </body>
 </html>
