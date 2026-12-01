@@ -1584,22 +1584,26 @@ header .footer-wave {
    Desktop styles remain unchanged.
    ========================================= */
 
+/* =========================================
+   COMPACT MOBILE PARENTAL LABEL
+   Original structure and proportions preserved
+========================================= */
+
 @media (max-width: 600px) {
 
     .parental-label {
-        /* Fit inside the available screen width */
-        width: min(450px, calc(100vw - 32px));
-        max-width: 450px;
+        width: min(350px, calc(100vw - 48px));
+        max-width: 200px;
 
-        /* Preserve the original label proportions */
         height: auto;
         aspect-ratio: 450 / 260;
 
-        /* Remove the fixed horizontal offset */
         margin-left: auto;
         margin-right: auto;
+        margin-top: 1rem;
 
         box-sizing: border-box;
+        flex-shrink: 0;
     }
 
     /* TOP SECTION */
@@ -1609,9 +1613,9 @@ header .footer-wave {
     }
 
     .parental-label .label-top-text {
-        font-size: clamp(25px, 10.5vw, 50px);
-        letter-spacing: clamp(8px, 4vw, 20px);
-        transform: translateX(clamp(4px, 2vw, 10px));
+        font-size: clamp(12px, 9vw, 20px);
+        letter-spacing: clamp(5px, 3vw, 13px);
+        transform: translateX(clamp(3px, 1.8vw, 8px));
     }
 
     /* MIDDLE SECTION */
@@ -1621,8 +1625,8 @@ header .footer-wave {
     }
 
     .parental-label .label-middle-text {
-        font-size: clamp(38px, 16.5vw, 80px);
-        letter-spacing: clamp(1px, 0.4vw, 2px);
+        font-size: clamp(30px, 24vw, 58px);
+        letter-spacing: clamp(1px, 0.35vw, 2px);
     }
 
     /* BOTTOM SECTION */
@@ -1632,10 +1636,37 @@ header .footer-wave {
     }
 
     .parental-label .label-bottom-text {
-        font-size: clamp(16px, 7vw, 40px);
-        letter-spacing: clamp(3px, 1.8vw, 10px);
+        font-size: clamp(14px, 5.5vw, 28px);
+        letter-spacing: clamp(2px, 1.2vw, 7px);
+        transform: scaleX(0.6) scaleY(1.4);
     }
+
 }
+
+
+/* EXTRA SMALL PHONES */
+@media (max-width: 360px) {
+
+    .parental-label {
+        width: calc(100vw - 52px);
+    }
+
+    .parental-label .label-top-text {
+        font-size: 24px;
+        letter-spacing: 7px;
+    }
+
+    .parental-label .label-middle-text {
+        font-size: 42px;
+    }
+
+    .parental-label .label-bottom-text {
+        font-size: 16px;
+        letter-spacing: 3px;
+    }
+
+}
+
 
 
 
@@ -3216,12 +3247,18 @@ border-radius: 0 500px 500px 0;
         padding: 50px 24px 70px;
         border-radius: 32px;
       }
+
+      .nova-block {
+        max-width: 85%;
+      }
+
       .nova-grid {
         grid-template-columns: 1fr;
         gap: 18px;
       }
       .nova-card {
         min-height: 280px;
+        max-width: 80%;
         padding: 28px 24px 32px;
       }
       .nova-description {
@@ -3321,6 +3358,13 @@ border-radius: 0 500px 500px 0;
         }
 
 
+
+
+
+
+
+
+        
 
 
 
