@@ -116,10 +116,10 @@
 /* From Uiverse.io by MuhammadHasann */
 .contact-btn {
   position: relative;
-  padding: 6px 10px; /* Increased from 15px 45px */
+  padding: 4px 7px; /* Increased from 15px 45px */
   background: #5b2a2a39;
-  font-size: 22px; /* Increased from 17px */
-  font-weight: 600; /* Increased from 500 */
+  font-size: 20px; /* Increased from 17px */
+  font-weight: 500; /* Increased from 500 */
   color: #fbf2d9;
   cursor: pointer;
   border: 2px solid #3a2920; /* Increased from 1px */
@@ -158,7 +158,7 @@
   position: absolute;
   top: 0;
   right: 0;
-  width: 35px; /* Increased from 25px */
+  width: 27px; /* Increased from 25px */
   transform-origin: 0 0;
   transform: rotate(10deg);
   transition: all 0.5s ease-in-out;
@@ -214,7 +214,7 @@
   position: absolute;
   top: 0;
   left: 0;
-  width: 26px; /* Increased from 18px */
+  width: 24px; /* Increased from 18px */
   transform-origin: 50% 0;
   transform: rotate(-5deg);
   transition: all 1s ease-in-out;
@@ -250,7 +250,7 @@
     width: 100%;
     height: 110vh;
     position: relative;
-    overflow: hidden;
+    
 }
 
 .hero-image {
@@ -546,7 +546,7 @@
 .magnetic-btn {
  background: #fbca1f;
   font-family: inherit;
-  padding: 0.6em 1.3em;
+  padding: 0.5em 1.0em;
   font-weight: 900;
   font-size: 18px;
   border: 3px solid black;
