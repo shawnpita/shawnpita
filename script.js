@@ -1,7 +1,7 @@
 /*------------------------------------------------
   CINEMATIC SHAWNPITA INTRO
 ------------------------------------------------*/
-window.addEventListener("load", () => {
+document.addEventListener("DOMContentLoaded", () => {
 
     const tl = gsap.timeline({ defaults: { ease: "power3.out" }});
     const icon = document.querySelector(".intro-icon");
@@ -62,6 +62,74 @@ window.addEventListener("load", () => {
 });
 
 
+
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    const overlay = document.getElementById("intro-overlay");
+    const wipe = document.getElementById("wipe-effect");
+
+    if (!overlay) return;
+
+    // Failsafe: never leave visitors stuck on the intro.
+    const failsafe = setTimeout(() => {
+        overlay.remove();
+        wipe?.remove();
+    }, 7000);
+
+    if (typeof gsap === "undefined") {
+        overlay.remove();
+        wipe?.remove();
+        clearTimeout(failsafe);
+        return;
+    }
+
+    const tl = gsap.timeline({
+        defaults: { ease: "power3.out" },
+        onComplete: () => {
+            clearTimeout(failsafe);
+            overlay.remove();
+            wipe?.remove();
+        }
+    });
+
+    const icon = document.querySelector(".intro-icon");
+    const letters = document.querySelectorAll(".intro-title span");
+
+    tl.to(icon, {
+        opacity: 1,
+        scale: 1,
+        duration: 0.8,
+        ease: "back.out(1.7)"
+    })
+
+    .to(letters, {
+        opacity: 1,
+        y: 0,
+        stagger: 0.06,
+        duration: 0.5
+    }, "-=0.4")
+
+    .to(icon, {
+        scale: 1.06,
+        duration: 0.5,
+        yoyo: true,
+        repeat: 1
+    }, "-=0.3")
+
+    .to(wipe, {
+        opacity: 0,
+        scale: 25,
+        duration: 1,
+        ease: "power4.inOut"
+    })
+
+    .to(overlay, {
+        opacity: 0,
+        duration: 0.6
+    }, "-=0.6");
+
+});
 
 
 
