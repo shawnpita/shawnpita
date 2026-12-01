@@ -528,7 +528,7 @@
       opacity: 1;
       animation: fadeUp 1.8s ease forwards;
       max-width: 400px;
-      font-family: sans-serif;
+      font-family: "Inter", sans-serif;
       font-size: 1.2rem;
       padding-bottom: 10rem;
       font-weight: 600;
@@ -567,6 +567,33 @@
   box-shadow: 0.05em 0.05em;
 }
 
+
+
+
+
+
+/* CHECK OUT BUTTON FIX */
+.magnetic-btn,
+.magnetic-btn:visited {
+    background: #fbca1f;
+    color: #000;
+    font-family: "Inter", sans-serif;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.magnetic-btn:focus {
+    outline: none;
+    background: #fbca1f;
+}
+
+.magnetic-btn:focus-visible {
+    outline: 2px solid #fbca1f;
+    outline-offset: 4px;
+}
+
+.magnetic-btn:active {
+    background: #fbca1f;
+}
 
 
 
@@ -634,6 +661,18 @@
     color: white;
     padding: 100px 60px;
 }
+
+
+
+
+
+
+
+
+
+
+
+
 
 /*----------------------------------------------
  FOOTER
