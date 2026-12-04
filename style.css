@@ -250,7 +250,7 @@
     width: 100%;
     height: 110vh;
     position: relative;
-    
+    overflow: hidden;
 }
 
 .hero-image {
@@ -2043,6 +2043,7 @@ header .footer-wave {
 
     .book-inside .overlay-content h2 {
       font-size: 1.8rem;
+      color: #fff;
       margin-bottom: 6px;
       font-weight: 600;
       text-shadow: 0 4px 12px rgba(0,0,0,0.5);
@@ -2050,6 +2051,7 @@ header .footer-wave {
 
     .book-inside .overlay-content p {
       font-size: 1rem;
+      color: #fff;
       opacity: 0.9;
       margin-bottom: 18px;
       text-shadow: 0 2px 8px rgba(0,0,0,0.6);
@@ -2092,12 +2094,14 @@ header .footer-wave {
     .book-main .overlay-content h1 {
       font-size: 2rem;
       font-weight: 700;
+      color: #fff;
       margin-bottom: 5px;
       text-shadow: 0 4px 15px rgba(0,0,0,0.6);
     }
 
     .book-main .overlay-content p {
       font-size: 1rem;
+      color: #fff;
       opacity: 0.9;
       margin-bottom: 18px;
       text-shadow: 0 2px 10px rgba(0,0,0,0.7);
@@ -2148,6 +2152,7 @@ header .footer-wave {
     .book-cover h1 {
       font-size: 2.3rem;
       font-weight: 700;
+      color: #ffffffc1;
       margin-bottom: 10px;
       text-shadow: 0 5px 20px rgba(0,0,0,0.4);
       position: relative;
@@ -2156,6 +2161,7 @@ header .footer-wave {
 
     .book-cover p {
       font-size: 1.2rem;
+      color: #d5d599;
       opacity: 0.9;
       text-shadow: 0 5px 20px rgba(0,0,0,0.4);
       position: relative;
@@ -2181,7 +2187,7 @@ header .footer-wave {
 
     /* Glowing button */
     .glow-btn {
-      background: rgba(255, 0, 0, 0.646);
+      background: rgba(66, 38, 31, 0.573);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border: 1px solid rgba(255, 255, 255, 0.45);
@@ -2260,12 +2266,14 @@ header .footer-wave {
     .phone-overlay h2 {
       font-size: 1.8rem;
       font-weight: 600;
+      color: white;
       margin-bottom: 5px;
       text-shadow: 0 4px 12px black;
     }
 
     .phone-overlay p {
       font-size: 0.95rem;
+      color: rgb(255, 253, 211);
       opacity: 0.9;
       margin-bottom: 16px;
       text-shadow: 0 2px 8px black;
@@ -3297,7 +3305,7 @@ border-radius: 0 500px 500px 0;
       }
       .nova-card {
         min-height: 280px;
-        max-width: 80%;
+        max-width: 70%;
         padding: 28px 24px 32px;
       }
       .nova-description {
@@ -3364,12 +3372,12 @@ border-radius: 0 500px 500px 0;
         :root {
             --background-color-MDDR: rgba(255, 255, 255, 0.064);
             --border-color-MDDR: rgba(255, 255, 255, 0.08);
-            --highlight-color-MDDR: rgb(255, 254, 254);
+            --highlight-color-MDDR: rgb(0, 0, 0);
             --highlight-glow-MDDR: rgba(169, 194, 87, 0.87);
             --yt-color-MDDR: rgb(229, 57, 53);
             --text-muted-MDDR: rgba(8, 8, 8, 0.5);
             --text-white-MDDR: #060000;
-            --gradient-primary-MDDR: linear-gradient(135deg, #1d1403, #b39ddb);
+            --gradient-primary-MDDR: linear-gradient(135deg, #ffffff, #d6d300);
             --gradient-glow-MDDR: radial-gradient(circle at 50% 50%, rgba(126, 87, 194, 0.15), transparent 70%);
             
         }
@@ -3430,237 +3438,6 @@ border-radius: 0 500px 500px 0;
         
 
         
-
-        /* ── Creative Badge (replaces menu toggle) ── */
-        #creative-badge-MDDR {
-            display: flex;
-            align-items: center;
-            gap: 0.6rem;
-            background: var(--gradient-primary-MDDR);
-            padding:10px;
-            margin-top: 35px;
-            height: 40px;
-            border-radius: 50px;
-            font-size: 0.85rem;
-            font-weight: 600;
-            letter-spacing: 0.04em;
-            color: #fff;
-            cursor: pointer;
-            border: none;
-            outline: none;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-            box-shadow: 0 0 20px rgba(126, 87, 194, 0.2);
-            position: relative;
-            overflow: hidden;
-            white-space: nowrap;
-            font-family: "Rubik", sans-serif;
-            z-index: 3;
-        }
-
-        #creative-badge-MDDR::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            border-radius: 100px;
-            background: linear-gradient(135deg, transparent 40%, rgba(255, 255, 255, 0.2) 50%, transparent 60%);
-            background-size: 200% 100%;
-            animation: shimmer-MDDR 3s infinite linear;
-        }
-
-        @keyframes shimmer-MDDR {
-            0% {
-                background-position: -200% 0;
-            }
-            100% {
-                background-position: 200% 0;
-            }
-        }
-
-        #creative-badge-MDDR:hover {
-            transform: scale(1.05);
-            box-shadow: 0 0 40px rgba(126, 87, 194, 0.45);
-        }
-
-        #creative-badge-MDDR:active {
-            transform: scale(0.95);
-        }
-
-        #creative-badge-MDDR .badge-icon-MDDR {
-            font-size: 1rem;
-            position: relative;
-            z-index: 1;
-            animation: pulse-star-MDDR 2s ease-in-out infinite;
-        }
-
-        @keyframes pulse-star-MDDR {
-            0%,
-            100% {
-                transform: scale(1) rotate(0deg);
-            }
-            50% {
-                transform: scale(1.2) rotate(15deg);
-            }
-        }
-
-        #creative-badge-MDDR .badge-text-MDDR {
-            position: relative;
-            z-index: 1;
-        }
-
-        #creative-badge-MDDR .badge-dot-MDDR {
-            display: inline-block;
-            width: 6px;
-            height: 6px;
-            border-radius: 50%;
-            background: rgba(255, 255, 255, 0.7);
-            position: relative;
-            z-index: 1;
-            animation: dot-pulse-MDDR 1.6s ease-in-out infinite;
-        }
-
-        @keyframes dot-pulse-MDDR {
-            0%,
-            100% {
-                opacity: 0.4;
-                transform: scale(0.8);
-            }
-            50% {
-                opacity: 1;
-                transform: scale(1.2);
-            }
-        }
-
-        /* Hide the old toggle button */
-        #nav-toggle-button-MDDR {
-            display: none !important;
-        }
-
-        #nav-logo-section-MDDR {
-            flex-basis: calc(100% / 3);
-            justify-content: flex-start;
-        }
-
-        #nav-logo-section-MDDR>a {
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-            font-weight: 700;
-            font-size: 1.2rem;
-            letter-spacing: 0.02em;
-            color: var(--text-white-MDDR);
-            transition: color 0.25s ease;
-        }
-
-        #nav-logo-section-MDDR>a:hover {
-            color: var(--highlight-color-MDDR);
-        }
-
-        #nav-logo-section-MDDR>a>i {
-            font-size: 2.2rem;
-            background: var(--gradient-primary-MDDR);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            transition: transform 0.3s ease;
-        }
-
-        #nav-logo-section-MDDR>a:hover>i {
-            transform: rotate(-8deg) scale(1.05);
-        }
-
-        #nav-logo-section-MDDR .logo-text-MDDR {
-            -webkit-text-fill-color: var(--text-white-MDDR);
-            font-weight: 700;
-        }
-        #nav-logo-section-MDDR .logo-text-MDDR span {
-            color: var(--highlight-color-MDDR);
-            -webkit-text-fill-color: var(--highlight-color-MDDR);
-        }
-
-        #nav-link-section-MDDR {
-            flex-basis: 50%;
-            gap: 4rem;
-        }
-
-        #nav-link-section-MDDR>a {
-            font-weight: 500;
-            font-size: 0.95rem;
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
-            color: var(--text-muted-MDDR);
-            position: relative;
-            transition: color 0.3s ease;
-        }
-
-        #nav-link-section-MDDR>a::after {
-            content: '';
-            position: absolute;
-            bottom: -4px;
-            left: 0;
-            width: 0;
-            height: 2px;
-            background: var(--gradient-primary-MDDR);
-            transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-            border-radius: 2px;
-        }
-
-        #nav-link-section-MDDR>a:hover {
-            color: var(--text-white-MDDR);
-        }
-
-        #nav-link-section-MDDR>a:hover::after {
-            width: 100%;
-        }
-
-        #nav-social-section-MDDR {
-            gap: 2.2rem;
-        }
-
-        #nav-social-section-MDDR>a {
-            font-size: 1.3rem;
-            color: var(--text-muted-MDDR);
-            transition: color 0.25s ease, transform 0.3s ease;
-        }
-
-        #nav-social-section-MDDR>a:hover {
-            color: var(--text-white-MDDR);
-            transform: translateY(-2px);
-        }
-
-        #nav-social-section-MDDR>a:nth-child(1):hover {
-            color: #1da1f2;
-        }
-        #nav-social-section-MDDR>a:nth-child(2):hover {
-            color: #f0f6fc;
-        }
-        #nav-social-section-MDDR>a:nth-child(3):hover {
-            color: #0ebeff;
-        }
-
-        #nav-contact-section-MDDR {
-            flex-grow: 1;
-        }
-
-        #nav-contact-section-MDDR>a {
-            font-weight: 600;
-            font-size: 0.9rem;
-            letter-spacing: 0.06em;
-            text-transform: uppercase;
-            padding: 0.6rem 1.6rem;
-            border: 1.5px solid rgba(255, 255, 255, 0.15);
-            border-radius: 100px;
-            transition: all 0.35s ease;
-            color: var(--text-white-MDDR);
-            background: transparent;
-        }
-
-        #nav-contact-section-MDDR>a:hover {
-            background: var(--gradient-primary-MDDR);
-            border-color: transparent;
-            color: #fff;
-            box-shadow: 0 0 30px rgba(126, 87, 194, 0.3);
-            transform: scale(1.03);
-        }
 
 
 
@@ -3727,18 +3504,19 @@ border-radius: 0 500px 500px 0;
             border-top: 1px solid var(--border-color-MDDR);
         }
 
+
         /* ── Article Images ── */
         main>article:first-child>.article-image-section-MDDR {
-            background-image: url("https://images.unsplash.com/photo-1565626424178-c699f6601afd?ixlib=rb-1.2.1&auto=format&fit=crop&w=1035&q=80");
+            background-image: url("assets/pexels-sinan-kriya-2162662325-39579121.jpg");
         }
         main>article:nth-child(2)>.article-image-section-MDDR {
-            background-image: url("https://images.unsplash.com/photo-1535905557558-afc4877a26fc?ixlib=rb-1.2.1&auto=format&fit=crop&w=2574&q=80");
+            background-image: url("assets/pexels-nevtug-yalcin-491138436-39246336.jpg");
         }
         main>article:nth-child(3)>.article-image-section-MDDR {
-            background-image: url("https://images.unsplash.com/photo-1660580554695-d2ca5008f1f2?ixlib=rb-1.2.1&auto=format&fit=crop&w=927&q=80");
+            background-image: url("assets/pexels-jakubzerdzicki-39694477.jpg");
         }
         main>article:nth-child(4)>.article-image-section-MDDR {
-            background-image: url("https://images.unsplash.com/photo-1660766877755-4cac24f6cf21?ixlib=rb-1.2.1&auto=format&fit=crop&w=2232&q=80");
+            background-image: url("assets/pexels-mizunokozuki-13929967.jpg");
         }
 
         main>article>.article-image-section-MDDR {
@@ -3757,18 +3535,26 @@ border-radius: 0 500px 500px 0;
 
         main>article>.article-description-section-MDDR {
             flex-direction: column;
-            justify-content: flex-end;
+            justify-content: flex-end
+            ;
             padding: 3.5rem 4rem;
-            background: rgba(6, 11, 25, 0.6);
+           background: linear-gradient(
+    60deg,
+    rgba(29, 112, 10, 0.379),
+    #f4f4f4fc,
+     #ffffff,
+    #ffffff00
+);
+            border-radius: 0% 0% 50% 0% ;
             backdrop-filter: blur(4px);
-            border-left: 1px solid var(--border-color-MDDR);
+           
         }
 
         main>article>.article-description-section-MDDR>p {
-            color: rgba(255, 255, 255, 0.7);
+            color: rgba(138, 8, 8, 0.7);
             font-size: 1.2em;
             line-height: 1.7;
-            max-width: 90%;
+            max-width: 95%;
         }
 
         main>article>.article-description-section-MDDR>p>a:hover {
@@ -3779,7 +3565,13 @@ border-radius: 0 500px 500px 0;
             align-items: center;
             justify-content: space-between;
             padding: 2rem 4rem;
-            background: rgba(6, 11, 25, 0.4);
+              border-radius: 0% 0% 55.25% 0% ;
+           background: linear-gradient(
+    135deg,
+    rgb(38, 38, 38),
+    #473b1d,
+    #99c08b
+);
             backdrop-filter: blur(2px);
         }
 
@@ -4311,5 +4103,60 @@ border-radius: 0 500px 500px 0;
         font-size: 1.1rem;
     }
 
+}
+
+:root {
+    --icon-color-MDDR: #04081d;   /* darkish green */
+    --icon-opacity-MDDR:1;    /* raise for bolder icons, lower for subtler */
+}
+
+
+/* ── Clean slide transition ──
+   Same specificity as your original rule, so your
+   `transition: none` states (inactive / becoming-active-*) still win.
+   Duration is set from the JS (SLIDE_DURATION_MDDR). */
+main>article {
+    transition: transform var(--slide-duration-MDDR, 700ms) cubic-bezier(0.65, 0, 0.35, 1);
+    will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    main>article {
+        transition-duration: 1ms;
+    }
+}
+
+
+/* ── Icons behind the description text ── */
+main>article>.article-description-section-MDDR {
+    position: relative;
+    overflow: hidden;
+}
+
+.article-icons-MDDR {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);   /* 2 across */
+    grid-template-rows: repeat(2, 1fr);      /* 3 down   */
+    place-items: center;
+
+    padding: 2px;
+    pointer-events: none;
+    container-type: size;                    /* lets icons size themselves to this box */
+}
+
+.article-icons-MDDR>i {
+    font-size: clamp(2rem, 4.2vw, 4rem);                  /* fallback */
+    font-size: clamp(1.6rem, min(14cqw, 14cqh), 4rem);    /* scales with the box: desktop, tablet and phone */
+    color: var(--icon-color-MDDR);
+    opacity: var(--icon-opacity-MDDR);
+}
+
+main>article>.article-description-section-MDDR>p {
+    position: relative;
+    z-index: 1;                              /* text always above the icons */
 }
 
