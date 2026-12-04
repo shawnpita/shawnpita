@@ -555,93 +555,135 @@ document.addEventListener("DOMContentLoaded", () => {
     })();
 
 
-     /* ── Carousel Navigation ── */
+    /* =====================================================
+   MDDR CAROUSEL: navigation, autoplay, entrance
+===================================================== */
 
-        let activeIndexMDDR = 0;
-        const slidesMDDR = document.getElementsByTagName("article");
+/* ── Settings ── */
+const AUTOPLAY_START_DELAY_MDDR = 2000; // ms to wait after the carousel appears on screen
+const AUTOPLAY_INTERVAL_MDDR = 5000;    // ms each slide stays before moving on
+const SLIDE_DURATION_MDDR = 700;        // ms the slide animation lasts (also sent to the CSS)
 
-        const handleLeftClickMDDR = () => {
-            const nextIndex = activeIndexMDDR - 1 >= 0 ? activeIndexMDDR - 1 : slidesMDDR.length - 1;
-            const currentSlide = document.querySelector(`[data-index="${activeIndexMDDR}"]`);
-            const nextSlide = document.querySelector(`[data-index="${nextIndex}"]`);
+const wrapperMDDR = document.getElementById("carouselWrapper-MDDR");
+const slidesMDDR = wrapperMDDR.querySelectorAll("main > article");
+const reduceMotionMDDR = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-            currentSlide.dataset.status = "after";
-            nextSlide.dataset.status = "becoming-active-from-before";
+wrapperMDDR.style.setProperty("--slide-duration-MDDR", `${SLIDE_DURATION_MDDR}ms`);
 
-            setTimeout(() => {
-                nextSlide.dataset.status = "active";
-                activeIndexMDDR = nextIndex;
-            }, 50);
-        };
+let activeIndexMDDR = 0;
+let isAnimatingMDDR = false;
+let isInViewMDDR = false;
+let autoplayTimerMDDR = null;
 
-        const handleRightClickMDDR = () => {
-            const nextIndex = activeIndexMDDR + 1 <= slidesMDDR.length - 1 ? activeIndexMDDR + 1 : 0;
-            const currentSlide = document.querySelector(`[data-index="${activeIndexMDDR}"]`);
-            const nextSlide = document.querySelector(`[data-index="${nextIndex}"]`);
+/* ── Carousel Navigation ── */
+const goToSlideMDDR = (nextIndex, direction) => {
+    // ignore clicks / timers that arrive while a slide is still moving
+    if (isAnimatingMDDR || nextIndex === activeIndexMDDR) return;
+    isAnimatingMDDR = true;
+    clearTimeout(autoplayTimerMDDR);
 
-            currentSlide.dataset.status = "before";
-            nextSlide.dataset.status = "becoming-active-from-after";
+    const currentSlide = slidesMDDR[activeIndexMDDR];
+    const nextSlide = slidesMDDR[nextIndex];
+    const goingRight = direction === "right";
 
-            setTimeout(() => {
-                nextSlide.dataset.status = "active";
-                activeIndexMDDR = nextIndex;
-            }, 50);
-        };
+    // 1) park the incoming slide flush against the edge it enters from (no transition)
+    nextSlide.dataset.status = goingRight ? "becoming-active-from-after" : "becoming-active-from-before";
+    void nextSlide.offsetWidth; // make the browser apply that position before animating
 
-        /* ── Mobile Nav Toggle ── */
+    // 2) start BOTH slides in the same frame: edge to edge, no gap, no overlap
+    currentSlide.dataset.status = goingRight ? "before" : "after";
+    nextSlide.dataset.status = "active";
+    activeIndexMDDR = nextIndex;
 
-        const navMDDR = document.querySelector("nav");
+    setTimeout(() => {
+        isAnimatingMDDR = false;
+        scheduleAutoplayMDDR(AUTOPLAY_INTERVAL_MDDR);
+    }, SLIDE_DURATION_MDDR);
+};
 
-        const handleNavToggleMDDR = () => {
-            navMDDR.dataset.transitionable = "true";
-            navMDDR.dataset.toggled = navMDDR.dataset.toggled === "true" ? "false" : "true";
-        };
+const handleLeftClickMDDR = () =>
+    goToSlideMDDR((activeIndexMDDR - 1 + slidesMDDR.length) % slidesMDDR.length, "left");
 
-        window.matchMedia("(max-width: 800px)").onchange = (e) => {
-            navMDDR.dataset.transitionable = "false";
-            navMDDR.dataset.toggled = "false";
-        };
+const handleRightClickMDDR = () =>
+    goToSlideMDDR((activeIndexMDDR + 1) % slidesMDDR.length, "right");
 
-        /* ── Intersection Observer: smooth entrance ── */
+/* ── Autoplay ── */
+const scheduleAutoplayMDDR = (delay) => {
+    clearTimeout(autoplayTimerMDDR);
+    if (!isInViewMDDR || document.hidden || reduceMotionMDDR.matches) return;
+    autoplayTimerMDDR = setTimeout(handleRightClickMDDR, delay);
+};
 
-        const wrapperMDDR = document.getElementById("carouselWrapper-MDDR");
+// first move happens 2s after the carousel appears on screen; pauses while it's out of view
+new IntersectionObserver(
+    (entries) => {
+        isInViewMDDR = entries[entries.length - 1].isIntersecting;
+        if (isInViewMDDR) scheduleAutoplayMDDR(AUTOPLAY_START_DELAY_MDDR);
+        else clearTimeout(autoplayTimerMDDR);
+    }, {
+        threshold: 0.15,
+        rootMargin: "0px 0px -40px 0px"
+    }
+).observe(wrapperMDDR);
 
-        const observerMDDR = new IntersectionObserver(
-            (entries) => {
-                entries.forEach((entry) => {
-                    if (entry.isIntersecting) {
-                        wrapperMDDR.classList.add("visible-MDDR");
-                        observerMDDR.unobserve(wrapperMDDR);
-                    }
-                });
-            }, {
-                threshold: 0.15,
-                rootMargin: "0px 0px -40px 0px"
+// pause while the browser tab is in the background
+document.addEventListener("visibilitychange", () => {
+    if (document.hidden) clearTimeout(autoplayTimerMDDR);
+    else scheduleAutoplayMDDR(AUTOPLAY_INTERVAL_MDDR);
+});
+
+/* ── Mobile Nav Toggle ── */
+
+const navMDDR = document.querySelector("nav");
+
+const handleNavToggleMDDR = () => {
+    navMDDR.dataset.transitionable = "true";
+    navMDDR.dataset.toggled = navMDDR.dataset.toggled === "true" ? "false" : "true";
+};
+
+window.matchMedia("(max-width: 800px)").onchange = (e) => {
+    navMDDR.dataset.transitionable = "false";
+    navMDDR.dataset.toggled = "false";
+};
+
+/* ── Intersection Observer: smooth entrance ── */
+
+const observerMDDR = new IntersectionObserver(
+    (entries) => {
+        entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+                wrapperMDDR.classList.add("visible-MDDR");
+                observerMDDR.unobserve(wrapperMDDR);
             }
-        );
+        });
+    }, {
+        threshold: 0.15,
+        rootMargin: "0px 0px -40px 0px"
+    }
+);
 
-        if (wrapperMDDR.getBoundingClientRect().top < window.innerHeight * 0.85) {
-            wrapperMDDR.classList.add("visible-MDDR");
-        } else {
-            observerMDDR.observe(wrapperMDDR);
+if (wrapperMDDR.getBoundingClientRect().top < window.innerHeight * 0.85) {
+    wrapperMDDR.classList.add("visible-MDDR");
+} else {
+    observerMDDR.observe(wrapperMDDR);
+}
+
+let resizeTimerMDDR;
+window.addEventListener("resize", () => {
+    clearTimeout(resizeTimerMDDR);
+    resizeTimerMDDR = setTimeout(() => {
+        if (!wrapperMDDR.classList.contains("visible-MDDR")) {
+            const rect = wrapperMDDR.getBoundingClientRect();
+            if (rect.top < window.innerHeight * 0.85) {
+                wrapperMDDR.classList.add("visible-MDDR");
+                observerMDDR.unobserve(wrapperMDDR);
+            }
         }
+    }, 200);
+});
 
-        let resizeTimerMDDR;
-        window.addEventListener("resize", () => {
-            clearTimeout(resizeTimerMDDR);
-            resizeTimerMDDR = setTimeout(() => {
-                if (!wrapperMDDR.classList.contains("visible-MDDR")) {
-                    const rect = wrapperMDDR.getBoundingClientRect();
-                    if (rect.top < window.innerHeight * 0.85) {
-                        wrapperMDDR.classList.add("visible-MDDR");
-                        observerMDDR.unobserve(wrapperMDDR);
-                    }
-                }
-            }, 200);
-        });
-
-        /* ── Keyboard navigation ── */
-        document.addEventListener("keydown", (e) => {
-            if (e.key === "ArrowLeft") handleLeftClickMDDR();
-            if (e.key === "ArrowRight") handleRightClickMDDR();
-        });
+/* ── Keyboard navigation ── */
+document.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowLeft") handleLeftClickMDDR();
+    if (e.key === "ArrowRight") handleRightClickMDDR();
+});
