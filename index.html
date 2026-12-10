@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -13,6 +13,7 @@
     <script type="module"
   src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js">
 </script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 </head>
 
 <body>
@@ -232,7 +233,7 @@
 
 <audio
     id="ambientAudio"
-    src="music.mp3"
+    src="sound/music.mp3"
     loop
     preload="auto"
 ></audio>
@@ -769,6 +770,41 @@
         </div>
     </div>
 </section>
+
+
+
+
+<!-- Dependencies (place once in <head> or before the script) -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="cassette-archive.css">
+
+<!-- Drop this block anywhere inside any page -->
+<section class="ca-archive-widget" data-ca-archive tabindex="0" aria-label="Cassette Archive">
+  <div class="ca-archive-backdrop"></div>
+  <canvas class="ca-archive-canvas"></canvas>
+
+  <aside class="ca-archive-info">
+    <p class="ca-archive-title ca-archive-fade ca-archive-hidden" data-ca-field="t"></p>
+    <div class="ca-archive-row"><span class="ca-archive-label">Artist</span><b class="ca-archive-value ca-archive-fade ca-archive-hidden" data-ca-field="a"></b></div>
+    <div class="ca-archive-row"><span class="ca-archive-label">Year</span><b class="ca-archive-value ca-archive-fade ca-archive-hidden" data-ca-field="y"></b></div>
+    <div class="ca-archive-row"><span class="ca-archive-label">Genre</span><b class="ca-archive-value ca-archive-fade ca-archive-hidden" data-ca-field="g"></b></div>
+    <div class="ca-archive-row"><span class="ca-archive-label">Length</span><b class="ca-archive-value ca-archive-fade ca-archive-hidden" data-ca-field="m"></b></div>
+  </aside>
+
+  <div class="ca-archive-review">
+    <span class="ca-archive-stars ca-archive-fade ca-archive-hidden" data-ca-field="r"><i class="ca-archive-stars-fill"></i></span>
+    <small class="ca-archive-pub ca-archive-fade ca-archive-hidden" data-ca-field="p"></small>
+    <h2 class="ca-archive-quote ca-archive-fade ca-archive-hidden" data-ca-field="q"></h2>
+  </div>
+
+  <nav class="ca-archive-index" aria-label="Tapes"></nav>
+  <div class="ca-archive-hud">Scroll, drag or use the arrow keys. Click a tape to flip it and play.</div>
+</section>
+
+
+
+
+
 
 <!-- ABOUT -->
 <section id="about" class="about fade-section">
