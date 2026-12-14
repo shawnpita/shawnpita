@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2000 1500" fill="none">
+  <defs><rect id="a" x="-400" y="-300" width="800" height="600" stroke-width="5.5"/></defs>
+  <g transform="rotate(28.8 0 0)">
+    <g transform="rotate(-160 0 0)">
+      <g transform="translate(1000 750)">
+        <use href="#a" stroke="#ECFF87" transform="rotate(10 0 0) scale(1.1)"/>
+        <use href="#a" stroke="#DCF27F" transform="rotate(20 0 0) scale(1.2)"/>
+        <use href="#a" stroke="#CDE576" transform="rotate(30 0 0) scale(1.3)"/>
+        <use href="#a" stroke="#BDD86E" transform="rotate(40 0 0) scale(1.4)"/>
+        <use href="#a" stroke="#AECB66" transform="rotate(50 0 0) scale(1.5)"/>
+        <use href="#a" stroke="#9EBE5E" transform="rotate(60 0 0) scale(1.6)"/>
+        <use href="#a" stroke="#8EB155" transform="rotate(70 0 0) scale(1.7)"/>
+        <use href="#a" stroke="#7FA44D" transform="rotate(80 0 0) scale(1.8)"/>
+        <use href="#a" stroke="#6F9845" transform="rotate(90 0 0) scale(1.9)"/>
+        <use href="#a" stroke="#608B3D" transform="rotate(100 0 0) scale(2)"/>
+        <use href="#a" stroke="#507E34" transform="rotate(110 0 0) scale(2.1)"/>
+        <use href="#a" stroke="#40712C" transform="rotate(120 0 0) scale(2.2)"/>
+        <use href="#a" stroke="#316424" transform="rotate(130 0 0) scale(2.3)"/>
+        <use href="#a" stroke="#21571C" transform="rotate(140 0 0) scale(2.4)"/>
+        <use href="#a" stroke="#124A13" transform="rotate(150 0 0) scale(2.5)"/>
+        <use href="#a" stroke="#023D0B" transform="rotate(160 0 0) scale(2.6)"/>
+      </g>
+    </g>
+  </g>
+</svg>

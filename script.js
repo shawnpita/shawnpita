@@ -1,71 +1,67 @@
 /*------------------------------------------------
-  CINEMATIC SHAWNPITA INTRO
+  CINEMATIC SHAWNPITA INTRO — ONCE PER VISITOR
 ------------------------------------------------*/
 document.addEventListener("DOMContentLoaded", () => {
-
-    const tl = gsap.timeline({ defaults: { ease: "power3.out" }});
-    const icon = document.querySelector(".intro-icon");
-    const letters = document.querySelectorAll(".intro-title span");
     const overlay = document.getElementById("intro-overlay");
     const wipe = document.getElementById("wipe-effect");
+    const icon = document.querySelector(".intro-icon");
+    const letters = document.querySelectorAll(".intro-title span");
+    const introKey = "shawnpita-home-intro-seen-v2";
 
-    // Icon pop-in
-    tl.to(icon, {
-        opacity: 1,
-        scale: 1,
-        duration: 1.2,
-        ease: "back.out(1.7)"
-    })
+    let hasSeenIntro = false;
+    try {
+        hasSeenIntro = window.localStorage.getItem(introKey) === "1";
+        if (!hasSeenIntro) window.localStorage.setItem(introKey, "1");
+    } catch (error) {
+        // Skip the full-screen intro if storage is blocked, rather than
+        // forcing visitors through it on every single page load.
+        hasSeenIntro = true;
+    }
 
-    // Each letter appears in sequence
-    .to(letters, {
-        opacity: 1,
-        y: 0,
-        stagger: 0.08,
-        duration: 0.8
-    }, "-=0.6")
+    const removeIntro = () => {
+        overlay?.remove();
+        wipe?.remove();
+    };
 
-    // Light breathing effect
-    .to(icon, {
-        scale: 1.08,
-        duration: 0.8,
-        yoyo: true,
-        repeat: 0
-    }, "-=0.5")
+    if (hasSeenIntro || !window.gsap || !overlay || !wipe || !icon || !letters.length) {
+        removeIntro();
+        return;
+    }
 
-    // Fade letters slightly before wipe
-    .to(letters, {
-        opacity: 1,
-        duration: 1
-    }, "-=0.4")
+    const timeline = window.gsap.timeline({ defaults: { ease: "power3.out" } });
 
-    // Liquid white wipe expanding
-    .to(wipe, {
-        opacity: 0,
-        scale: 25,
-        duration: 1.4,
-        ease: "power4.inOut"
-    }, "-=0.2")
-
-    // Fade out intro overlay
-    .to(overlay, {
-        opacity: 0,
-        duration: 1,
-        ease: "power2.out"
-    }, "-=1")
-
-    // Remove from DOM
-    .add(() => {
-        overlay.remove();
-        wipe.remove();
-    });
+    timeline
+        .to(icon, {
+            opacity: 1,
+            scale: 1,
+            duration: 1.1,
+            ease: "back.out(1.7)"
+        })
+        .to(letters, {
+            opacity: 1,
+            y: 0,
+            stagger: 0.07,
+            duration: 0.75
+        }, "-=0.55")
+        .to(icon, {
+            scale: 1.06,
+            duration: 0.7,
+            yoyo: true,
+            repeat: 0
+        }, "-=0.45")
+        .to(wipe, {
+            opacity: 0,
+            scale: 25,
+            duration: 1.25,
+            ease: "power4.inOut"
+        }, "-=0.15")
+        .to(overlay, {
+            opacity: 0,
+            duration: 0.9,
+            ease: "power2.out"
+        }, "-=0.9")
+        .add(removeIntro);
 });
-
-
-
-
-
-
 
 
 /*-----------------------------------------
@@ -250,6 +246,7 @@ window.addEventListener("mousemove", e => {
 
 /* =========================================
    AMBIENT MUSIC EXPERIENCE
+   Music is always visitor-initiated; never autoplay.
 ========================================= */
 
 const ambientMusic = document.getElementById("ambientMusic");
@@ -260,256 +257,91 @@ const ambientIcon = document.getElementById("ambientIcon");
 
 let isPlaying = false;
 let fadeTimer;
-let userHasInteracted = false;
 
-
-/* =========================================
-   INITIAL SETTINGS
-========================================= */
-
-ambientAudio.volume = 0;
-
-
-/* =========================================
-   FADE IN
-========================================= */
+if (ambientAudio) ambientAudio.volume = 0;
 
 function fadeInMusic() {
-
+    if (!ambientAudio) return;
     clearInterval(fadeTimer);
-
     ambientAudio.volume = 0;
 
     fadeTimer = setInterval(() => {
-
-        if (ambientAudio.volume < 0.18) {
-
-            ambientAudio.volume += 0.008;
-
+        if (ambientAudio.volume < 0.172) {
+            ambientAudio.volume = Math.min(0.18, ambientAudio.volume + 0.008);
         } else {
-
             ambientAudio.volume = 0.18;
             clearInterval(fadeTimer);
-
         }
-
     }, 80);
 }
 
-
-/* =========================================
-   FADE OUT
-========================================= */
-
 function fadeOutMusic() {
-
+    if (!ambientAudio) return;
     clearInterval(fadeTimer);
 
     fadeTimer = setInterval(() => {
-
         if (ambientAudio.volume > 0.01) {
-
-            ambientAudio.volume -= 0.01;
-
+            ambientAudio.volume = Math.max(0, ambientAudio.volume - 0.01);
         } else {
-
             ambientAudio.volume = 0;
             ambientAudio.pause();
-
             clearInterval(fadeTimer);
-
         }
-
     }, 60);
 }
 
-
-/* =========================================
-   START MUSIC
-========================================= */
-
 async function startAmbientMusic() {
+    if (!ambientAudio || !ambientMusic || !ambientToggle) return false;
 
     try {
-
         await ambientAudio.play();
-
         isPlaying = true;
-
         ambientMusic.classList.add("playing");
 
-        ambientStatus.textContent = "Sound On";
-
-        ambientToggle.setAttribute(
-            "aria-pressed",
-            "true"
-        );
-
-        ambientToggle.setAttribute(
-            "aria-label",
-            "Turn background music off"
-        );
+        if (ambientStatus) ambientStatus.textContent = "Sound On";
+        ambientToggle.setAttribute("aria-pressed", "true");
+        ambientToggle.setAttribute("aria-label", "Turn background music off");
 
         fadeInMusic();
-
         return true;
-
     } catch (error) {
-
-        console.log(
-            "Autoplay blocked. Waiting for user interaction."
-        );
-
+        isPlaying = false;
+        if (ambientStatus) ambientStatus.textContent = "Tap to play";
+        console.info("Background music waits for an explicit visitor action.", error);
         return false;
-
     }
 }
 
-
-/* =========================================
-   STOP MUSIC
-========================================= */
-
 function stopAmbientMusic() {
+    if (!ambientAudio || !ambientMusic || !ambientToggle) return;
 
     isPlaying = false;
-
     ambientMusic.classList.remove("playing");
 
-    ambientStatus.textContent = "Sound Off";
-
-    ambientToggle.setAttribute(
-        "aria-pressed",
-        "false"
-    );
-
-    ambientToggle.setAttribute(
-        "aria-label",
-        "Turn background music on"
-    );
+    if (ambientStatus) ambientStatus.textContent = "Sound Off";
+    ambientToggle.setAttribute("aria-pressed", "false");
+    ambientToggle.setAttribute("aria-label", "Turn background music on");
 
     fadeOutMusic();
 }
 
-
-/* =========================================
-   BUTTON TOGGLE
-========================================= */
-
-ambientToggle.addEventListener("click", async () => {
-
-    userHasInteracted = true;
-
-    if (!isPlaying) {
-
-        await startAmbientMusic();
-
-    } else {
-
-        stopAmbientMusic();
-
-    }
-
-});
-
-
-/* =========================================
-   TRY AUTOPLAY IMMEDIATELY
-========================================= */
-
-window.addEventListener("load", async () => {
-
-    /*
-       Give the browser a moment to load
-       the audio resource.
-    */
-
-    setTimeout(async () => {
-
-        await startAmbientMusic();
-
-    }, 100);
-
-});
-
-
-/* =========================================
-   FALLBACK FOR BROWSER AUTOPLAY BLOCK
-========================================= */
-
-const firstInteractionEvents = [
-    "pointerdown",
-    "touchstart",
-    "keydown",
-    "wheel"
-];
-
-async function firstInteraction() {
-
-    if (userHasInteracted || isPlaying) {
-        return;
-    }
-
-    userHasInteracted = true;
-
-    await startAmbientMusic();
-
-    firstInteractionEvents.forEach(event => {
-
-        window.removeEventListener(
-            event,
-            firstInteraction,
-            { passive: true }
-        );
-
+if (ambientToggle && ambientAudio) {
+    ambientToggle.addEventListener("click", async () => {
+        if (!isPlaying) await startAmbientMusic();
+        else stopAmbientMusic();
     });
-
 }
 
-
-/* =========================================
-   LISTEN FOR FIRST USER INTERACTION
-========================================= */
-
-firstInteractionEvents.forEach(event => {
-
-    window.addEventListener(
-        event,
-        firstInteraction,
-        { passive: true }
-    );
-
-});
-
-
-/* =========================================
-   SCROLL TRANSPARENCY
-========================================= */
-
+/* Keep the ambient control visually quiet while a visitor scrolls. */
 let scrollTimer;
+window.addEventListener("scroll", () => {
+    ambientMusic?.classList.add("scrolling");
+    clearTimeout(scrollTimer);
 
-window.addEventListener(
-    "scroll",
-    () => {
-
-        ambientMusic.classList.add("scrolling");
-
-        clearTimeout(scrollTimer);
-
-        scrollTimer = setTimeout(() => {
-
-            ambientMusic.classList.remove("scrolling");
-
-        }, 300);
-
-    },
-    { passive: true }
-);
-
-
-
-
-
+    scrollTimer = setTimeout(() => {
+        ambientMusic?.classList.remove("scrolling");
+    }, 300);
+}, { passive: true });
 
 
 /* ===================================================
