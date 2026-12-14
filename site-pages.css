@@ -337,3 +337,84 @@ body.sp-page-body::before{
   .sp-page-hero::before,.sp-page-hero h1,.sp-explore-orbit,.sp-flow-orbit-ring{animation:none}
   .sp-button,.sp-discipline-card,.sp-project-image img,.sp-nav-cta{transition:none}
 }
+
+
+/* Homepage navigation: align it with the shared page header. */
+body:not(.sp-page-body) .navbar{
+  left:50%;
+  transform:translateX(-50%);
+  width:min(1260px,calc(100% - 32px));
+  top:14px;
+  padding:9px 13px 9px 17px;
+  gap:24px;
+  border:1px solid rgba(255,255,255,.13);
+  border-radius:999px;
+  background:rgba(10,13,11,.76);
+  box-shadow:0 18px 50px rgba(0,0,0,.24);
+  -webkit-backdrop-filter:blur(18px);
+}
+body:not(.sp-page-body) .logo img{
+  width:38px;
+  height:38px;
+  padding-top:0;
+  border-radius:12px;
+}
+body:not(.sp-page-body) .nav-links{
+  flex:1;
+  justify-content:center;
+  align-items:center;
+  gap:clamp(14px,2.7vw,34px);
+  margin:0;
+}
+body:not(.sp-page-body) .nav-links a{
+  color:rgba(240,239,232,.72);
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  transition:color .25s ease;
+}
+body:not(.sp-page-body) .nav-links a:hover,
+body:not(.sp-page-body) .nav-links a[aria-current="page"]{color:var(--sp-accent)}
+body:not(.sp-page-body) .contact-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:42px;
+  padding:11px 17px;
+  border:1px solid rgba(197,223,139,.42);
+  border-radius:999px;
+  background:rgba(255,255,255,.06);
+  color:var(--sp-accent);
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  filter:none;
+}
+body:not(.sp-page-body) .contact-btn:hover{
+  border-color:rgba(197,223,139,.7);
+  background:rgba(197,223,139,.11);
+  animation:none;
+}
+body:not(.sp-page-body) .contact-btn .icon-1,
+body:not(.sp-page-body) .contact-btn .icon-2,
+body:not(.sp-page-body) .contact-btn .icon-3{display:none}
+.sp-site-footer--home .sp-footer-mark{color:var(--sp-home-footer-ink,#17171a)}
+@media(max-width:720px){
+  body:not(.sp-page-body) .navbar{
+    left:50%;
+    transform:translateX(-50%);
+    top:8px;
+    width:calc(100% - 18px);
+    padding:6px 9px;
+    gap:8px;
+  }
+  body:not(.sp-page-body) .nav-links{
+    flex:1;
+    justify-content:flex-end;
+    gap:clamp(8px,2vw,13px);
+    margin:0 0 0 auto;
+  }
+  body:not(.sp-page-body) .nav-links a{font-size:8px;letter-spacing:.08em}
+}
