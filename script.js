@@ -2621,14 +2621,14 @@ document.addEventListener("keydown", (e) => {
     }, { passive: false });
 
     // Scoped keyboard: arrows browse tapes; Space / media key plays or pauses the selected tape.
-    container.addEventListener('keydown', e => {
-      const playPauseKey =
-        e.code === 'Space' ||
-        e.key === ' ' ||
-        e.key === 'MediaPlayPause' ||
-        e.key === 'Pause';
+    const isCassettePlayPauseKey = e =>
+      e.code === 'Space' ||
+      e.key === ' ' ||
+      e.key === 'MediaPlayPause' ||
+      e.key === 'Pause';
 
-      if (playPauseKey) {
+    container.addEventListener('keydown', e => {
+      if (isCassettePlayPauseKey(e)) {
         e.preventDefault();
         e.stopPropagation();
         togglePlay(cl(Math.round(tg), 0, n - 1));
@@ -2643,6 +2643,22 @@ document.addEventListener("keydown", (e) => {
         e.preventDefault();
         step(-1);
       }
+    });
+
+    // When the homepage is cached off-screen, keep media keys working too.
+    // Space is handled globally only away from Home and outside editable controls.
+    window.addEventListener('keydown', e => {
+      if (container.isConnected || !isCassettePlayPauseKey(e)) return;
+
+      const target = e.target;
+      if (target && target.closest &&
+          target.closest('input, textarea, select, button, a, [contenteditable="true"]')) {
+        return;
+      }
+
+      e.preventDefault();
+      e.stopPropagation();
+      togglePlay(cl(Math.round(tg), 0, n - 1));
     });
 
     idx.addEventListener('click', e => { const b = e.target.closest('button'); if (b) tg = +b.dataset.caIdx; });
