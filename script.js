@@ -4,36 +4,21 @@
 document.addEventListener("DOMContentLoaded", () => {
     const overlay = document.getElementById("intro-overlay");
     const wipe = document.getElementById("wipe-effect");
-    const introSeenKey = "shawnpita-home-intro-seen-v1";
-    let introSeen = false;
+    const introKey = "shawnpita-home-intro-seen-v2";
+    let hasSeenIntro = false;
 
     try {
-        introSeen = localStorage.getItem(introSeenKey) === "1";
+        hasSeenIntro = localStorage.getItem(introKey) === "1";
+        if (!hasSeenIntro) localStorage.setItem(introKey, "1");
     } catch (_) {
-        try {
-            introSeen = sessionStorage.getItem(introSeenKey) === "1";
-        } catch (_) {}
+        // Skip the full-screen intro when storage is blocked rather than
+        // showing it again on every visit.
+        hasSeenIntro = true;
     }
 
     if (!overlay || !wipe) return;
 
-    // Returning visitors skip the cinematic overlay completely.
-    if (introSeen) {
-        overlay.remove();
-        wipe.remove();
-        return;
-    }
-
-    // Save before animating so a refresh during the intro will not replay it.
-    try {
-        localStorage.setItem(introSeenKey, "1");
-    } catch (_) {
-        try {
-            sessionStorage.setItem(introSeenKey, "1");
-        } catch (_) {}
-    }
-
-    if (!window.gsap) {
+    if (hasSeenIntro || !window.gsap) {
         overlay.remove();
         wipe.remove();
         return;
@@ -2487,14 +2472,27 @@ document.addEventListener("keydown", (e) => {
     }
     function fade(i, to, dur, resetOnPause = true) {
       const a = players[i]; if (!a) return;
-      if (to > 0 && a.paused) a.play().catch(() => {});
-      fades.set(i, {
+      const fadeState = {
         from: a.volume,
         to,
         t0: performance.now(),
         dur: Math.max(80, dur),
         resetOnPause
-      });
+      };
+      fades.set(i, fadeState);
+
+      if (to > 0 && a.paused) {
+        a.play().catch(() => {
+          // A delayed cassette flip may fall outside the browser's audio
+          // gesture window. Reset cleanly so Space can retry playback.
+          if (playingIndex !== i || fades.get(i) !== fadeState) return;
+          fades.delete(i);
+          playingIndex = -1;
+          arrived = false;
+          hudEl.textContent = 'Playback was blocked. Press Space or the media play/pause key to try again.';
+          if (fades.size === 0) setCassetteAudioPriority(false);
+        });
+      }
     }
 
     function togglePlay(i) {
