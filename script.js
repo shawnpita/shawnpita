@@ -2,12 +2,46 @@
   CINEMATIC SHAWNPITA INTRO
 ------------------------------------------------*/
 document.addEventListener("DOMContentLoaded", () => {
+    const overlay = document.getElementById("intro-overlay");
+    const wipe = document.getElementById("wipe-effect");
+    const introSeenKey = "shawnpita-home-intro-seen-v1";
+    let introSeen = false;
+
+    try {
+        introSeen = localStorage.getItem(introSeenKey) === "1";
+    } catch (_) {
+        try {
+            introSeen = sessionStorage.getItem(introSeenKey) === "1";
+        } catch (_) {}
+    }
+
+    if (!overlay || !wipe) return;
+
+    // Returning visitors skip the cinematic overlay completely.
+    if (introSeen) {
+        overlay.remove();
+        wipe.remove();
+        return;
+    }
+
+    // Save before animating so a refresh during the intro will not replay it.
+    try {
+        localStorage.setItem(introSeenKey, "1");
+    } catch (_) {
+        try {
+            sessionStorage.setItem(introSeenKey, "1");
+        } catch (_) {}
+    }
+
+    if (!window.gsap) {
+        overlay.remove();
+        wipe.remove();
+        return;
+    }
 
     const tl = gsap.timeline({ defaults: { ease: "power3.out" }});
     const icon = document.querySelector(".intro-icon");
     const letters = document.querySelectorAll(".intro-title span");
-    const overlay = document.getElementById("intro-overlay");
-    const wipe = document.getElementById("wipe-effect");
 
     // Icon pop-in
     tl.to(icon, {
@@ -60,12 +94,6 @@ document.addEventListener("DOMContentLoaded", () => {
         wipe.remove();
     });
 });
-
-
-
-
-
-
 
 
 /*-----------------------------------------
@@ -261,6 +289,7 @@ const ambientIcon = document.getElementById("ambientIcon");
 let isPlaying = false;
 let fadeTimer;
 let userHasInteracted = false;
+let cassetteAudioPriority = false;
 
 
 /* =========================================
@@ -330,6 +359,9 @@ function fadeOutMusic() {
 
 async function startAmbientMusic() {
 
+    // Never layer the background MP3 over an actively playing cassette.
+    if (cassetteAudioPriority) return false;
+
     try {
 
         await ambientAudio.play();
@@ -393,6 +425,28 @@ function stopAmbientMusic() {
 
 
 /* =========================================
+   CASSETTE AUDIO PRIORITY
+========================================= */
+
+function stopAmbientMusicForCassette() {
+    clearInterval(fadeTimer);
+    ambientAudio.pause();
+    ambientAudio.volume = 0;
+    isPlaying = false;
+
+    ambientMusic.classList.remove("playing");
+    ambientStatus.textContent = "Sound Off";
+    ambientToggle.setAttribute("aria-pressed", "false");
+    ambientToggle.setAttribute("aria-label", "Turn background music on");
+}
+
+window.addEventListener("ca:audio-priority", event => {
+    cassetteAudioPriority = event.detail?.active === true;
+    if (cassetteAudioPriority) stopAmbientMusicForCassette();
+});
+
+
+/* =========================================
    BUTTON TOGGLE
 ========================================= */
 
@@ -444,9 +498,19 @@ const firstInteractionEvents = [
     "wheel"
 ];
 
-async function firstInteraction() {
+async function firstInteraction(event) {
 
     if (userHasInteracted || isPlaying) {
+        return;
+    }
+
+    // A cassette interaction should start the cassette, not the background MP3.
+    if (event && event.target && typeof event.target.closest === "function" &&
+        event.target.closest("[data-ca-archive]")) {
+        userHasInteracted = true;
+        firstInteractionEvents.forEach(eventName => {
+            window.removeEventListener(eventName, firstInteraction, { passive: true });
+        });
         return;
     }
 
@@ -2396,41 +2460,91 @@ document.addEventListener("keydown", (e) => {
     const players = new Array(n).fill(null);
     const fades = new Map();
     let playingIndex = -1, arrived = false;
+    let cassetteHasAudioPriority = false;
+
+    function setCassetteAudioPriority(active) {
+      if (cassetteHasAudioPriority === active) return;
+      cassetteHasAudioPriority = active;
+      window.dispatchEvent(new CustomEvent('ca:audio-priority', {
+        detail: { active }
+      }));
+    }
+
     function ensureAudio(i) {
       if (!players[i]) {
         const a = new Audio(D[i][13]);
         a.loop = true; a.preload = 'auto'; a.volume = 0;
-        a.addEventListener('error', () => { if (playingIndex === i) hudEl.textContent = 'Could not load this track.'; });
+        a.addEventListener('error', () => {
+          if (playingIndex === i) {
+            hudEl.textContent = 'Could not load this track.';
+            playingIndex = -1;
+            arrived = false;
+          }
+        });
         players[i] = a;
       }
       return players[i];
     }
-    function fade(i, to, dur) {
+    function fade(i, to, dur, resetOnPause = true) {
       const a = players[i]; if (!a) return;
       if (to > 0 && a.paused) a.play().catch(() => {});
-      fades.set(i, { from: a.volume, to, t0: performance.now(), dur: Math.max(80, dur) });
+      fades.set(i, {
+        from: a.volume,
+        to,
+        t0: performance.now(),
+        dur: Math.max(80, dur),
+        resetOnPause
+      });
     }
+
     function togglePlay(i) {
-      if (playingIndex === i) { fade(i, 0, 1100); playingIndex = -1; arrived = false; playTapeSound('stop'); }
-      else {
-        if (playingIndex >= 0) fade(playingIndex, 0, 900);
+      if (playingIndex === i) {
+        // Pause without resetting currentTime, so Space can resume this song.
+        fade(i, 0, 320, false);
+        playingIndex = -1;
+        arrived = false;
+        playTapeSound('stop');
+      } else {
+        if (playingIndex >= 0) fade(playingIndex, 0, 420, true);
+
         const a = ensureAudio(i);
-        try { a.currentTime = 0; } catch (_) {}
+        // A paused cassette resumes where it stopped; a switched-away cassette
+        // has already been reset by its completed fade-out.
+        if (a.ended) {
+          try { a.currentTime = 0; } catch (_) {}
+        }
+
         playingIndex = i;
         arrived = Math.abs(i - cur) < 1.6;
-        fade(i, MAXVOL, 1500);
+        setCassetteAudioPriority(true);
+        fade(i, MAXVOL, 900, false);
         if (tapes[i]) tapes[i].u = 0;
         playTapeSound('play');
       }
     }
+
     function updateFades(now) {
       fades.forEach((f, i) => {
         const a = players[i]; if (!a) return;
         const p = Math.min(1, (now - f.t0) / f.dur);
         const e = p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
         a.volume = cl(f.from + (f.to - f.from) * e, 0, 1);
-        if (p >= 1) { fades.delete(i); if (f.to === 0) { a.pause(); try { a.currentTime = 0; } catch (_) {} } }
+
+        if (p >= 1) {
+          fades.delete(i);
+          if (f.to === 0) {
+            a.pause();
+            if (f.resetOnPause) {
+              try { a.currentTime = 0; } catch (_) {}
+            }
+          }
+        }
       });
+
+      // Release audio priority only after all cassette fade-outs have finished.
+      if (playingIndex < 0 && fades.size === 0) {
+        setCassetteAudioPriority(false);
+      }
     }
 
     idx.innerHTML = D.map((d, i) => `<button class="ca-archive-index-btn" data-ca-idx="${i}">${d[0]}<em class="ca-archive-index-year">${d[2]}</em></button>`).join('');
@@ -2485,10 +2599,29 @@ document.addEventListener("keydown", (e) => {
       step(dir);
     }, { passive: false });
 
-    // Scoped keyboard: only active when the widget has focus
+    // Scoped keyboard: arrows browse tapes; Space / media key plays or pauses the selected tape.
     container.addEventListener('keydown', e => {
-      if (/^(ArrowDown|ArrowRight|PageDown| )$/.test(e.key)) { e.preventDefault(); step(1); }
-      if (/^(ArrowUp|ArrowLeft|PageUp)$/.test(e.key)) { e.preventDefault(); step(-1); }
+      const playPauseKey =
+        e.code === 'Space' ||
+        e.key === ' ' ||
+        e.key === 'MediaPlayPause' ||
+        e.key === 'Pause';
+
+      if (playPauseKey) {
+        e.preventDefault();
+        e.stopPropagation();
+        togglePlay(cl(Math.round(tg), 0, n - 1));
+        return;
+      }
+
+      if (/^(ArrowDown|ArrowRight|PageDown)$/.test(e.key)) {
+        e.preventDefault();
+        step(1);
+      }
+      if (/^(ArrowUp|ArrowLeft|PageUp)$/.test(e.key)) {
+        e.preventDefault();
+        step(-1);
+      }
     });
 
     idx.addEventListener('click', e => { const b = e.target.closest('button'); if (b) tg = +b.dataset.caIdx; });
