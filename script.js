@@ -2545,6 +2545,29 @@ document.addEventListener("keydown", (e) => {
       }
     }
 
+    // Finish short volume ramps before navigation, then stop rendering while
+    // detached. The playing HTMLAudioElement continues independently.
+    window.addEventListener('sp:before-page-swap', () => {
+      fades.forEach((f, i) => {
+        const a = players[i];
+        if (!a) return;
+        a.volume = f.to;
+        if (f.to === 0) {
+          a.pause();
+          if (f.resetOnPause) {
+            try { a.currentTime = 0; } catch (_) {}
+          }
+        }
+      });
+      fades.clear();
+
+      if (playingIndex >= 0 && players[playingIndex]) {
+        players[playingIndex].volume = MAXVOL;
+      } else {
+        setCassetteAudioPriority(false);
+      }
+    });
+
     idx.innerHTML = D.map((d, i) => `<button class="ca-archive-index-btn" data-ca-idx="${i}">${d[0]}<em class="ca-archive-index-year">${d[2]}</em></button>`).join('');
     const IB = [...idx.children], F = [...container.querySelectorAll('[data-ca-field]')]; let to, cs = -1;
     function show(i) {
@@ -2678,7 +2701,14 @@ document.addEventListener("keydown", (e) => {
     window.addEventListener('pointerup', endDrag);
     window.addEventListener('pointercancel', endDrag);
 
+    let cassetteRenderFrame = 0;
+
     function tick(now) {
+      if (!container.isConnected) {
+        cassetteRenderFrame = 0;
+        return;
+      }
+
       const dt = Math.min(.05, (now - last) / 1000 || .016), t = now / 1000; last = now;
       const v = tg - cur; cur += v * (1 - Math.exp(-dt * 5));
       ptr.sx += (ptr.x - ptr.sx) * (1 - Math.exp(-dt * 4)); ptr.sy += (ptr.y - ptr.sy) * (1 - Math.exp(-dt * 4));
@@ -2787,9 +2817,16 @@ document.addEventListener("keydown", (e) => {
       const ri = cl(Math.round(cur), 0, n - 1);
       if (ri !== cs) { cs = ri; show(ri); setTimeout(() => { if (cs === ri) bake(tapes[ri]); }, 600); }
       R.render(S, cam);
-      requestAnimationFrame(tick);
+      cassetteRenderFrame = requestAnimationFrame(tick);
     }
-    requestAnimationFrame(tick);
+
+    window.addEventListener('sp:after-page-swap', () => {
+      if (container.isConnected && !cassetteRenderFrame) {
+        cassetteRenderFrame = requestAnimationFrame(tick);
+      }
+    });
+
+    cassetteRenderFrame = requestAnimationFrame(tick);
   }
 
   window.initCassetteArchive = initCassetteArchive;
