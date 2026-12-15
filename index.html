@@ -18,7 +18,8 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 </head>
 
-<body id="top">
+<body id="top" data-page="home">
+<div id="sp-route-view" data-sp-route-view>
 <!-- CINEMATIC INTRO -->
 <div id="intro-overlay">
     <div class="intro-container">
@@ -47,7 +48,7 @@
         <li><a href="download.html">Download</a></li>
     </ul>
     <!-- From Uiverse.io by MuhammadHasann -->
-<button class="contact-btn" type="button" onclick="window.location.href='about.html#contact'">
+<button class="contact-btn" type="button" onclick="if (window.spNavigate) window.spNavigate('about.html#contact'); else window.location.href='about.html#contact'">
   Contact Us
   <div class="icon-1">
     <svg
@@ -846,6 +847,8 @@
     <a href="#top">BACK TO TOP ↑</a>
   </div>
 </footer>
+</div>
+
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>

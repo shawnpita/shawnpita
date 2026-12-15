@@ -1,34 +1,210 @@
 (() => {
-  const progress = document.querySelector(".sp-scroll-progress > span");
-  const yearNodes = document.querySelectorAll("[data-current-year]");
-  const updateProgress = () => {
-    if (!progress) return;
-    const total = document.documentElement.scrollHeight - window.innerHeight;
-    const amount = total > 0 ? Math.min(100, Math.max(0, window.scrollY / total * 100)) : 0;
-    progress.style.width = amount + "%";
-  };
+  "use strict";
 
-  yearNodes.forEach((node) => {
-    node.textContent = String(new Date().getFullYear());
-  });
+  function initSitePageFeatures(root = document) {
+    if (typeof window.__spPageFeatureCleanup === "function") {
+      window.__spPageFeatureCleanup();
+    }
 
-  updateProgress();
-  window.addEventListener("scroll", updateProgress, { passive: true });
-  window.addEventListener("resize", updateProgress);
+    const progress = root.querySelector(".sp-scroll-progress > span");
+    const updateProgress = () => {
+      if (!progress) return;
+      const total = document.documentElement.scrollHeight - window.innerHeight;
+      const amount = total > 0
+        ? Math.min(100, Math.max(0, window.scrollY / total * 100))
+        : 0;
+      progress.style.width = amount + "%";
+    };
 
-  const revealItems = document.querySelectorAll("[data-reveal]");
-  if (!("IntersectionObserver" in window)) {
-    revealItems.forEach((item) => item.classList.add("is-visible"));
+    root.querySelectorAll("[data-current-year]").forEach(node => {
+      node.textContent = String(new Date().getFullYear());
+    });
+
+    updateProgress();
+    window.addEventListener("scroll", updateProgress, { passive: true });
+    window.addEventListener("resize", updateProgress);
+
+    let revealObserver = null;
+    const revealItems = root.querySelectorAll("[data-reveal]");
+    if (!("IntersectionObserver" in window)) {
+      revealItems.forEach(item => item.classList.add("is-visible"));
+    } else {
+      revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        });
+      }, { threshold: 0.12, rootMargin: "0px 0px -36px 0px" });
+
+      revealItems.forEach(item => revealObserver.observe(item));
+    }
+
+    window.__spPageFeatureCleanup = () => {
+      window.removeEventListener("scroll", updateProgress);
+      window.removeEventListener("resize", updateProgress);
+      if (revealObserver) revealObserver.disconnect();
+    };
+  }
+
+  initSitePageFeatures(document);
+
+  // Full document navigation destroys browser audio. Keep the homepage DOM
+  // and its cassette runtime alive, replacing only the visible page content.
+  const initialRoot = document.querySelector("[data-sp-route-view]");
+  const hasCassetteRuntime =
+    !!document.querySelector("[data-ca-archive]") &&
+    typeof window.initCassetteArchive === "function";
+
+  // Direct visits to inner pages have no active cassette yet. Let their first
+  // trip to Home load normally; the persistent router starts on Home.
+  if (!initialRoot || !hasCassetteRuntime || window.__spPersistentRouterInstalled) {
     return;
   }
 
-  const revealObserver = new IntersectionObserver((entries, observer) => {
-    entries.forEach((entry) => {
-      if (!entry.isIntersecting) return;
-      entry.target.classList.add("is-visible");
-      observer.unobserve(entry.target);
-    });
-  }, { threshold: 0.12, rootMargin: "0px 0px -36px 0px" });
+  window.__spPersistentRouterInstalled = true;
+  history.scrollRestoration = "manual";
 
-  revealItems.forEach((item) => revealObserver.observe(item));
+  const siteBase = new URL(".", location.href).pathname;
+  const pageCache = new Map();
+  let activeEntry = {
+    root: initialRoot,
+    bodyClass: document.body.className,
+    bodyId: document.body.id,
+    page: document.body.dataset.page || "home",
+    title: document.title,
+    description: document.querySelector('meta[name="description"]')?.content || ""
+  };
+  let navigationSequence = 0;
+
+  const routeKey = url => {
+    let path = url.pathname;
+    if (path.endsWith("/index.html")) path = path.slice(0, -"index.html".length);
+    return path.endsWith("/") ? path : path;
+  };
+
+  const currentKey = () => routeKey(new URL(location.href));
+  pageCache.set(currentKey(), activeEntry);
+
+  function scrollToLocation(url) {
+    if (url.hash) {
+      let id = url.hash.slice(1);
+      try { id = decodeURIComponent(id); } catch (_) {}
+      const target = document.getElementById(id);
+      if (target) {
+        target.scrollIntoView({ block: "start" });
+        return;
+      }
+    }
+    window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+  }
+
+  function applyPageMetadata(entry) {
+    document.body.id = entry.bodyId || "top";
+    document.body.className = entry.bodyClass || "";
+    if (entry.page) document.body.dataset.page = entry.page;
+    else delete document.body.dataset.page;
+    if (entry.title) document.title = entry.title;
+
+    const description = document.querySelector('meta[name="description"]');
+    if (description && entry.description) description.content = entry.description;
+  }
+
+  async function loadEntry(url, key, sequence) {
+    if (pageCache.has(key)) return pageCache.get(key);
+
+    const response = await fetch(url.href, {
+      credentials: "same-origin",
+      headers: { "X-SP-Page-Navigation": "1" }
+    });
+    if (!response.ok) throw new Error("Page request failed: " + response.status);
+
+    const html = await response.text();
+    const parsed = new DOMParser().parseFromString(html, "text/html");
+    const root = parsed.querySelector("[data-sp-route-view]");
+    if (!root) throw new Error("The destination page has no route content.");
+
+    const entry = {
+      root,
+      bodyClass: parsed.body.className,
+      bodyId: parsed.body.id,
+      page: parsed.body.dataset.page || "",
+      title: parsed.title,
+      description: parsed.querySelector('meta[name="description"]')?.content || ""
+    };
+
+    if (sequence === navigationSequence) pageCache.set(key, entry);
+    return entry;
+  }
+
+  async function navigate(destination, addHistory = true) {
+    const url = new URL(destination, location.href);
+    if (url.origin !== location.origin || !url.pathname.startsWith(siteBase)) return false;
+
+    const key = routeKey(url);
+    const oldKey = currentKey();
+
+    // Same-page links can scroll without destroying the current DOM.
+    if (key === oldKey) {
+      if (addHistory && url.href !== location.href) {
+        history.pushState({ spPage: true }, "", url.href);
+      }
+      scrollToLocation(url);
+      return true;
+    }
+
+    const sequence = ++navigationSequence;
+
+    try {
+      const nextEntry = await loadEntry(url, key, sequence);
+      if (sequence !== navigationSequence) return true;
+
+      pageCache.set(oldKey, activeEntry);
+      window.dispatchEvent(new CustomEvent("sp:before-page-swap", {
+        detail: { from: activeEntry.page, to: nextEntry.page }
+      }));
+
+      activeEntry.root.remove();
+      document.body.appendChild(nextEntry.root);
+      activeEntry = nextEntry;
+      applyPageMetadata(activeEntry);
+      initSitePageFeatures(activeEntry.root);
+
+      if (addHistory) {
+        history.pushState({ spPage: true }, "", url.href);
+      }
+      requestAnimationFrame(() => scrollToLocation(url));
+      window.dispatchEvent(new CustomEvent("sp:after-page-swap", {
+        detail: { page: activeEntry.page, url: url.href }
+      }));
+      return true;
+    } catch (error) {
+      console.warn("Portfolio navigation fallback:", error);
+      if (addHistory) location.assign(url.href);
+      return false;
+    }
+  }
+
+  // Used by the homepage's existing contact button.
+  window.spNavigate = href => navigate(new URL(href, location.href), true);
+
+  document.addEventListener("click", event => {
+    if (event.defaultPrevented || event.button !== 0 ||
+        event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+    const anchor = event.target.closest && event.target.closest("a[href]");
+    if (!anchor || anchor.hasAttribute("download") ||
+        (anchor.target && anchor.target.toLowerCase() !== "_self") ||
+        anchor.relList.contains("external")) return;
+
+    const url = new URL(anchor.href, location.href);
+    if (url.origin !== location.origin || !url.pathname.startsWith(siteBase)) return;
+
+    event.preventDefault();
+    navigate(url, true);
+  });
+
+  window.addEventListener("popstate", () => {
+    navigate(new URL(location.href), false);
+  });
 })();
