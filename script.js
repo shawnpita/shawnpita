@@ -2799,8 +2799,13 @@ document.addEventListener("keydown", (e) => {
     const ptr = { x: 0, y: 0, sx: 0, sy: 0 }, rc = new THREE.Raycaster(), m2 = new THREE.Vector2();
     const step = s => { tg = cl(Math.round(tg) + s, 0, n - 1); };
 
-    // Scoped wheel: scrolls tapes while within bounds, yields to host page at ends
+    // Scoped wheel: only the center lane browses tapes. Edge scrolling stays with the page.
     container.addEventListener('wheel', e => {
+      const rect = container.getBoundingClientRect();
+      const middleStart = rect.left + rect.width * (1 / 3);
+      const middleEnd = rect.left + rect.width * (2 / 3);
+      if (e.clientX < middleStart || e.clientX > middleEnd) return;
+
       const delta = e.deltaY + e.deltaX;
       if (Math.abs(delta) < 8) return;
       const dir = delta > 0 ? 1 : -1;

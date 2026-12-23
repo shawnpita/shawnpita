@@ -1820,3 +1820,34 @@ body:not(.sp-page-body) .contact-btn .icon-3{display:none}
     height: 30px;
   }
 }
+
+
+/* ==========================================================
+   HOME ABOUT → CASSETTE BLEND
+   Add a deep, localized green glow only at the cassette-facing
+   lower edge. The original upper and middle sage tones remain.
+========================================================== */
+body#top[data-page="home"] .sp-home-about::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: clamp(150px, 18vw, 240px);
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse 82% 100% at 52% 100%,
+      rgba(24, 54, 30, .38) 0%,
+      rgba(34, 62, 35, .24) 42%,
+      rgba(43, 65, 39, .09) 68%,
+      transparent 100%
+    ),
+    linear-gradient(
+      180deg,
+      transparent 0%,
+      rgba(29, 51, 29, .035) 48%,
+      rgba(29, 51, 29, .12) 100%
+    );
+}
