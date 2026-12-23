@@ -2734,8 +2734,8 @@ body#top[data-page="home"] .hero.hero-bubble-fallback .floating-shape {
     line-height: 1;
     opacity: 1 !important;
     visibility: visible !important;
-    filter: none;
-    text-shadow: none;
+    filter: drop-shadow(0 0 3px currentColor);
+    text-shadow: 0 0 2px currentColor;
     animation: serviceIconBob 4.6s ease-in-out infinite;
     animation-delay: calc(var(--float-index) * -360ms);
   }
@@ -2767,16 +2767,16 @@ body#top[data-page="home"] .hero.hero-bubble-fallback .floating-shape {
   #carouselWrapper-MDDR article[data-index="0"] .service-float-MDDR:nth-child(5) > i { color: #7184e8 !important; }
   #carouselWrapper-MDDR article[data-index="0"] .service-float-MDDR:nth-child(6) > i { color: #242a32 !important; }
 
-  #carouselWrapper-MDDR article[data-index="1"] .service-float-MDDR:nth-child(1) > i { color: #4285f4 !important; }
+  #carouselWrapper-MDDR article[data-index="1"] .service-float-MDDR:nth-child(1) > i { color: #8f2525 !important; }
   #carouselWrapper-MDDR article[data-index="1"] .service-float-MDDR:nth-child(2) > i { color: #ff9900 !important; }
   #carouselWrapper-MDDR article[data-index="1"] .service-float-MDDR:nth-child(3) > i { color: #f05138 !important; }
   #carouselWrapper-MDDR article[data-index="1"] .service-float-MDDR:nth-child(4) > i { color: #3776ab !important; }
   #carouselWrapper-MDDR article[data-index="1"] .service-float-MDDR:nth-child(5) > i { color: #29c978 !important; }
   #carouselWrapper-MDDR article[data-index="1"] .service-float-MDDR:nth-child(6) > i { color: #635bff !important; }
 
-  #carouselWrapper-MDDR article[data-index="2"] .service-float-MDDR:nth-child(1) > i { color: #ec4899 !important; }
-  #carouselWrapper-MDDR article[data-index="2"] .service-float-MDDR:nth-child(2) > i { color: #38bdf8 !important; }
-  #carouselWrapper-MDDR article[data-index="2"] .service-float-MDDR:nth-child(3) > i { color: #34d399 !important; }
+  #carouselWrapper-MDDR article[data-index="2"] .service-float-MDDR:nth-child(1) > i { color: #111111 !important; }
+  #carouselWrapper-MDDR article[data-index="2"] .service-float-MDDR:nth-child(2) > i { color: #111111 !important; }
+  #carouselWrapper-MDDR article[data-index="2"] .service-float-MDDR:nth-child(3) > i { color: #111111 !important; }
   #carouselWrapper-MDDR article[data-index="2"] .service-float-MDDR:nth-child(4) > i { color: #ff6b35 !important; }
   #carouselWrapper-MDDR article[data-index="2"] .service-float-MDDR:nth-child(5) > i { color: #a78bfa !important; }
   #carouselWrapper-MDDR article[data-index="2"] .service-float-MDDR:nth-child(6) > i { color: #ff1744 !important; }
@@ -2785,7 +2785,7 @@ body#top[data-page="home"] .hero.hero-bubble-fallback .floating-shape {
   #carouselWrapper-MDDR article[data-index="3"] .service-float-MDDR:nth-child(2) > i { color: #e1306c !important; }
   #carouselWrapper-MDDR article[data-index="3"] .service-float-MDDR:nth-child(3) > i { color: #20242b !important; }
   #carouselWrapper-MDDR article[data-index="3"] .service-float-MDDR:nth-child(4) > i { color: #e60023 !important; }
-  #carouselWrapper-MDDR article[data-index="3"] .service-float-MDDR:nth-child(5) > i { color: #16c7d8 !important; }
+  #carouselWrapper-MDDR article[data-index="3"] .service-float-MDDR:nth-child(5) > i { color: #111111 !important; }
   #carouselWrapper-MDDR article[data-index="3"] .service-float-MDDR:nth-child(6) > i { color: #8b5cf6 !important; }
 
   /* Keep the larger floating badges fully visible around the card edges. */
@@ -2880,59 +2880,141 @@ body#top[data-page="home"] .hero.hero-bubble-fallback .floating-shape {
     border-left: 1px solid rgba(255,255,255,.16);
   }
 
-  /* One moving light stays on the lower-right corner only. It turns up
-     the right edge, then sweeps left along the bottom edge of the card. */
+  /* Explicit SVG stroke tracing: the dash travels along the bottom-right
+     corner, up the side, then back along the bottom edge. */
   #carouselWrapper-MDDR > main > article::after {
-    content: "";
+    content: none !important;
+    display: none !important;
+  }
+  #carouselWrapper-MDDR .service-corner-trace-MDDR {
     position: absolute;
     z-index: 24;
-    right: 1px;
-    bottom: 1px;
-    width: 70px;
-    height: 3px;
-    border-radius: 999px;
-    background: linear-gradient(
-      90deg,
-      transparent 0%,
-      var(--service-glow) 28%,
-      #fff 52%,
-      var(--service-glow) 74%,
-      transparent 100%
-    );
-    box-shadow:
-      0 0 6px var(--service-glow),
-      0 0 12px color-mix(in srgb, var(--service-glow) 48%, transparent);
-    transform-origin: calc(100% - 1px) 50%;
-    opacity: .3;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
     pointer-events: none;
-    animation: serviceCardCornerFlow 3.2s cubic-bezier(.45,0,.55,1) infinite;
   }
-  #carouselWrapper-MDDR > main > article:not([data-status="active"])::after {
+  #carouselWrapper-MDDR .service-corner-track-MDDR,
+  #carouselWrapper-MDDR .service-corner-beam-MDDR {
+    fill: none;
+    stroke: var(--service-glow);
+    stroke-linecap: round;
+  }
+  #carouselWrapper-MDDR .service-corner-track-MDDR {
+    stroke-width: 1.6;
     opacity: .16;
+  }
+  #carouselWrapper-MDDR .service-corner-beam-MDDR {
+    stroke-width: 2.6;
+    stroke-dasharray: 20 80;
+    stroke-dashoffset: 100;
+    opacity: .98;
+    filter: drop-shadow(0 0 4px var(--service-glow)) drop-shadow(0 0 2px rgba(255,255,255,.78));
+    animation: serviceCornerTrace 2.35s linear infinite;
+  }
+  #carouselWrapper-MDDR > main > article:not([data-status="active"]) .service-corner-beam-MDDR {
+    opacity: .18;
     animation-play-state: paused;
   }
-
-  @keyframes serviceCardCornerFlow {
-    0%, 12% {
-      transform: rotate(0deg) translateX(0);
-      opacity: .25;
-    }
-    31% {
-      transform: rotate(0deg) translateX(0);
-      opacity: .95;
-    }
-    49% {
-      transform: rotate(90deg) translateX(0);
-      opacity: 1;
-    }
-    73% {
-      transform: rotate(0deg) translateX(-68px);
-      opacity: .9;
-    }
-    100% {
-      transform: rotate(0deg) translateX(-68px);
-      opacity: .22;
-    }
+  @keyframes serviceCornerTrace {
+    from { stroke-dashoffset: 100; }
+    to { stroke-dashoffset: 0; }
   }
 }
 
+
+
+/* ==========================================================
+   MOBILE SERVICE CARDS — visible floating icon dock and clear
+   separation before the following homepage section.
+========================================================== */
+@media (max-width: 900px) {
+  #carouselWrapper-MDDR {
+    margin-bottom: clamp(124px, 32vw, 156px) !important;
+  }
+
+  #carouselWrapper-MDDR > main {
+    overflow: visible !important;
+  }
+
+  #carouselWrapper-MDDR > main > article {
+    overflow: visible !important;
+  }
+
+  #carouselWrapper-MDDR > main > article > .article-icons-MDDR {
+    position: absolute !important;
+    z-index: 22 !important;
+    top: 12px !important;
+    left: 50% !important;
+    right: auto !important;
+    bottom: auto !important;
+    display: grid !important;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    align-items: center;
+    justify-items: center;
+    gap: 6px;
+    width: min(360px, calc(100% - 28px));
+    height: 42px;
+    padding: 0;
+    overflow: visible !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    transform: translateX(-50%) !important;
+    pointer-events: none;
+    container-type: normal;
+  }
+
+  #carouselWrapper-MDDR .service-float-MDDR {
+    position: relative !important;
+    inset: auto !important;
+    display: grid !important;
+    place-items: center;
+    width: clamp(30px, 8.2vw, 36px) !important;
+    height: clamp(30px, 8.2vw, 36px) !important;
+    margin: 0;
+    border: 1px solid rgba(255,255,255,.96);
+    border-radius: 50%;
+    background:
+      radial-gradient(circle at 29% 22%, rgba(255,255,255,1) 0 13%, transparent 40%),
+      linear-gradient(145deg, rgba(255,255,255,.98), rgba(233,241,231,.94));
+    box-shadow:
+      0 5px 14px rgba(13,22,15,.16),
+      0 0 9px rgba(255,255,255,.28),
+      inset 0 1px 0 rgba(255,255,255,1);
+    -webkit-backdrop-filter: blur(9px) saturate(140%);
+    backdrop-filter: blur(9px) saturate(140%);
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+    animation: serviceIconBob 4.6s ease-in-out infinite !important;
+    animation-delay: calc(var(--float-index) * -340ms) !important;
+    transition: box-shadow .25s ease;
+  }
+
+  #carouselWrapper-MDDR .service-float-MDDR > i {
+    display: block;
+    font-size: clamp(16px, 4.1vw, 19px) !important;
+    line-height: 1;
+    opacity: 1 !important;
+    visibility: visible !important;
+    filter: drop-shadow(0 0 3px currentColor);
+    text-shadow: 0 0 2px currentColor;
+  }
+
+  #carouselWrapper-MDDR .service-corner-trace-MDDR {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #carouselWrapper-MDDR .service-corner-beam-MDDR,
+  #carouselWrapper-MDDR .service-float-MDDR,
+  #carouselWrapper-MDDR .service-float-MDDR > i {
+    animation: none !important;
+  }
+  #carouselWrapper-MDDR .service-corner-beam-MDDR {
+    stroke-dashoffset: 0;
+  }
+}
