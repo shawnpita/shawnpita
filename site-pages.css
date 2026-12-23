@@ -3437,3 +3437,176 @@ body#top[data-page="home"] #sp-route-view {
   max-width: 100%;
   min-width: 0;
 }
+
+
+/* ==========================================================
+   FULL-BLEED INTERIOR HERO + COMPACT PAGE BRAND
+   Scoped to About, Explore and Download; homepage remains unchanged.
+========================================================== */
+body.sp-page-body[data-page="about"] .sp-page-main,
+body.sp-page-body[data-page="explore"] .sp-page-main,
+body.sp-page-body[data-page="download"] .sp-page-main {
+  padding-top: 0;
+}
+
+body.sp-page-body[data-page="about"] .sp-page-hero,
+body.sp-page-body[data-page="explore"] .sp-page-hero,
+body.sp-page-body[data-page="download"] .sp-page-hero {
+  min-height: min(880px, 100svh);
+}
+
+body.sp-page-body[data-page="about"] .sp-nav-brand,
+body.sp-page-body[data-page="explore"] .sp-nav-brand,
+body.sp-page-body[data-page="download"] .sp-nav-brand {
+  color: #fff;
+  transition: transform .28s cubic-bezier(.2,.7,.2,1);
+}
+
+body.sp-page-body[data-page="about"] .sp-nav-brand > span,
+body.sp-page-body[data-page="explore"] .sp-nav-brand > span,
+body.sp-page-body[data-page="download"] .sp-nav-brand > span {
+  position: relative;
+  display: inline-block;
+  color: #fff;
+  transition: color .25s ease, letter-spacing .3s ease, text-shadow .25s ease;
+}
+
+body.sp-page-body[data-page="about"] .sp-nav-brand > span::after,
+body.sp-page-body[data-page="explore"] .sp-nav-brand > span::after,
+body.sp-page-body[data-page="download"] .sp-nav-brand > span::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0;
+  height: 1px;
+  background: rgba(255,255,255,.9);
+  box-shadow: 0 0 8px rgba(255,255,255,.3);
+  transition: width .3s cubic-bezier(.2,.7,.2,1);
+}
+
+body.sp-page-body[data-page="about"] .sp-nav-brand img,
+body.sp-page-body[data-page="explore"] .sp-nav-brand img,
+body.sp-page-body[data-page="download"] .sp-nav-brand img {
+  transition: transform .28s cubic-bezier(.2,.7,.2,1), box-shadow .28s ease;
+}
+
+body.sp-page-body[data-page="about"] .sp-nav-brand:hover,
+body.sp-page-body[data-page="explore"] .sp-nav-brand:hover,
+body.sp-page-body[data-page="download"] .sp-nav-brand:hover {
+  transform: translateY(-2px);
+}
+
+body.sp-page-body[data-page="about"] .sp-nav-brand:hover > span,
+body.sp-page-body[data-page="explore"] .sp-nav-brand:hover > span,
+body.sp-page-body[data-page="download"] .sp-nav-brand:hover > span {
+  letter-spacing: .14em;
+  text-shadow: 0 0 14px rgba(255,255,255,.24);
+}
+
+body.sp-page-body[data-page="about"] .sp-nav-brand:hover > span::after,
+body.sp-page-body[data-page="explore"] .sp-nav-brand:hover > span::after,
+body.sp-page-body[data-page="download"] .sp-nav-brand:hover > span::after {
+  width: 100%;
+}
+
+body.sp-page-body[data-page="about"] .sp-nav-brand:hover img,
+body.sp-page-body[data-page="explore"] .sp-nav-brand:hover img,
+body.sp-page-body[data-page="download"] .sp-nav-brand:hover img {
+  transform: scale(1.045);
+  box-shadow: 0 0 22px rgba(255,255,255,.22);
+}
+
+body.sp-page-body[data-page="about"] .sp-nav-brand:active,
+body.sp-page-body[data-page="explore"] .sp-nav-brand:active,
+body.sp-page-body[data-page="download"] .sp-nav-brand:active {
+  transform: scale(.97);
+}
+
+body.sp-page-body[data-page="about"] .sp-nav-brand:focus-visible,
+body.sp-page-body[data-page="explore"] .sp-nav-brand:focus-visible,
+body.sp-page-body[data-page="download"] .sp-nav-brand:focus-visible {
+  outline: 1px solid rgba(255,255,255,.7);
+  outline-offset: 5px;
+  border-radius: 8px;
+}
+
+@media (max-width: 720px) {
+  body.sp-page-body[data-page="about"] .sp-page-hero,
+  body.sp-page-body[data-page="explore"] .sp-page-hero,
+  body.sp-page-body[data-page="download"] .sp-page-hero {
+    min-height: 100svh;
+  }
+
+  body.sp-page-body[data-page="about"] .sp-nav-brand,
+  body.sp-page-body[data-page="explore"] .sp-nav-brand,
+  body.sp-page-body[data-page="download"] .sp-nav-brand {
+    flex: 0 1 auto;
+    min-width: 0;
+    gap: 4px;
+  }
+
+  body.sp-page-body[data-page="about"] .sp-nav-brand img,
+  body.sp-page-body[data-page="explore"] .sp-nav-brand img,
+  body.sp-page-body[data-page="download"] .sp-nav-brand img {
+    flex: 0 0 27px;
+    width: 27px;
+    height: 27px;
+    border-radius: 8px;
+  }
+
+  body.sp-page-body[data-page="about"] .sp-nav-brand > span,
+  body.sp-page-body[data-page="explore"] .sp-nav-brand > span,
+  body.sp-page-body[data-page="download"] .sp-nav-brand > span {
+    font-size: clamp(8px, 2.2vw, 10px);
+    letter-spacing: .015em;
+  }
+}
+
+@media (max-width: 390px) {
+  body.sp-page-body[data-page="about"] .sp-nav-brand > span,
+  body.sp-page-body[data-page="explore"] .sp-nav-brand > span,
+  body.sp-page-body[data-page="download"] .sp-nav-brand > span {
+    display: inline-block;
+    font-size: 8px;
+    letter-spacing: 0;
+  }
+
+  body.sp-page-body[data-page="about"] .sp-nav-links,
+  body.sp-page-body[data-page="explore"] .sp-nav-links,
+  body.sp-page-body[data-page="download"] .sp-nav-links {
+    gap: 5px;
+  }
+
+  body.sp-page-body[data-page="about"] .sp-nav-cta,
+  body.sp-page-body[data-page="explore"] .sp-nav-cta,
+  body.sp-page-body[data-page="download"] .sp-nav-cta {
+    padding: 8px 6px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.sp-page-body[data-page="about"] .sp-nav-brand,
+  body.sp-page-body[data-page="explore"] .sp-nav-brand,
+  body.sp-page-body[data-page="download"] .sp-nav-brand,
+  body.sp-page-body[data-page="about"] .sp-nav-brand img,
+  body.sp-page-body[data-page="explore"] .sp-nav-brand img,
+  body.sp-page-body[data-page="download"] .sp-nav-brand img,
+  body.sp-page-body[data-page="about"] .sp-nav-brand > span,
+  body.sp-page-body[data-page="explore"] .sp-nav-brand > span,
+  body.sp-page-body[data-page="download"] .sp-nav-brand > span,
+  body.sp-page-body[data-page="about"] .sp-nav-brand > span::after,
+  body.sp-page-body[data-page="explore"] .sp-nav-brand > span::after,
+  body.sp-page-body[data-page="download"] .sp-nav-brand > span::after {
+    transition: none;
+  }
+
+  body.sp-page-body[data-page="about"] .sp-nav-brand:hover,
+  body.sp-page-body[data-page="explore"] .sp-nav-brand:hover,
+  body.sp-page-body[data-page="download"] .sp-nav-brand:hover,
+  body.sp-page-body[data-page="about"] .sp-nav-brand:hover img,
+  body.sp-page-body[data-page="explore"] .sp-nav-brand:hover img,
+  body.sp-page-body[data-page="download"] .sp-nav-brand:hover img {
+    transform: none;
+  }
+}
