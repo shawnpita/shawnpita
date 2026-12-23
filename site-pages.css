@@ -1911,7 +1911,7 @@ body#top[data-page="home"] .sp-home-hero-waves {
   width: 100%;
   height: clamp(170px, 21vh, 230px);
   margin-top: -122px;
-  margin-bottom: -138px;
+  margin-bottom: calc(52px - clamp(170px, 21vh, 230px));
   overflow: hidden;
   isolation: isolate;
   pointer-events: none;
@@ -1984,7 +1984,7 @@ body#top[data-page="home"] .parental-label {
   body#top[data-page="home"] .sp-home-hero-waves {
     height: clamp(120px, 16vh, 150px);
     margin-top: -82px;
-    margin-bottom: -92px;
+    margin-bottom: calc(82px - clamp(120px, 16vh, 150px));
     background:
       radial-gradient(ellipse 100% 54% at 50% 8%, rgba(113, 204, 145, .09), transparent 74%),
       linear-gradient(
