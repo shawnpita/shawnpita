@@ -3260,24 +3260,49 @@ document.addEventListener("keydown", (e) => {
   document.addEventListener("sp:after-page-swap", boot);
 })();
 
-/* Match the subtle perimeter trace to the card's real rounded corner. */
+/* Trace the Next button's lower edge, around the card corner, and up to its top-right edge. */
 (() => {
   const cards = document.querySelectorAll("#carouselWrapper-MDDR > main > article");
   if (!cards.length) return;
+
   const update = card => {
-    const w = card.clientWidth, h = card.clientHeight;
+    const w = card.clientWidth;
+    const h = card.clientHeight;
     const svg = card.querySelector(".service-corner-trace-MDDR");
+    const nextButton = card.querySelector(".article-nav-section-MDDR .article-nav-button-MDDR:nth-child(2)");
     if (!w || !h || !svg) return;
-    const radius = Math.min(parseFloat(getComputedStyle(card).borderBottomRightRadius) || 30, w / 2, h / 2);
-    const inset = 1.5, reach = Math.min(70, w * .2, h * .25);
+
+    const cardRect = card.getBoundingClientRect();
+    const buttonRect = nextButton?.getBoundingClientRect();
+    const scaleX = cardRect.width ? w / cardRect.width : 1;
+    const scaleY = cardRect.height ? h / cardRect.height : 1;
+    const radius = Math.min(
+      parseFloat(getComputedStyle(card).borderBottomRightRadius) || 30,
+      w / 2,
+      h / 2
+    );
+    const inset = 1.5;
+    const startX = buttonRect
+      ? Math.max(inset, Math.min(w - radius - inset, (buttonRect.left - cardRect.left) * scaleX))
+      : Math.max(inset, w * .5);
+    const endY = buttonRect
+      ? Math.max(inset, Math.min(h - radius - inset, (buttonRect.top - cardRect.top) * scaleY))
+      : Math.max(inset, h - 70);
+    const cornerX = w - radius;
+    const cornerY = h - radius;
+    const cornerRadius = Math.max(1, radius - inset);
+
     svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
-    const d = `M ${w - radius - reach} ${h - inset} H ${w - radius} A ${radius - inset} ${radius - inset} 0 0 0 ${w - inset} ${h - radius} V ${h - radius - reach}`;
+    const d = `M ${startX} ${h - inset} H ${cornerX} A ${cornerRadius} ${cornerRadius} 0 0 0 ${w - inset} ${cornerY} V ${endY}`;
     svg.querySelectorAll("path").forEach(path => path.setAttribute("d", d));
   };
+
   const refresh = () => cards.forEach(update);
   if ("ResizeObserver" in window) {
     const observer = new ResizeObserver(refresh);
     cards.forEach(card => observer.observe(card));
-  } else window.addEventListener("resize", refresh);
+  } else {
+    window.addEventListener("resize", refresh);
+  }
   refresh();
 })();

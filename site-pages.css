@@ -3551,3 +3551,115 @@ body#top[data-page="home"] .phone-overlay .glow-btn::after {
     font-size: 20px !important;
   }
 }
+
+
+/* Final mobile perimeter pass: larger badges, varied edge positions and
+   restrained independent drift. Card sizing and content layout stay intact. */
+@media (max-width: 900px) {
+  #carouselWrapper-MDDR > main > article > .article-icons-MDDR {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    display: block !important;
+    overflow: visible !important;
+    transform: none !important;
+    z-index: 24 !important;
+    pointer-events: none !important;
+  }
+
+  #carouselWrapper-MDDR > main > article .service-float-MDDR {
+    position: absolute !important;
+    left: var(--edge-x) !important;
+    top: var(--edge-y) !important;
+    right: auto !important;
+    bottom: auto !important;
+    width: clamp(46px, 13vw, 54px) !important;
+    height: clamp(46px, 13vw, 54px) !important;
+    transform: translate3d(-50%, -50%, 0) rotate(-5deg) !important;
+    animation: spMobileEdgeDrift 6.2s ease-in-out infinite !important;
+    animation-delay: calc(var(--float-index, 0) * -720ms) !important;
+  }
+
+  #carouselWrapper-MDDR > main > article .service-float-MDDR > i {
+    font-size: clamp(21px, 6vw, 26px) !important;
+  }
+
+  /* Each service gets its own loose, asymmetrical arrangement around the
+     card perimeter instead of repeating a rigid row or side-by-side pattern. */
+  #carouselWrapper-MDDR article[data-index="0"] .service-float-MDDR:nth-child(1) { --edge-x: 17%; --edge-y: 7%; --edge-drift-x: 5px; --edge-drift-y: 4px; }
+  #carouselWrapper-MDDR article[data-index="0"] .service-float-MDDR:nth-child(2) { --edge-x: 82%; --edge-y: 9%; --edge-drift-x: -5px; --edge-drift-y: 6px; }
+  #carouselWrapper-MDDR article[data-index="0"] .service-float-MDDR:nth-child(3) { --edge-x: 9%; --edge-y: 45%; --edge-drift-x: 4px; --edge-drift-y: -6px; }
+  #carouselWrapper-MDDR article[data-index="0"] .service-float-MDDR:nth-child(4) { --edge-x: 92%; --edge-y: 62%; --edge-drift-x: -5px; --edge-drift-y: 5px; }
+  #carouselWrapper-MDDR article[data-index="0"] .service-float-MDDR:nth-child(5) { --edge-x: 30%; --edge-y: 93%; --edge-drift-x: 6px; --edge-drift-y: -4px; }
+  #carouselWrapper-MDDR article[data-index="0"] .service-float-MDDR:nth-child(6) { --edge-x: 75%; --edge-y: 92%; --edge-drift-x: -4px; --edge-drift-y: -6px; }
+
+  #carouselWrapper-MDDR article[data-index="1"] .service-float-MDDR:nth-child(1) { --edge-x: 9%; --edge-y: 24%; --edge-drift-x: 5px; --edge-drift-y: -4px; }
+  #carouselWrapper-MDDR article[data-index="1"] .service-float-MDDR:nth-child(2) { --edge-x: 91%; --edge-y: 17%; --edge-drift-x: -4px; --edge-drift-y: 5px; }
+  #carouselWrapper-MDDR article[data-index="1"] .service-float-MDDR:nth-child(3) { --edge-x: 9%; --edge-y: 68%; --edge-drift-x: 5px; --edge-drift-y: 4px; }
+  #carouselWrapper-MDDR article[data-index="1"] .service-float-MDDR:nth-child(4) { --edge-x: 91%; --edge-y: 73%; --edge-drift-x: -5px; --edge-drift-y: -4px; }
+  #carouselWrapper-MDDR article[data-index="1"] .service-float-MDDR:nth-child(5) { --edge-x: 38%; --edge-y: 93%; --edge-drift-x: 4px; --edge-drift-y: -5px; }
+  #carouselWrapper-MDDR article[data-index="1"] .service-float-MDDR:nth-child(6) { --edge-x: 77%; --edge-y: 7%; --edge-drift-x: -5px; --edge-drift-y: 5px; }
+
+  #carouselWrapper-MDDR article[data-index="2"] .service-float-MDDR:nth-child(1) { --edge-x: 21%; --edge-y: 7%; --edge-drift-x: 5px; --edge-drift-y: 4px; }
+  #carouselWrapper-MDDR article[data-index="2"] .service-float-MDDR:nth-child(2) { --edge-x: 79%; --edge-y: 8%; --edge-drift-x: -5px; --edge-drift-y: 5px; }
+  #carouselWrapper-MDDR article[data-index="2"] .service-float-MDDR:nth-child(3) { --edge-x: 9%; --edge-y: 51%; --edge-drift-x: 4px; --edge-drift-y: -5px; }
+  #carouselWrapper-MDDR article[data-index="2"] .service-float-MDDR:nth-child(4) { --edge-x: 91%; --edge-y: 42%; --edge-drift-x: -4px; --edge-drift-y: 5px; }
+  #carouselWrapper-MDDR article[data-index="2"] .service-float-MDDR:nth-child(5) { --edge-x: 27%; --edge-y: 93%; --edge-drift-x: 5px; --edge-drift-y: -5px; }
+  #carouselWrapper-MDDR article[data-index="2"] .service-float-MDDR:nth-child(6) { --edge-x: 73%; --edge-y: 92%; --edge-drift-x: -5px; --edge-drift-y: -4px; }
+
+  #carouselWrapper-MDDR article[data-index="3"] .service-float-MDDR:nth-child(1) { --edge-x: 9%; --edge-y: 37%; --edge-drift-x: 5px; --edge-drift-y: 4px; }
+  #carouselWrapper-MDDR article[data-index="3"] .service-float-MDDR:nth-child(2) { --edge-x: 91%; --edge-y: 24%; --edge-drift-x: -5px; --edge-drift-y: 4px; }
+  #carouselWrapper-MDDR article[data-index="3"] .service-float-MDDR:nth-child(3) { --edge-x: 9%; --edge-y: 76%; --edge-drift-x: 4px; --edge-drift-y: -5px; }
+  #carouselWrapper-MDDR article[data-index="3"] .service-float-MDDR:nth-child(4) { --edge-x: 91%; --edge-y: 64%; --edge-drift-x: -4px; --edge-drift-y: 5px; }
+  #carouselWrapper-MDDR article[data-index="3"] .service-float-MDDR:nth-child(5) { --edge-x: 32%; --edge-y: 7%; --edge-drift-x: 5px; --edge-drift-y: 5px; }
+  #carouselWrapper-MDDR article[data-index="3"] .service-float-MDDR:nth-child(6) { --edge-x: 77%; --edge-y: 93%; --edge-drift-x: -5px; --edge-drift-y: -5px; }
+}
+
+@keyframes spMobileEdgeDrift {
+  0%, 100% {
+    transform: translate3d(-50%, -50%, 0) rotate(-5deg);
+  }
+  50% {
+    transform: translate3d(
+      calc(-50% + var(--edge-drift-x, 5px)),
+      calc(-50% + var(--edge-drift-y, -5px)),
+      0
+    ) rotate(6deg);
+  }
+}
+
+@media (max-width: 390px) {
+  #carouselWrapper-MDDR > main > article .service-float-MDDR {
+    width: 44px !important;
+    height: 44px !important;
+  }
+  #carouselWrapper-MDDR > main > article .service-float-MDDR > i {
+    font-size: 20px !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #carouselWrapper-MDDR > main > article .service-float-MDDR {
+    animation: none !important;
+    transform: translate3d(-50%, -50%, 0) !important;
+  }
+}
+
+/* Prevent viewport-wide elements from exposing a thin horizontal strip
+   along the right edge while keeping intentional vertical overflow intact. */
+html {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+}
+body#top[data-page="home"] {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+}
+body#top[data-page="home"] #sp-route-view {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
