@@ -1909,20 +1909,21 @@ body#top[data-page="home"] .sp-home-hero-waves {
   position: relative;
   z-index: 1;
   width: 100%;
-  height: clamp(170px, 21vh, 230px);
+  height: clamp(230px, 29vh, 320px);
   margin-top: -122px;
-  margin-bottom: calc(52px - clamp(170px, 21vh, 230px));
+  margin-bottom: calc(52px - clamp(230px, 29vh, 320px));
   overflow: hidden;
   isolation: isolate;
   pointer-events: none;
   background:
-    radial-gradient(ellipse 90% 58% at 48% 18%, rgba(90, 205, 137, .20), transparent 72%),
+    radial-gradient(ellipse 95% 48% at 48% 2%, rgba(39, 58, 36, .30), transparent 76%),
     linear-gradient(
       180deg,
       rgba(255,255,255,0) 0%,
-      rgba(255,255,255,0) 43%,
-      rgba(255,255,255,.16) 62%,
-      rgba(255,255,255,.66) 84%,
+      rgba(39,58,36,.14) 18%,
+      rgba(62,82,48,.10) 43%,
+      rgba(255,255,255,.22) 66%,
+      rgba(255,255,255,.76) 88%,
       #fff 100%
     );
 }
@@ -1932,8 +1933,8 @@ body#top[data-page="home"] .sp-home-hero-waves::before {
   inset: 10% -8% 0;
   z-index: 0;
   background:
-    radial-gradient(ellipse at 28% 44%, rgba(93, 222, 150, .30), transparent 48%),
-    radial-gradient(ellipse at 74% 54%, rgba(197, 223, 139, .25), transparent 46%);
+    radial-gradient(ellipse at 28% 30%, rgba(36, 59, 35, .38), transparent 52%),
+    radial-gradient(ellipse at 74% 42%, rgba(73, 91, 50, .28), transparent 48%);
   filter: blur(22px);
   opacity: .96;
 }
@@ -1966,6 +1967,15 @@ body#top[data-page="home"] .sp-home-wave-layer--sage {
 }
 body#top[data-page="home"] .sp-home-wave-layer--ice {
   animation: sp-home-wave-drift-left 34s ease-in-out infinite alternate-reverse;
+}
+body#top[data-page="home"] .sp-home-wave-layer--forest {
+  animation: sp-home-wave-drift-left 36s ease-in-out infinite alternate;
+}
+body#top[data-page="home"] .sp-home-wave-layer--olive {
+  animation: sp-home-wave-drift-right 33s ease-in-out infinite alternate-reverse;
+}
+body#top[data-page="home"] .sp-home-wave-layer--moss {
+  animation: sp-home-wave-drift-left 42s ease-in-out infinite alternate-reverse;
 }
 body#top[data-page="home"] .sp-home-wave-glow {
   stroke-width: 23;
@@ -2031,6 +2041,15 @@ body#top[data-page="home"] .parental-label {
   }
   body#top[data-page="home"] .sp-home-wave-layer--ice {
     animation-duration: 42s;
+  }
+  body#top[data-page="home"] .sp-home-wave-layer--forest {
+    animation-duration: 44s;
+  }
+  body#top[data-page="home"] .sp-home-wave-layer--olive {
+    animation-duration: 41s;
+  }
+  body#top[data-page="home"] .sp-home-wave-layer--moss {
+    animation-duration: 50s;
   }
   body#top[data-page="home"] .sp-home-wave-glow {
     stroke-width: 18;

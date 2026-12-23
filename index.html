@@ -154,54 +154,90 @@
 
 <!-- Soft, slow-moving light waves emerging from the hero into the page. -->
 <div class="sp-home-hero-waves" aria-hidden="true">
-  <svg class="sp-home-wave-svg" viewBox="0 0 1600 240" preserveAspectRatio="none" focusable="false">
+  <svg class="sp-home-wave-svg" viewBox="0 0 1600 320" preserveAspectRatio="none" focusable="false">
     <defs>
-      <linearGradient id="sp-home-wave-jade" x1="0%" y1="0%" x2="100%" y2="0%">
-        <stop offset="0%" stop-color="#b8e9a1" stop-opacity=".30" />
-        <stop offset="24%" stop-color="#78dca8" stop-opacity=".88" />
-        <stop offset="55%" stop-color="#c5df8b" stop-opacity=".96" />
-        <stop offset="82%" stop-color="#74d8c2" stop-opacity=".82" />
-        <stop offset="100%" stop-color="#b8e9a1" stop-opacity=".26" />
+      <!-- Hero-matched moss, olive and muted sage tones fade to clear lower down. -->
+      <linearGradient id="sp-home-wave-jade" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#263b2a" stop-opacity=".96" />
+        <stop offset="24%" stop-color="#344b32" stop-opacity=".88" />
+        <stop offset="52%" stop-color="#566d43" stop-opacity=".62" />
+        <stop offset="78%" stop-color="#8fa17a" stop-opacity=".24" />
+        <stop offset="100%" stop-color="#c9d5bd" stop-opacity="0" />
       </linearGradient>
-      <linearGradient id="sp-home-wave-mint" x1="0%" y1="0%" x2="100%" y2="0%">
-        <stop offset="0%" stop-color="#a8e5bd" stop-opacity=".20" />
-        <stop offset="28%" stop-color="#8edfc0" stop-opacity=".86" />
-        <stop offset="62%" stop-color="#b5e9a4" stop-opacity=".92" />
-        <stop offset="100%" stop-color="#79d5b7" stop-opacity=".22" />
+      <linearGradient id="sp-home-wave-mint" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#314b35" stop-opacity=".91" />
+        <stop offset="28%" stop-color="#3e5b3d" stop-opacity=".82" />
+        <stop offset="58%" stop-color="#6c8053" stop-opacity=".55" />
+        <stop offset="84%" stop-color="#a6b795" stop-opacity=".18" />
+        <stop offset="100%" stop-color="#d4dfcb" stop-opacity="0" />
       </linearGradient>
-      <linearGradient id="sp-home-wave-sage" x1="0%" y1="0%" x2="100%" y2="0%">
-        <stop offset="0%" stop-color="#c5df8b" stop-opacity=".16" />
-        <stop offset="42%" stop-color="#c5df8b" stop-opacity=".78" />
-        <stop offset="76%" stop-color="#8ad9aa" stop-opacity=".88" />
-        <stop offset="100%" stop-color="#c5df8b" stop-opacity=".16" />
+      <linearGradient id="sp-home-wave-sage" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#1f3525" stop-opacity=".94" />
+        <stop offset="32%" stop-color="#40563a" stop-opacity=".82" />
+        <stop offset="64%" stop-color="#71835b" stop-opacity=".46" />
+        <stop offset="100%" stop-color="#d1dcc8" stop-opacity="0" />
       </linearGradient>
-      <linearGradient id="sp-home-wave-ice" x1="0%" y1="0%" x2="100%" y2="0%">
-        <stop offset="0%" stop-color="#b9f0d0" stop-opacity=".16" />
-        <stop offset="50%" stop-color="#91e9cf" stop-opacity=".82" />
-        <stop offset="100%" stop-color="#b9f0d0" stop-opacity=".18" />
+      <linearGradient id="sp-home-wave-ice" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#3a5034" stop-opacity=".83" />
+        <stop offset="34%" stop-color="#61734c" stop-opacity=".73" />
+        <stop offset="70%" stop-color="#9aaa81" stop-opacity=".34" />
+        <stop offset="100%" stop-color="#dce5d5" stop-opacity="0" />
+      </linearGradient>
+      <linearGradient id="sp-home-wave-forest" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#17291e" stop-opacity=".94" />
+        <stop offset="36%" stop-color="#2d4930" stop-opacity=".82" />
+        <stop offset="72%" stop-color="#6e8458" stop-opacity=".32" />
+        <stop offset="100%" stop-color="#dce5d5" stop-opacity="0" />
+      </linearGradient>
+      <linearGradient id="sp-home-wave-olive" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#35432b" stop-opacity=".88" />
+        <stop offset="36%" stop-color="#5a6840" stop-opacity=".72" />
+        <stop offset="74%" stop-color="#94a477" stop-opacity=".28" />
+        <stop offset="100%" stop-color="#dce5d5" stop-opacity="0" />
+      </linearGradient>
+      <linearGradient id="sp-home-wave-moss" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#293b2b" stop-opacity=".90" />
+        <stop offset="30%" stop-color="#40583a" stop-opacity=".76" />
+        <stop offset="66%" stop-color="#85976b" stop-opacity=".36" />
+        <stop offset="100%" stop-color="#dce5d5" stop-opacity="0" />
       </linearGradient>
     </defs>
 
     <g class="sp-home-wave-layer sp-home-wave-layer--jade" fill="none" stroke="url(#sp-home-wave-jade)" stroke-linecap="round">
-      <path class="sp-home-wave-glow" d="M-180 126 C20 34 170 44 350 112 S650 202 830 120 S1130 38 1310 116 S1540 192 1780 92" />
-      <path class="sp-home-wave-line" d="M-180 126 C20 34 170 44 350 112 S650 202 830 120 S1130 38 1310 116 S1540 192 1780 92" />
-      <path class="sp-home-wave-line sp-home-wave-line--echo" d="M-180 140 C20 48 170 58 350 126 S650 216 830 134 S1130 52 1310 130 S1540 206 1780 106" />
+      <path class="sp-home-wave-glow" d="M-180 122 C30 20 170 38 350 112 S650 208 830 116 S1130 30 1310 104 S1540 200 1780 88" />
+      <path class="sp-home-wave-line" d="M-180 122 C30 20 170 38 350 112 S650 208 830 116 S1130 30 1310 104 S1540 200 1780 88" />
+      <path class="sp-home-wave-line sp-home-wave-line--echo" d="M-180 140 C30 38 170 56 350 130 S650 226 830 134 S1130 48 1310 122 S1540 218 1780 106" />
     </g>
 
     <g class="sp-home-wave-layer sp-home-wave-layer--mint" fill="none" stroke="url(#sp-home-wave-mint)" stroke-linecap="round">
-      <path class="sp-home-wave-glow" d="M-180 184 C20 122 170 112 350 164 S650 232 830 174 S1130 100 1310 156 S1540 218 1780 148" />
-      <path class="sp-home-wave-line" d="M-180 184 C20 122 170 112 350 164 S650 232 830 174 S1130 100 1310 156 S1540 218 1780 148" />
-      <path class="sp-home-wave-line sp-home-wave-line--echo" d="M-180 198 C20 136 170 126 350 178 S650 246 830 188 S1130 114 1310 170 S1540 232 1780 162" />
+      <path class="sp-home-wave-glow" d="M-180 188 C20 122 170 104 350 158 S650 244 830 174 S1130 90 1310 150 S1540 226 1780 142" />
+      <path class="sp-home-wave-line" d="M-180 188 C20 122 170 104 350 158 S650 244 830 174 S1130 90 1310 150 S1540 226 1780 142" />
+      <path class="sp-home-wave-line sp-home-wave-line--echo" d="M-180 204 C20 138 170 120 350 174 S650 260 830 190 S1130 106 1310 166 S1540 242 1780 158" />
     </g>
 
     <g class="sp-home-wave-layer sp-home-wave-layer--sage" fill="none" stroke="url(#sp-home-wave-sage)" stroke-linecap="round">
-      <path class="sp-home-wave-glow" d="M-180 70 C20 124 170 154 350 94 S650 18 830 84 S1130 160 1310 96 S1540 38 1780 112" />
-      <path class="sp-home-wave-line" d="M-180 70 C20 124 170 154 350 94 S650 18 830 84 S1130 160 1310 96 S1540 38 1780 112" />
+      <path class="sp-home-wave-glow" d="M-180 66 C20 118 170 158 350 94 S650 16 830 82 S1130 162 1310 92 S1540 34 1780 112" />
+      <path class="sp-home-wave-line" d="M-180 66 C20 118 170 158 350 94 S650 16 830 82 S1130 162 1310 92 S1540 34 1780 112" />
     </g>
 
     <g class="sp-home-wave-layer sp-home-wave-layer--ice" fill="none" stroke="url(#sp-home-wave-ice)" stroke-linecap="round">
-      <path class="sp-home-wave-glow" d="M-180 218 C20 174 170 174 350 206 S650 238 830 208 S1130 168 1310 202 S1540 234 1780 196" />
-      <path class="sp-home-wave-line sp-home-wave-line--fine" d="M-180 218 C20 174 170 174 350 206 S650 238 830 208 S1130 168 1310 202 S1540 234 1780 196" />
+      <path class="sp-home-wave-glow" d="M-180 236 C20 178 170 166 350 210 S650 268 830 218 S1130 156 1310 202 S1540 250 1780 188" />
+      <path class="sp-home-wave-line sp-home-wave-line--fine" d="M-180 236 C20 178 170 166 350 210 S650 268 830 218 S1130 156 1310 202 S1540 250 1780 188" />
+    </g>
+
+    <g class="sp-home-wave-layer sp-home-wave-layer--forest" fill="none" stroke="url(#sp-home-wave-forest)" stroke-linecap="round">
+      <path class="sp-home-wave-glow" d="M-180 94 C20 40 170 62 350 124 S650 182 830 122 S1130 58 1310 118 S1540 180 1780 104" />
+      <path class="sp-home-wave-line" d="M-180 94 C20 40 170 62 350 124 S650 182 830 122 S1130 58 1310 118 S1540 180 1780 104" />
+    </g>
+
+    <g class="sp-home-wave-layer sp-home-wave-layer--olive" fill="none" stroke="url(#sp-home-wave-olive)" stroke-linecap="round">
+      <path class="sp-home-wave-glow" d="M-180 156 C20 202 170 214 350 164 S650 98 830 152 S1130 216 1310 168 S1540 110 1780 174" />
+      <path class="sp-home-wave-line sp-home-wave-line--echo" d="M-180 156 C20 202 170 214 350 164 S650 98 830 152 S1130 216 1310 168 S1540 110 1780 174" />
+    </g>
+
+    <g class="sp-home-wave-layer sp-home-wave-layer--moss" fill="none" stroke="url(#sp-home-wave-moss)" stroke-linecap="round">
+      <path class="sp-home-wave-glow" d="M-180 276 C20 222 170 218 350 254 S650 306 830 262 S1130 212 1310 252 S1540 292 1780 236" />
+      <path class="sp-home-wave-line" d="M-180 276 C20 222 170 218 350 254 S650 306 830 262 S1130 212 1310 252 S1540 292 1780 236" />
     </g>
   </svg>
 </div>
