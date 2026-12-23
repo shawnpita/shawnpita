@@ -2540,14 +2540,10 @@ body#top[data-page="home"] .hero.hero-bubble-fallback .floating-shape {
 
 
 /* ==========================================================
-   DESKTOP CASSETTES — rebalance width against height
-   Keep the mobile camera and tape geometry unchanged.
+   DESKTOP CASSETTES — keep the width adjustment independent
+   of the archive's existing over-scroll canvas treatment.
+   The scaleY(1.2) rule below remains the source of the overlap.
 ========================================================== */
-@media (min-width: 721px) {
-  #cassette-archive .ca-archive-canvas {
-    transform: none !important;
-  }
-}
 
 /* ==========================================================
    SERVICE SLIDESHOW — contained glass card and free icon float
