@@ -1692,3 +1692,131 @@ body:not(.sp-page-body) .contact-btn .icon-3{display:none}
     bottom: auto;
   }
 }
+
+
+/* ==========================================================
+   CASSETTE OVER-SCROLL LAYER — desktop only
+   Let the existing 3D deck float above the section before it.
+   No new spacer/section is added; the original section height is unchanged.
+========================================================== */
+@media (min-width: 721px) {
+  .sp-archive-footer-shell {
+    position: relative;
+    z-index: 40;
+    overflow: visible;
+    isolation: isolate;
+  }
+
+  #cassette-archive.ca-archive-widget {
+    position: relative;
+    z-index: 1;
+    overflow: visible !important;
+  }
+
+  #cassette-archive .ca-archive-canvas {
+    transform: scaleY(1.12);
+    transform-origin: 50% 100%;
+    will-change: transform;
+  }
+
+  /* Keep the photograph inside the cassette's own section bounds. */
+  #cassette-archive .ca-archive-backdrop {
+    z-index: 0;
+    overflow: hidden;
+  }
+
+  /* Fade the archive itself into the footer's original deep green. */
+  #cassette-archive.ca-archive-widget::after {
+    content: "";
+    position: absolute;
+    z-index: 6;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: clamp(116px,17vh,172px);
+    background: linear-gradient(
+      180deg,
+      rgba(18,26,19,0) 0%,
+      rgba(18,26,19,.12) 23%,
+      rgba(18,26,19,.44) 55%,
+      rgba(18,26,19,.84) 82%,
+      #121a13 100%
+    );
+    pointer-events: none;
+  }
+
+  /* Preserve the tape information above the blend overlay. */
+  #cassette-archive .ca-archive-info,
+  #cassette-archive .ca-archive-index,
+  #cassette-archive .ca-archive-review {
+    z-index: 8;
+  }
+
+  #cassette-archive .ca-archive-review {
+    color: #f0efe8;
+    background: linear-gradient(
+      180deg,
+      transparent 0%,
+      rgba(18,26,19,.16) 32%,
+      rgba(18,26,19,.62) 72%,
+      #121a13 100%
+    );
+  }
+
+  #cassette-archive .ca-archive-review .ca-archive-stars,
+  #cassette-archive .ca-archive-review .ca-archive-stars-fill {
+    color: #d5e1c4;
+  }
+
+  #cassette-archive .ca-archive-review .ca-archive-pub {
+    color: rgba(240,239,232,.64);
+  }
+
+  #cassette-archive .ca-archive-review .ca-archive-quote {
+    color: #f0efe8;
+  }
+
+  #cassette-archive .ca-archive-loading {
+    z-index: 10;
+  }
+
+  #cassette-archive .ca-archive-hud:not(:empty) {
+    z-index: 11;
+    left: 26px;
+    bottom: 20px;
+    padding: 9px 12px;
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 12px;
+    color: rgba(240,239,232,.84);
+    background: rgba(9,13,10,.72);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    font-size: 11px;
+  }
+}
+
+/* Normal instruction line is gone; an empty status node takes no space. */
+.ca-archive-widget .ca-archive-hud:empty {
+  display: none !important;
+}
+
+/* The original mobile cassette dimensions, clipping and motion are preserved. */
+@media (max-width: 720px) {
+  .sp-archive-footer-shell {
+    position: relative;
+    z-index: auto;
+    overflow: visible;
+  }
+
+  #cassette-archive.ca-archive-widget {
+    overflow: hidden !important;
+  }
+
+  #cassette-archive .ca-archive-canvas {
+    transform: none;
+  }
+
+  #cassette-archive.ca-archive-widget::after {
+    height: 30px;
+  }
+}

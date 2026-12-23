@@ -2650,7 +2650,7 @@ document.addEventListener("keydown", (e) => {
         a.loop = true; a.preload = 'auto'; a.volume = 0;
         a.addEventListener('error', () => {
           if (playingIndex === i) {
-            hudEl.textContent = 'Could not load this track.';
+            if (hudEl) hudEl.textContent = 'Could not load this track.';
             playingIndex = -1;
             arrived = false;
           }
@@ -2678,7 +2678,7 @@ document.addEventListener("keydown", (e) => {
           fades.delete(i);
           playingIndex = -1;
           arrived = false;
-          hudEl.textContent = 'Playback was blocked. Press Space or the media play/pause key to try again.';
+          if (hudEl) hudEl.textContent = 'Playback was blocked. Press Space or the media play/pause key to try again.';
           if (fades.size === 0) setCassetteAudioPriority(false);
         });
       }
@@ -3051,7 +3051,7 @@ document.addEventListener("keydown", (e) => {
         cassetteVisible = entries.some(entry => entry.isIntersecting);
         if (cassetteVisible) startCassetteRender();
         else stopCassetteRender();
-      }, { threshold: 0.01 });
+      }, { threshold: 0.01, rootMargin: "140px 0px 140px 0px" });
       archiveVisibilityObserver.observe(container);
     } else {
       cassetteVisible = true;
