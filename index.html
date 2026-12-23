@@ -346,24 +346,17 @@
 
 <div class="carousel-wrapper-MDDR" id="carouselWrapper-MDDR">
 
-    <!-- CAROUSEL -->
-    <main aria-label="Our services">
+    <!-- Perspective service carousel: active panel + neighboring previews -->
+    <main aria-label="Our services" aria-roledescription="carousel">
 
         <!-- SLIDE 1: SOFTWARE DEVELOPMENT -->
-        <article data-index="0" data-status="active">
+        <article data-index="0" data-status="active" aria-label="Service 1 of 4">
 
             <div class="article-image-section-MDDR article-section-MDDR"><img class="service-image-MDDR" data-src="assets/pexels-sinan-kriya-2162662325-39579121.jpg" alt="" loading="lazy" decoding="async"></div>
 
             <div class="article-description-section-MDDR article-section-MDDR">
                 <!-- 6 icons (2 across x 3 down) sitting behind the text -->
-                <div class="article-icons-MDDR" aria-hidden="true">
-                   <i class="fa-brands fa-laravel fa-float" style="color: rgb(191, 21, 0);"></i>
-                  <i class="fa-brands fa-react fa-float" style="color: rgb(9, 8, 78);"></i>
-                   <i class="fa-brands fa-square-js fa-float" style="color: rgb(255, 212, 59);"></i>
-                  <i class="fa-brands fa-visual-studio fa-float" style="color: rgb(7, 14, 67);"></i>
-                   <i class="fa-brands fa-php fa-float" style="color: rgb(48, 83, 255);"></i>
-                   <i class="fa-brands fa-github fa-float" style="color: rgb(9, 9, 86);"></i>
-                </div>
+                
                 <span class="service-kicker-MDDR">01 / BUILDING FOR THE WEB</span><p>I design and build responsive websites and React interfaces, with the front end and the practical details behind it both in mind.</p><div class="service-tags-MDDR"><span>React</span><span>JavaScript</span><span>Responsive UI</span><span>Supabase</span></div>
             </div>
 
@@ -384,23 +377,25 @@
                 </button>
             </div>
 
-        </article>
+        
+<div class="article-icons-MDDR" aria-hidden="true">
+                   <span class="service-float-MDDR" style="--float-index:0"><i  class="fa-brands fa-laravel fa-float" style="color: rgb(191, 21, 0);"></i></span>
+                  <span class="service-float-MDDR" style="--float-index:1"><i  class="fa-brands fa-react fa-float" style="color: rgb(9, 8, 78);"></i></span>
+                   <span class="service-float-MDDR" style="--float-index:2"><i  class="fa-brands fa-square-js fa-float" style="color: rgb(255, 212, 59);"></i></span>
+                  <span class="service-float-MDDR" style="--float-index:3"><i  class="fa-brands fa-visual-studio fa-float" style="color: rgb(7, 14, 67);"></i></span>
+                   <span class="service-float-MDDR" style="--float-index:4"><i  class="fa-brands fa-php fa-float" style="color: rgb(48, 83, 255);"></i></span>
+                   <span class="service-float-MDDR" style="--float-index:5"><i  class="fa-brands fa-github fa-float" style="color: rgb(9, 9, 86);"></i></span>
+                </div>
+</article>
 
 
         <!-- SLIDE 2: MOBILE DEVELOPMENT -->
-        <article data-index="1" data-status="inactive">
+        <article data-index="1" data-status="inactive" aria-label="Service 2 of 4">
 
             <div class="article-image-section-MDDR article-section-MDDR"><img class="service-image-MDDR" data-src="assets/pexels-nevtug-yalcin-491138436-39246336.jpg" alt="" loading="lazy" decoding="async"></div>
 
             <div class="article-description-section-MDDR article-section-MDDR">
-                <div class="article-icons-MDDR" aria-hidden="true">
-                    <i class="fa-brands fa-google fa-float" style="color: rgb(15, 0, 0);"></i>
-                  <i class="fa-brands fa-aws fa-float" style="color: rgb(255, 212, 59);"></i>
-                   <i class="fa-brands fa-swift fa-float" style="color: rgb(255, 86, 59);"></i>
-                     <i class="fa-brands fa-python fa-float" style="color: rgb(255, 212, 59);"></i>
-                    <i class="fa-brands fa-android fa-float" style="color: rgb(11, 116, 9);"></i>
-                  <i class="fa-brands fa-stripe fa-float" style="color: rgb(99, 230, 190);"></i>
-                </div>
+                
                 <span class="service-kicker-MDDR">02 / MAKING USEFUL PRODUCTS</span><p>From an idea to a usable product, I shape the interface, user flow and features that make it useful. SP-Flow is the creative workspace I’m building.</p><div class="service-tags-MDDR"><span>Product design</span><span>UX thinking</span><span>SP-Flow</span><span>Prototyping</span></div>
             </div>
 
@@ -421,23 +416,25 @@
                 </button>
             </div>
 
-        </article>
+        
+<div class="article-icons-MDDR" aria-hidden="true">
+                    <span class="service-float-MDDR" style="--float-index:0"><i  class="fa-brands fa-google fa-float" style="color: rgb(15, 0, 0);"></i></span>
+                  <span class="service-float-MDDR" style="--float-index:1"><i  class="fa-brands fa-aws fa-float" style="color: rgb(255, 212, 59);"></i></span>
+                   <span class="service-float-MDDR" style="--float-index:2"><i  class="fa-brands fa-swift fa-float" style="color: rgb(255, 86, 59);"></i></span>
+                     <span class="service-float-MDDR" style="--float-index:3"><i  class="fa-brands fa-python fa-float" style="color: rgb(255, 212, 59);"></i></span>
+                    <span class="service-float-MDDR" style="--float-index:4"><i  class="fa-brands fa-android fa-float" style="color: rgb(11, 116, 9);"></i></span>
+                  <span class="service-float-MDDR" style="--float-index:5"><i  class="fa-brands fa-stripe fa-float" style="color: rgb(99, 230, 190);"></i></span>
+                </div>
+</article>
 
 
         <!-- SLIDE 3: VIDEO EDITING -->
-        <article data-index="2" data-status="inactive">
+        <article data-index="2" data-status="inactive" aria-label="Service 3 of 4">
 
             <div class="article-image-section-MDDR article-section-MDDR"><img class="service-image-MDDR" data-src="assets/pexels-jakubzerdzicki-39694477.jpg" alt="" loading="lazy" decoding="async"></div>
 
             <div class="article-description-section-MDDR article-section-MDDR">
-                <div class="article-icons-MDDR" aria-hidden="true">
-                    <i class="fa-solid fa-film"></i>
-                    <i class="fa-solid fa-video"></i>
-                   <i class="fa-solid fa-panorama fa-float" style="color: rgb(3, 7, 36);"></i>
-                   <i class="fa-brands fa-square-pied-piper fa-float" style="color: rgb(252, 103, 0);"></i>
-                    <i class="fa-solid fa-wand-magic-sparkles"></i>
-                    <i class="fa-brands fa-youtube-shorts fa-float" style="color: rgb(0, 0, 0);"></i>
-                </div>
+                
                 <span class="service-kicker-MDDR">03 / MOTION, PICTURE & SOUND</span><p>I animate, edit and shape sound to give projects their rhythm — from motion-led visuals to short-form content and music-led pieces.</p><div class="service-tags-MDDR"><span>Animation</span><span>Video editing</span><span>Motion design</span><span>Sound</span></div>
             </div>
 
@@ -458,23 +455,25 @@
                 </button>
             </div>
 
-        </article>
+        
+<div class="article-icons-MDDR" aria-hidden="true">
+                    <span class="service-float-MDDR" style="--float-index:0"><i  class="fa-solid fa-film"></i></span>
+                    <span class="service-float-MDDR" style="--float-index:1"><i  class="fa-solid fa-video"></i></span>
+                   <span class="service-float-MDDR" style="--float-index:2"><i  class="fa-solid fa-panorama fa-float" style="color: rgb(3, 7, 36);"></i></span>
+                   <span class="service-float-MDDR" style="--float-index:3"><i  class="fa-brands fa-square-pied-piper fa-float" style="color: rgb(252, 103, 0);"></i></span>
+                    <span class="service-float-MDDR" style="--float-index:4"><i  class="fa-solid fa-wand-magic-sparkles"></i></span>
+                    <span class="service-float-MDDR" style="--float-index:5"><i  class="fa-brands fa-youtube-shorts fa-float" style="color: rgb(0, 0, 0);"></i></span>
+                </div>
+</article>
 
 
         <!-- SLIDE 4: ACCOUNT MANAGEMENT -->
-        <article data-index="3" data-status="inactive">
+        <article data-index="3" data-status="inactive" aria-label="Service 4 of 4">
 
             <div class="article-image-section-MDDR article-section-MDDR"><img class="service-image-MDDR" data-src="assets/pexels-mizunokozuki-13929967.jpg" alt="" loading="lazy" decoding="async"></div>
 
             <div class="article-description-section-MDDR article-section-MDDR">
-                <div class="article-icons-MDDR" aria-hidden="true">
-                    <i class="fa-brands fa-youtube fa-float" style="color: rgb(0, 0, 0);"></i>
-                    <i class="fa-brands fa-instagram fa-float" style="color: rgb(197, 0, 0);"></i>
-                   <i class="fa-brands fa-x-twitter fa-float" style="color: rgb(0, 0, 0);"></i>
-                   <i class="fa-brands fa-pinterest-p fa-float" style="color: rgb(255, 0, 0);"></i>
-                    <i class="fa-brands fa-tiktok fa-float" style="color: rgb(0, 0, 0);"></i>
-                  <i class="fa-brands fa-twitch fa-float" style="color: rgb(116, 0, 255);"></i>
-                </div>
+                
                 <span class="service-kicker-MDDR">04 / SHOWING UP WELL ONLINE</span><p>I plan and create content, refine the voice of a page and manage the details that help a brand stay recognisable and consistent.</p><div class="service-tags-MDDR"><span>Content strategy</span><span>Creative direction</span><span>Short-form</span><span>Account management</span></div>
             </div>
 
@@ -495,7 +494,16 @@
                 </button>
             </div>
 
-        </article>
+        
+<div class="article-icons-MDDR" aria-hidden="true">
+                    <span class="service-float-MDDR" style="--float-index:0"><i  class="fa-brands fa-youtube fa-float" style="color: rgb(0, 0, 0);"></i></span>
+                    <span class="service-float-MDDR" style="--float-index:1"><i  class="fa-brands fa-instagram fa-float" style="color: rgb(197, 0, 0);"></i></span>
+                   <span class="service-float-MDDR" style="--float-index:2"><i  class="fa-brands fa-x-twitter fa-float" style="color: rgb(0, 0, 0);"></i></span>
+                   <span class="service-float-MDDR" style="--float-index:3"><i  class="fa-brands fa-pinterest-p fa-float" style="color: rgb(255, 0, 0);"></i></span>
+                    <span class="service-float-MDDR" style="--float-index:4"><i  class="fa-brands fa-tiktok fa-float" style="color: rgb(0, 0, 0);"></i></span>
+                  <span class="service-float-MDDR" style="--float-index:5"><i  class="fa-brands fa-twitch fa-float" style="color: rgb(116, 0, 255);"></i></span>
+                </div>
+</article>
 
     </main>
 
