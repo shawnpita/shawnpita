@@ -3197,6 +3197,7 @@ document.addEventListener("keydown", (e) => {
       const script = document.createElement("script");
       script.src = "https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js";
       script.async = true;
+      script.crossOrigin = "anonymous";
       script.onload = resolve;
       script.onerror = () => reject(new Error("Three.js could not be loaded."));
       document.head.appendChild(script);
@@ -3212,9 +3213,10 @@ document.addEventListener("keydown", (e) => {
     container.dataset.caObserved = "1";
 
     const activate = () => {
+      if (!container.isConnected || container.dataset.caInitialized) return;
       container.classList.remove("ca-archive-ready", "ca-archive-error");
       const loadingDetail = container.querySelector(".ca-archive-loading-detail");
-      if (loadingDetail) loadingDetail.textContent = "Loading the 3D engine and preparing the tapes.";
+      if (loadingDetail) loadingDetail.textContent = "Preparing the archive in the background.";
 
       ensureThree()
         .then(() => initCassetteArchive(container))
@@ -3223,16 +3225,29 @@ document.addEventListener("keydown", (e) => {
         });
     };
 
-    if ("IntersectionObserver" in window) {
-      const observer = new IntersectionObserver(entries => {
-        if (entries.some(entry => entry.isIntersecting)) {
-          observer.disconnect();
-          activate();
+    // Paint the hero first, then let the first idle slice fetch Three.js and
+    // prepare the cassette textures while the visitor reads the page.
+    const startAfterFirstPaint = () => {
+      const startIdle = () => {
+        if ("requestIdleCallback" in window) {
+          window.requestIdleCallback(activate, { timeout: 1100 });
+        } else {
+          window.setTimeout(activate, 650);
         }
-      }, { rootMargin: "1400px 0px" });
-      observer.observe(container);
+      };
+      if ("requestAnimationFrame" in window) window.requestAnimationFrame(startIdle);
+      else window.setTimeout(startIdle, 180);
+    };
+
+    if (document.visibilityState === "hidden") {
+      const onVisible = () => {
+        if (document.visibilityState !== "visible") return;
+        document.removeEventListener("visibilitychange", onVisible);
+        startAfterFirstPaint();
+      };
+      document.addEventListener("visibilitychange", onVisible);
     } else {
-      activate();
+      startAfterFirstPaint();
     }
   };
 
