@@ -3018,3 +3018,65 @@ body#top[data-page="home"] .hero.hero-bubble-fallback .floating-shape {
     stroke-dashoffset: 0;
   }
 }
+
+/* Service carousel: clean icon bubbles and a precisely traced card corner. */
+#carouselWrapper-MDDR .service-float-MDDR,
+#carouselWrapper-MDDR .service-float-MDDR:hover {
+  box-shadow: 0 5px 14px rgba(12,22,13,.13), inset 0 1px 0 rgba(255,255,255,.9) !important;
+  filter: none !important;
+}
+#carouselWrapper-MDDR .service-float-MDDR > i {
+  filter: none !important;
+  text-shadow: none !important;
+}
+#carouselWrapper-MDDR > main > article {
+  border-radius: 30px !important;
+}
+#carouselWrapper-MDDR .article-nav-section-MDDR {
+  border-bottom-right-radius: 30px !important;
+}
+#carouselWrapper-MDDR .service-corner-trace-MDDR {
+  display: block !important;
+  overflow: visible;
+}
+#carouselWrapper-MDDR .service-corner-beam-MDDR,
+#carouselWrapper-MDDR .service-corner-track-MDDR {
+  vector-effect: non-scaling-stroke;
+}
+@media (max-width:900px) {
+  #carouselWrapper-MDDR > main > article > .article-icons-MDDR {
+    display: block !important;
+    transform: none !important;
+    height: var(--icon-area-height, 35%) !important;
+    width: var(--icon-area-width, 100%) !important;
+    top: var(--icon-area-top, 0px) !important;
+    left: var(--icon-area-left, 0px) !important;
+    pointer-events: none;
+  }
+  #carouselWrapper-MDDR .service-float-MDDR {
+    position: absolute !important;
+    inset: auto !important;
+    left: var(--mobile-x) !important;
+    top: var(--mobile-y) !important;
+    transform: translate(-50%, -50%) !important;
+    animation: none !important;
+  }
+  #carouselWrapper-MDDR .service-float-MDDR:nth-child(1) { --mobile-x: 10%; --mobile-y: 24%; }
+  #carouselWrapper-MDDR .service-float-MDDR:nth-child(2) { --mobile-x: 83%; --mobile-y: 18%; }
+  #carouselWrapper-MDDR .service-float-MDDR:nth-child(3) { --mobile-x: 29%; --mobile-y: 65%; }
+  #carouselWrapper-MDDR .service-float-MDDR:nth-child(4) { --mobile-x: 68%; --mobile-y: 78%; }
+  #carouselWrapper-MDDR .service-float-MDDR:nth-child(5) { --mobile-x: 48%; --mobile-y: 22%; }
+  #carouselWrapper-MDDR .service-float-MDDR:nth-child(6) { --mobile-x: 93%; --mobile-y: 55%; }
+  #carouselWrapper-MDDR .service-corner-track-MDDR {
+    fill: none; stroke: var(--service-glow, #a9e88b); stroke-width: 1.6; opacity: .2;
+  }
+  #carouselWrapper-MDDR .service-corner-beam-MDDR {
+    fill: none; stroke: var(--service-glow, #a9e88b); stroke-width: 2.6;
+    stroke-linecap: round; stroke-dasharray: 20 80; opacity: .98;
+    filter: drop-shadow(0 0 4px var(--service-glow, #a9e88b));
+    animation: serviceCornerTrace 2.35s linear infinite;
+  }
+  #carouselWrapper-MDDR > main > article:not([data-status="active"]) .service-corner-beam-MDDR {
+    opacity: .18; animation-play-state: paused;
+  }
+}

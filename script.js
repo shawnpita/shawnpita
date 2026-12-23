@@ -3259,3 +3259,33 @@ document.addEventListener("keydown", (e) => {
   else boot();
   document.addEventListener("sp:after-page-swap", boot);
 })();
+
+/* Match the corner trace to the actual rendered card, not a stretched
+   square SVG. Keep mobile bubbles inside the image area at every size. */
+(() => {
+  const cards = document.querySelectorAll("#carouselWrapper-MDDR > main > article");
+  if (!cards.length) return;
+  const update = card => {
+    const w = card.clientWidth, h = card.clientHeight;
+    const svg = card.querySelector(".service-corner-trace-MDDR");
+    if (!w || !h || !svg) return;
+    const radius = Math.min(parseFloat(getComputedStyle(card).borderBottomRightRadius) || 30, w / 2, h / 2);
+    const inset = 1.5, reach = Math.min(70, w * .2, h * .25);
+    svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
+    const d = `M ${w - radius - reach} ${h - inset} H ${w - radius} A ${radius - inset} ${radius - inset} 0 0 0 ${w - inset} ${h - radius} V ${h - radius - reach}`;
+    svg.querySelectorAll("path").forEach(path => path.setAttribute("d", d));
+    const image = card.querySelector(".article-image-section-MDDR");
+    if (image) {
+      card.style.setProperty("--icon-area-width", image.offsetWidth + "px");
+      card.style.setProperty("--icon-area-height", image.offsetHeight + "px");
+      card.style.setProperty("--icon-area-left", image.offsetLeft + "px");
+      card.style.setProperty("--icon-area-top", image.offsetTop + "px");
+    }
+  };
+  const refresh = () => cards.forEach(update);
+  if ("ResizeObserver" in window) {
+    const observer = new ResizeObserver(refresh);
+    cards.forEach(card => { observer.observe(card); const image = card.querySelector(".article-image-section-MDDR"); if (image) observer.observe(image); });
+  } else window.addEventListener("resize", refresh);
+  refresh();
+})();
