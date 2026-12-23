@@ -3260,52 +3260,32 @@ document.addEventListener("keydown", (e) => {
   document.addEventListener("sp:after-page-swap", boot);
 })();
 
-/* Draw the desktop light only along the nav-button divider. */
+/* Match the corner trace to the actual rendered card, not a stretched
+   square SVG. Keep mobile bubbles inside the image area at every size. */
 (() => {
   const cards = document.querySelectorAll("#carouselWrapper-MDDR > main > article");
   if (!cards.length) return;
-
   const update = card => {
     const w = card.clientWidth, h = card.clientHeight;
     const svg = card.querySelector(".service-corner-trace-MDDR");
-    const nav = card.querySelector(".article-nav-section-MDDR");
-    if (!w || !h || !svg || !nav) return;
-
-    const cardRect = card.getBoundingClientRect();
-    const navRect = nav.getBoundingClientRect();
-    const secondButton = nav.querySelector(".article-nav-button-MDDR + .article-nav-button-MDDR");
-    if (!cardRect.width || !navRect.height || !secondButton) return;
-
-    const dividerRect = secondButton.getBoundingClientRect();
-    const scaleX = w / cardRect.width;
-    const scaleY = h / cardRect.height;
-    const x = Math.max(1, Math.min(w - 1, (dividerRect.left - cardRect.left) * scaleX));
-    const top = Math.max(1, Math.min(h - 1, (navRect.top - cardRect.top) * scaleY));
-    const bottom = Math.max(top + 1, Math.min(h - 1, (navRect.bottom - cardRect.top) * scaleY));
-    const d = `M ${x} ${bottom} V ${top}`;
-
+    if (!w || !h || !svg) return;
+    const radius = Math.min(parseFloat(getComputedStyle(card).borderBottomRightRadius) || 30, w / 2, h / 2);
+    const inset = 1.5, reach = Math.min(70, w * .2, h * .25);
     svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
-    svg.querySelectorAll("path").forEach(path => {
-      path.setAttribute("d", d);
-      path.setAttribute("pathLength", "100");
-    });
+    const d = `M ${w - radius - reach} ${h - inset} H ${w - radius} A ${radius - inset} ${radius - inset} 0 0 0 ${w - inset} ${h - radius} V ${h - radius - reach}`;
+    svg.querySelectorAll("path").forEach(path => path.setAttribute("d", d));
+    const image = card.querySelector(".article-image-section-MDDR");
+    if (image) {
+      card.style.setProperty("--icon-area-width", image.offsetWidth + "px");
+      card.style.setProperty("--icon-area-height", image.offsetHeight + "px");
+      card.style.setProperty("--icon-area-left", image.offsetLeft + "px");
+      card.style.setProperty("--icon-area-top", image.offsetTop + "px");
+    }
   };
-
-  const refresh = () => {
-    if (window.matchMedia("(min-width: 901px)").matches) cards.forEach(update);
-  };
+  const refresh = () => cards.forEach(update);
   if ("ResizeObserver" in window) {
     const observer = new ResizeObserver(refresh);
-    cards.forEach(card => {
-      observer.observe(card);
-      const nav = card.querySelector(".article-nav-section-MDDR");
-      const button = nav?.querySelector(".article-nav-button-MDDR + .article-nav-button-MDDR");
-      if (nav) observer.observe(nav);
-      if (button) observer.observe(button);
-    });
-  } else {
-    window.addEventListener("resize", refresh);
-  }
-  window.addEventListener("resize", refresh);
+    cards.forEach(card => { observer.observe(card); const image = card.querySelector(".article-image-section-MDDR"); if (image) observer.observe(image); });
+  } else window.addEventListener("resize", refresh);
   refresh();
 })();

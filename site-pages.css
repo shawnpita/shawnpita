@@ -3188,71 +3188,85 @@ body#top[data-page="home"] .phone-overlay .glow-btn::after {
 
 
 
-/* Mobile carousel correction: restore the original full-width slide frame.
-   Keep every slide anchored to the viewport so the active card cannot drift. */
+
+
+/* Mobile carousel positioning restored to the centered slide composition.
+   Larger badges float around the perimeter like the desktop treatment. */
 @media (max-width: 900px) {
   #carouselWrapper-MDDR {
-    width: 100% !important;
-    max-width: 100% !important;
+    width: min(720px, calc(100% - 28px)) !important;
+    max-width: 720px !important;
     height: auto !important;
     min-height: 0 !important;
-    margin: 3rem auto 4rem !important;
-    padding: 0 12px !important;
+    margin: 0 auto 76px !important;
+    padding: 0 !important;
     overflow: visible !important;
-    box-sizing: border-box !important;
   }
 
   #carouselWrapper-MDDR > main {
     position: relative !important;
+    display: block !important;
     width: 100% !important;
-    max-width: 100% !important;
-    height: clamp(680px, 86svh, 820px) !important;
-    min-height: 680px !important;
+    height: 750px !important;
+    min-height: 0 !important;
     padding: 0 !important;
     overflow: hidden !important;
-    box-sizing: border-box !important;
-    flex: 0 0 auto !important;
     perspective: none !important;
+    transform: none !important;
   }
 
   #carouselWrapper-MDDR > main > article {
     position: absolute !important;
-    top: 0 !important;
-    left: 0 !important;
+    left: 50% !important;
+    top: 50% !important;
     right: auto !important;
     bottom: auto !important;
     inset: auto !important;
-    width: 100% !important;
-    height: 100% !important;
-    min-width: 0 !important;
+    width: calc(100% - 44px) !important;
+    max-width: 620px !important;
+    height: 700px !important;
     min-height: 0 !important;
+    margin: 0 !important;
     display: grid !important;
     grid-template-columns: minmax(0, 1fr) !important;
-    grid-template-rows:
-      minmax(220px, 38%)
-      minmax(95px, auto)
-      minmax(180px, 1fr)
-      64px !important;
+    grid-template-rows: 235px 100px minmax(0, 1fr) 64px !important;
+    grid-template-areas:
+      "image"
+      "title"
+      "description"
+      "navigation" !important;
     box-sizing: border-box !important;
     overflow: visible !important;
     border-radius: 22px !important;
   }
 
   #carouselWrapper-MDDR > main > article[data-status="active"] {
-    transform: translateX(0) !important;
+    z-index: 5 !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+    transform: translate3d(-50%, -50%, 0) scale(1) !important;
+  }
+  #carouselWrapper-MDDR > main > article[data-status="before"] {
     z-index: 3 !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+    transform: translate3d(calc(-50% - 110%), -50%, -80px) scale(.84) !important;
   }
   #carouselWrapper-MDDR > main > article[data-status="after"] {
-    transform: translateX(100%) !important;
-    z-index: 2 !important;
-  }
-  #carouselWrapper-MDDR > main > article[data-status="before"],
-  #carouselWrapper-MDDR > main > article[data-status="inactive"] {
-    transform: translateX(-100%) !important;
-    z-index: 1 !important;
-  }
-  #carouselWrapper-MDDR > main > article[data-status^="becoming-active"] {
     z-index: 3 !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+    transform: translate3d(calc(-50% + 110%), -50%, -80px) scale(.84) !important;
+  }
+  #carouselWrapper-MDDR > main > article[data-status="inactive"] {
+    z-index: 0 !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+    transform: translate3d(-50%, -50%, -520px) scale(.62) !important;
   }
 
   #carouselWrapper-MDDR > main > article > .article-section-MDDR {
@@ -3262,53 +3276,45 @@ body#top[data-page="home"] .phone-overlay .glow-btn::after {
     min-height: 0 !important;
     box-sizing: border-box !important;
   }
-
   #carouselWrapper-MDDR .article-image-section-MDDR {
-    grid-column: 1 !important;
-    grid-row: 1 !important;
+    grid-area: image !important;
     min-height: 0 !important;
     overflow: hidden !important;
-    border-radius: 22px 22px 0 0 !important;
+    border-radius: 21px 21px 0 0 !important;
   }
-
   #carouselWrapper-MDDR .article-title-section-MDDR {
-    grid-column: 1 !important;
-    grid-row: 2 !important;
+    grid-area: title !important;
+    min-height: 100px !important;
+    padding: 16px 24px !important;
+    border-radius: 0 !important;
     display: flex !important;
     align-items: center !important;
     justify-content: space-between !important;
     gap: 10px !important;
-    min-width: 0 !important;
-    padding: 1rem 2.7rem !important;
     overflow: hidden !important;
-    border-radius: 0 !important;
   }
-
-  #carouselWrapper-MDDR .article-title-section-MDDR > h2 {
-    flex: 1 1 auto !important;
+  #carouselWrapper-MDDR .article-title-section-MDDR h2 {
     min-width: 0 !important;
-    margin: 0 !important;
-    font-size: clamp(1.05rem, 4.7vw, 1.35rem) !important;
-    line-height: 1.14 !important;
-    overflow-wrap: break-word !important;
+    flex: 1 1 auto !important;
+    font-size: clamp(1.22rem, 5vw, 1.75rem) !important;
+    line-height: 1.13 !important;
+    overflow-wrap: normal !important;
     word-break: normal !important;
   }
   #carouselWrapper-MDDR .article-title-section-MDDR > i {
     flex: 0 0 auto !important;
-    margin-left: 3px !important;
-    font-size: 1.3rem !important;
+    margin-left: 8px !important;
+    font-size: 1.4rem !important;
   }
-
   #carouselWrapper-MDDR .article-description-section-MDDR {
-    grid-column: 1 !important;
-    grid-row: 3 !important;
+    grid-area: description !important;
+    min-height: 0 !important;
     display: flex !important;
     flex-direction: column !important;
     align-items: flex-start !important;
     justify-content: center !important;
-    gap: 9px !important;
-    min-height: 0 !important;
-    padding: 1rem 2.8rem !important;
+    gap: 13px !important;
+    padding: 21px 25px !important;
     overflow: hidden !important;
     border-radius: 0 !important;
   }
@@ -3316,33 +3322,32 @@ body#top[data-page="home"] .phone-overlay .glow-btn::after {
     width: 100% !important;
     max-width: 100% !important;
     margin: 0 !important;
-    font-size: clamp(.86rem, 3.5vw, .98rem) !important;
-    line-height: 1.5 !important;
+    font-size: 14px !important;
+    line-height: 1.6 !important;
     overflow-wrap: break-word !important;
   }
   #carouselWrapper-MDDR .article-description-section-MDDR .service-kicker-MDDR {
     display: block !important;
     margin: 0 !important;
-    font-size: .62rem !important;
-    line-height: 1.3 !important;
-    letter-spacing: .1em !important;
+    font-size: 8px !important;
   }
   #carouselWrapper-MDDR .article-description-section-MDDR .service-tags-MDDR {
     display: flex !important;
     flex-wrap: wrap !important;
     gap: 6px !important;
     max-width: 100% !important;
-    margin-top: 1px !important;
   }
-
+  #carouselWrapper-MDDR .service-tags-MDDR span {
+    min-height: 24px !important;
+    padding: 4px 8px !important;
+    font-size: 8px !important;
+  }
   #carouselWrapper-MDDR .article-nav-section-MDDR {
-    grid-column: 1 !important;
-    grid-row: 4 !important;
-    display: flex !important;
-    width: 100% !important;
-    height: 64px !important;
+    grid-area: navigation !important;
     min-height: 64px !important;
-    border-radius: 0 0 22px 22px !important;
+    height: 64px !important;
+    display: flex !important;
+    border-radius: 0 0 21px 21px !important;
     overflow: hidden !important;
   }
   #carouselWrapper-MDDR .article-nav-section-MDDR .article-nav-button-MDDR {
@@ -3350,80 +3355,71 @@ body#top[data-page="home"] .phone-overlay .glow-btn::after {
     min-width: 0 !important;
     height: 100% !important;
     display: flex !important;
-    align-items: center !important;
     justify-content: center !important;
-    font-size: 1.55rem !important;
+    align-items: center !important;
+    font-size: 1.65rem !important;
   }
 
-  /* Six small badges form a tidy perimeter around the content rows;
-     none are placed over the photo or outside the viewport clipping box. */
-  #carouselWrapper-MDDR > main > article > .article-icons-MDDR {
+  /* Detached icon layer follows the card perimeter, outside the photo/text.
+     Each badge has its own position and the icon glyph gently bobs as on desktop. */
+  #carouselWrapper-MDDR .article-icons-MDDR {
     position: absolute !important;
-    inset: 0 !important;
-    top: 0 !important;
-    right: 0 !important;
-    bottom: 0 !important;
-    left: 0 !important;
-    width: 100% !important;
-    height: 100% !important;
-    display: block !important;
-    transform: none !important;
-    overflow: visible !important;
+    inset: -3% -1% !important;
     z-index: 24 !important;
+    display: block !important;
+    width: auto !important;
+    height: auto !important;
+    overflow: visible !important;
+    transform: none !important;
     pointer-events: none !important;
   }
-
-  #carouselWrapper-MDDR > main > article .service-float-MDDR {
+  #carouselWrapper-MDDR .service-float-MDDR {
     position: absolute !important;
-    inset: auto !important;
-    width: 27px !important;
-    height: 27px !important;
-    margin: 0 !important;
+    width: 46px !important;
+    height: 46px !important;
     display: grid !important;
     place-items: center !important;
-    border: 1px solid rgba(255,255,255,.96) !important;
+    border: 1px solid rgba(255,255,255,.95) !important;
     border-radius: 50% !important;
-    background: linear-gradient(145deg, #fff, #edf2e9) !important;
-    box-shadow: 0 3px 10px rgba(12,22,13,.13), inset 0 1px 0 #fff !important;
-    -webkit-backdrop-filter: none !important;
-    backdrop-filter: none !important;
-    filter: none !important;
-    animation: none !important;
+    background: linear-gradient(145deg, rgba(255,255,255,.99), rgba(235,241,231,.96)) !important;
+    box-shadow: 0 8px 20px rgba(12,22,13,.15), inset 0 1px 0 #fff !important;
+    -webkit-backdrop-filter: blur(8px) saturate(125%) !important;
+    backdrop-filter: blur(8px) saturate(125%) !important;
     opacity: 1 !important;
     visibility: visible !important;
-  }
-  #carouselWrapper-MDDR > main > article .service-float-MDDR > i {
-    display: block !important;
-    font-size: 15px !important;
-    line-height: 1 !important;
     filter: none !important;
-    text-shadow: none !important;
+    transform: none !important;
     animation: none !important;
   }
+  #carouselWrapper-MDDR .service-float-MDDR > i {
+    display: block !important;
+    font-size: 21px !important;
+    line-height: 1 !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    filter: none !important;
+    text-shadow: none !important;
+    animation: serviceIconBob 4.6s ease-in-out infinite !important;
+    animation-delay: calc(var(--float-index) * -360ms) !important;
+  }
 
-  #carouselWrapper-MDDR > main > article .service-float-MDDR:nth-child(1) {
-    left: 12px !important; top: 43% !important;
-    transform: translate(-50%, -50%) !important;
+  #carouselWrapper-MDDR .service-float-MDDR:nth-child(1) {
+    left: -1.5% !important; top: 27% !important; right: auto !important; bottom: auto !important;
   }
-  #carouselWrapper-MDDR > main > article .service-float-MDDR:nth-child(2) {
-    right: 12px !important; top: 46% !important;
-    transform: translate(50%, -50%) !important;
+  #carouselWrapper-MDDR .service-float-MDDR:nth-child(2) {
+    right: -2% !important; top: 14% !important; left: auto !important; bottom: auto !important;
   }
-  #carouselWrapper-MDDR > main > article .service-float-MDDR:nth-child(3) {
-    left: 12px !important; top: 59% !important;
-    transform: translate(-50%, -50%) !important;
+  #carouselWrapper-MDDR .service-float-MDDR:nth-child(3) {
+    left: 38% !important; bottom: -3% !important; right: auto !important; top: auto !important;
   }
-  #carouselWrapper-MDDR > main > article .service-float-MDDR:nth-child(4) {
-    right: 12px !important; top: 64% !important;
-    transform: translate(50%, -50%) !important;
+  #carouselWrapper-MDDR .service-float-MDDR:nth-child(4) {
+    right: 11% !important; bottom: -3% !important; left: auto !important; top: auto !important;
   }
-  #carouselWrapper-MDDR > main > article .service-float-MDDR:nth-child(5) {
-    left: 12px !important; top: 77% !important;
-    transform: translate(-50%, -50%) !important;
+  #carouselWrapper-MDDR .service-float-MDDR:nth-child(5) {
+    left: 21% !important; top: -3% !important; right: auto !important; bottom: auto !important;
   }
-  #carouselWrapper-MDDR > main > article .service-float-MDDR:nth-child(6) {
-    right: 12px !important; top: 82% !important;
-    transform: translate(50%, -50%) !important;
+  #carouselWrapper-MDDR .service-float-MDDR:nth-child(6) {
+    right: 38% !important; top: -3% !important; left: auto !important; bottom: auto !important;
   }
 
   #carouselWrapper-MDDR .service-corner-trace-MDDR {
@@ -3431,48 +3427,42 @@ body#top[data-page="home"] .phone-overlay .glow-btn::after {
   }
 }
 
-@media (max-width: 420px) {
+@media (max-width: 480px) {
+  #carouselWrapper-MDDR {
+    width: calc(100% - 16px) !important;
+  }
   #carouselWrapper-MDDR > main {
-    height: 680px !important;
-    min-height: 680px !important;
+    height: 710px !important;
   }
   #carouselWrapper-MDDR > main > article {
-    grid-template-rows:
-      minmax(205px, 36%)
-      minmax(92px, auto)
-      minmax(195px, 1fr)
-      60px !important;
+    width: calc(100% - 44px) !important;
+    height: 680px !important;
+    grid-template-rows: 210px 95px minmax(0,1fr) 60px !important;
+    border-radius: 19px !important;
   }
   #carouselWrapper-MDDR .article-title-section-MDDR {
-    padding: .9rem 2.5rem !important;
-  }
-  #carouselWrapper-MDDR .article-title-section-MDDR > h2 {
-    font-size: clamp(1rem, 4.5vw, 1.18rem) !important;
+    min-height: 95px !important;
+    padding: 15px 18px !important;
   }
   #carouselWrapper-MDDR .article-description-section-MDDR {
-    padding: 1rem 2.5rem !important;
+    padding: 17px 18px !important;
+    gap: 12px !important;
   }
-  #carouselWrapper-MDDR .article-nav-section-MDDR {
-    height: 60px !important;
-    min-height: 60px !important;
+  #carouselWrapper-MDDR .article-description-section-MDDR > p {
+    font-size: 13px !important;
+  }
+  #carouselWrapper-MDDR .service-float-MDDR {
+    width: 43px !important;
+    height: 43px !important;
+  }
+  #carouselWrapper-MDDR .service-float-MDDR > i {
+    font-size: 20px !important;
   }
 }
 
-/* Desktop: animate only the short divider between the previous and next
-   buttons, stopping at the top edge of the navigation row. */
+/* Restore the earlier perimeter-trace timing and appearance. */
 @media (min-width: 901px) {
-  #carouselWrapper-MDDR .service-corner-trace-MDDR {
-    display: block !important;
-  }
-  #carouselWrapper-MDDR .service-corner-track-MDDR {
-    stroke-width: 1.6 !important;
-    stroke-linecap: butt !important;
-    opacity: .2 !important;
-  }
   #carouselWrapper-MDDR .service-corner-beam-MDDR {
-    stroke-width: 2.6 !important;
-    stroke-linecap: butt !important;
-    stroke-dasharray: 20 80 !important;
-    animation-duration: 2.5s !important;
+    animation-duration: 2.35s !important;
   }
 }
