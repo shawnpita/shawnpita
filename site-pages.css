@@ -2555,11 +2555,10 @@ body#top[data-page="home"] .hero.hero-bubble-fallback .floating-shape {
 @media (min-width: 901px) {
   #carouselWrapper-MDDR {
     position: relative;
-    width: 100vw;
-    max-width: 100vw;
+    width: min(1180px, calc(100% - 64px));
+    max-width: 1180px;
     height: clamp(620px, 78vh, 820px);
-    margin-left: calc(50% - 50vw);
-    margin-right: calc(50% - 50vw);
+    margin: 0 auto;
     padding: 0;
     overflow: visible;
     isolation: isolate;
