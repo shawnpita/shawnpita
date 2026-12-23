@@ -5502,3 +5502,14 @@ a.magnetic-btn.big-btn {
     transition: none;
   }
 }
+
+
+/* HERO IMAGE — full bleed at the top with a calmer pointer response. */
+.hero { margin-top: 0; padding-top: 0; }
+.hero .hero-image {
+  top: -5%;
+  height: 110%;
+  transition: none;
+  will-change: transform;
+  transform: translate3d(0,0,0) scale(1.035);
+}
