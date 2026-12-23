@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>shawnpita</title>
+    <script>document.documentElement.classList.add("sp-js");</script>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="site-pages.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -874,7 +875,7 @@
 
 <script defer src="script.js"></script>
 <script src="site-pages.js" defer></script>
-<script type="module" src="bubble-vfx.js"></script>
+<script type="module" src="bubble-vfx.js" onerror="document.querySelector('.hero')?.classList.add('hero-vfx-fallback')"></script>
 
 
 
