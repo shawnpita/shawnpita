@@ -11,6 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=Lilita+One&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" />
   <link rel="stylesheet" href="site-pages.css" />
 </head>
 <body id="top" class="sp-page-body" data-page="explore">
@@ -120,6 +121,79 @@
         </a>
       </div>
     </section>
+
+    <section class="sp-creator-connect" aria-labelledby="sp-creator-heading" data-reveal>
+  <div class="sp-creator-connect-inner">
+    <div class="sp-creator-heading">
+      <span class="sp-creator-kicker">FOLLOW THE WORK / SHAWNPITA</span>
+      <h2 id="sp-creator-heading">A little more of the<br><em>creative process.</em></h2>
+      <p>Find the experiments, motion pieces and ideas across my social spaces.</p>
+    </div>
+
+    <div class="sp-social-card" aria-label="Shawn Pita social profiles">
+      <div class="sp-social-card-heading">
+        <span>AROUND THE WEB</span>
+        <small>Tap a platform to open its link</small>
+      </div>
+      <div class="sp-social-grid">
+        <button class="sp-social-trigger" type="button" onclick="openSocialProfile('youtube')" aria-haspopup="dialog" aria-controls="spSocialDialog">
+          <span class="sp-social-icon sp-social-youtube"><i class="fa-brands fa-youtube" aria-hidden="true"></i></span>
+          <span class="sp-social-copy"><b>YouTube</b><small>@shawnpita101</small></span>
+          <span class="sp-social-arrow" aria-hidden="true">↗</span>
+        </button>
+        <button class="sp-social-trigger" type="button" onclick="openSocialProfile('instagram')" aria-haspopup="dialog" aria-controls="spSocialDialog">
+          <span class="sp-social-icon sp-social-instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></span>
+          <span class="sp-social-copy"><b>Instagram</b><small>@shawnpita_</small></span>
+          <span class="sp-social-arrow" aria-hidden="true">↗</span>
+        </button>
+        <button class="sp-social-trigger" type="button" onclick="openSocialProfile('tiktok')" aria-haspopup="dialog" aria-controls="spSocialDialog">
+          <span class="sp-social-icon sp-social-tiktok"><i class="fa-brands fa-tiktok" aria-hidden="true"></i></span>
+          <span class="sp-social-copy"><b>TikTok</b><small>@shawnpita_</small></span>
+          <span class="sp-social-arrow" aria-hidden="true">↗</span>
+        </button>
+        <button class="sp-social-trigger" type="button" onclick="openSocialProfile('pinterest')" aria-haspopup="dialog" aria-controls="spSocialDialog">
+          <span class="sp-social-icon sp-social-pinterest"><i class="fa-brands fa-pinterest-p" aria-hidden="true"></i></span>
+          <span class="sp-social-copy"><b>Pinterest</b><small>Featured pin</small></span>
+          <span class="sp-social-arrow" aria-hidden="true">↗</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="sp-featured-video">
+      <div class="sp-featured-video-copy">
+        <span class="sp-creator-kicker">FEATURED MOTION / YOUTUBE</span>
+        <h3>Watch something<br><em>come to life.</em></h3>
+        <p>A featured animation from my YouTube channel. Play it here, or open the video directly on YouTube.</p>
+        <a class="sp-video-watch-link" href="https://youtu.be/6NhREUqYj5g?si=R96djqaF1B5zkjXs" target="_blank" rel="noopener noreferrer">Watch on YouTube <span>↗</span></a>
+      </div>
+      <div class="sp-featured-video-frame">
+        <div class="sp-video-frame-top"><span><i></i> NOW PLAYING / FEATURED VIDEO</span><span>YOUTUBE</span></div>
+        <div class="sp-video-embed">
+          <iframe
+            src="https://www.youtube-nocookie.com/embed/6NhREUqYj5g?rel=0"
+            title="Animation by Shawn Pita"
+            loading="lazy"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen>
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <dialog class="sp-social-dialog" id="spSocialDialog" aria-labelledby="spSocialDialogTitle">
+    <div class="sp-social-dialog-panel">
+      <button class="sp-social-dialog-close" type="button" onclick="closeSocialProfile()" aria-label="Close social profile pop-up">×</button>
+      <span class="sp-social-dialog-kicker">CONNECT / SHAWNPITA</span>
+      <span class="sp-social-dialog-icon" id="spSocialDialogIcon" aria-hidden="true"></span>
+      <h3 id="spSocialDialogTitle">Find me online</h3>
+      <p id="spSocialDialogHandle"></p>
+      <a class="sp-social-dialog-link" id="spSocialDialogLink" href="https://youtube.com/@shawnpita101" target="_blank" rel="noopener noreferrer">Open profile <span>↗</span></a>
+      <span class="sp-social-dialog-note">Opens in a new tab.</span>
+    </div>
+  </dialog>
+</section>
 
     <section class="sp-explore-outro" data-reveal>
       <p class="sp-eyebrow">THERE'S MORE IN THE MAKING <span>/ 03</span></p>
