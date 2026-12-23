@@ -5522,3 +5522,153 @@ a.magnetic-btn.big-btn {
     justify-content: center;
     text-decoration: none;
 }
+
+
+/* ==========================================================
+   CASSETTE ARCHIVE — visible startup state
+   Keeps the section intentional while Three.js and the deck
+   are being prepared; fades only after the first real render.
+========================================================== */
+.ca-archive-widget .ca-archive-loading {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 28px;
+  text-align: center;
+  color: var(--ca-fg);
+  background:
+    radial-gradient(ellipse at 50% 42%, rgba(220,218,211,.28), transparent 42%),
+    linear-gradient(180deg, rgba(220,218,211,.24), rgba(220,218,211,.58));
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+  opacity: 1;
+  visibility: visible;
+  transition: opacity .65s ease, visibility .65s ease;
+  pointer-events: none;
+}
+.ca-archive-widget .ca-archive-loading-cassette {
+  position: relative;
+  width: 96px;
+  height: 66px;
+  margin-bottom: 8px;
+  border: 1px solid color-mix(in srgb, var(--ca-fg) 30%, transparent);
+  border-radius: 10px;
+  background: linear-gradient(145deg, rgba(255,255,255,.56), rgba(255,255,255,.12));
+  box-shadow: 0 18px 42px rgba(0,0,0,.14), inset 0 1px 0 rgba(255,255,255,.7);
+  transform: rotate(-5deg);
+  animation: caLoadingCassetteFloat 3.2s ease-in-out infinite;
+}
+.ca-archive-widget .ca-archive-loading-reel {
+  position: absolute;
+  top: 12px;
+  width: 20px;
+  height: 20px;
+  border: 2px solid color-mix(in srgb, var(--ca-fg) 52%, transparent);
+  border-radius: 50%;
+}
+.ca-archive-widget .ca-archive-loading-reel::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--ca-fg) 65%, transparent);
+  transform: translate(-50%,-50%);
+}
+.ca-archive-widget .ca-archive-loading-reel--left { left: 18px; }
+.ca-archive-widget .ca-archive-loading-reel--right { right: 18px; }
+.ca-archive-widget .ca-archive-loading-window {
+  position: absolute;
+  left: 39px;
+  top: 17px;
+  width: 18px;
+  height: 10px;
+  border: 1px solid color-mix(in srgb, var(--ca-fg) 28%, transparent);
+  border-radius: 3px;
+}
+.ca-archive-widget .ca-archive-loading-label {
+  position: absolute;
+  left: 19px;
+  right: 19px;
+  bottom: 9px;
+  height: 5px;
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--ca-fg) 16%, transparent);
+}
+.ca-archive-widget .ca-archive-loading-overline {
+  color: var(--ca-dim);
+  font: 800 8px/1.4 "Inter Tight",sans-serif;
+  letter-spacing: .2em;
+}
+.ca-archive-widget .ca-archive-loading-title {
+  color: var(--ca-fg);
+  font: 500 clamp(24px,3.2vw,38px)/1.05 "Instrument Serif",Georgia,serif;
+}
+.ca-archive-widget .ca-archive-loading-detail {
+  color: var(--ca-dim);
+  font: 400 11px/1.6 "Inter Tight",sans-serif;
+}
+.ca-archive-widget .ca-archive-loading-track {
+  display: block;
+  width: min(190px,48vw);
+  height: 2px;
+  margin-top: 7px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--ca-fg) 13%, transparent);
+}
+.ca-archive-widget .ca-archive-loading-track i {
+  display: block;
+  width: 42%;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--ca-fg);
+  animation: caLoadingProgress 1.7s ease-in-out infinite;
+}
+@keyframes caLoadingProgress {
+  0% { transform: translateX(-115%); }
+  100% { transform: translateX(255%); }
+}
+@keyframes caLoadingCassetteFloat {
+  0%,100% { transform: translateY(0) rotate(-5deg); }
+  50% { transform: translateY(-7px) rotate(-2deg); }
+}
+.ca-archive-widget.ca-archive-ready .ca-archive-loading {
+  opacity: 0;
+  visibility: hidden;
+}
+.ca-archive-widget.ca-archive-error .ca-archive-loading {
+  opacity: 1;
+  visibility: visible;
+}
+.ca-archive-widget.ca-archive-error .ca-archive-loading-cassette {
+  animation: none;
+  border-color: rgba(190,90,75,.55);
+}
+.ca-archive-widget.ca-archive-error .ca-archive-loading-track {
+  display: none;
+}
+@media(prefers-color-scheme:dark) {
+  .ca-archive-widget:not([data-theme="light"]) .ca-archive-loading {
+    background:
+      radial-gradient(ellipse at 50% 42%, rgba(70,64,64,.35), transparent 42%),
+      linear-gradient(180deg, rgba(26,26,28,.38), rgba(26,26,28,.76));
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  .ca-archive-widget .ca-archive-loading-cassette,
+  .ca-archive-widget .ca-archive-loading-track i {
+    animation: none;
+  }
+  .ca-archive-widget .ca-archive-loading,
+  .ca-archive-widget.ca-archive-ready .ca-archive-loading {
+    transition: none;
+  }
+}
