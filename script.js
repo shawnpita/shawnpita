@@ -11,75 +11,81 @@ document.addEventListener("DOMContentLoaded", () => {
         hasSeenIntro = localStorage.getItem(introKey) === "1";
         if (!hasSeenIntro) localStorage.setItem(introKey, "1");
     } catch (_) {
-        // Skip the full-screen intro when storage is blocked rather than
-        // showing it again on every visit.
+        // Avoid showing the full-screen intro repeatedly when storage is blocked.
         hasSeenIntro = true;
     }
 
     if (!overlay || !wipe) return;
 
-    if (hasSeenIntro || !window.gsap) {
+    const removeIntro = () => {
         overlay.remove();
         wipe.remove();
+    };
+
+    if (hasSeenIntro || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        removeIntro();
         return;
     }
 
-    const tl = gsap.timeline({ defaults: { ease: "power3.out" }});
-    const icon = document.querySelector(".intro-icon");
-    const letters = document.querySelectorAll(".intro-title span");
+    const playIntro = () => {
+        if (!window.gsap) {
+            removeIntro();
+            return;
+        }
 
-    // Icon pop-in
-    tl.to(icon, {
-        opacity: 1,
-        scale: 1,
-        duration: 1.2,
-        ease: "back.out(1.7)"
-    })
+        const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
+        const icon = document.querySelector(".intro-icon");
+        const letters = document.querySelectorAll(".intro-title span");
 
-    // Each letter appears in sequence
-    .to(letters, {
-        opacity: 1,
-        y: 0,
-        stagger: 0.08,
-        duration: 0.8
-    }, "-=0.6")
+        tl.to(icon, {
+            opacity: 1,
+            scale: 1,
+            duration: 1.2,
+            ease: "back.out(1.7)"
+        })
+        .to(letters, {
+            opacity: 1,
+            y: 0,
+            stagger: 0.08,
+            duration: 0.8
+        }, "-=0.6")
+        .to(icon, {
+            scale: 1.08,
+            duration: 0.8,
+            yoyo: true,
+            repeat: 0
+        }, "-=0.5")
+        .to(letters, {
+            opacity: 1,
+            duration: 1
+        }, "-=0.4")
+        .to(wipe, {
+            opacity: 0,
+            scale: 25,
+            duration: 1.4,
+            ease: "power4.inOut"
+        }, "-=0.2")
+        .to(overlay, {
+            opacity: 0,
+            duration: 1,
+            ease: "power2.out"
+        }, "-=1")
+        .add(removeIntro);
+    };
 
-    // Light breathing effect
-    .to(icon, {
-        scale: 1.08,
-        duration: 0.8,
-        yoyo: true,
-        repeat: 0
-    }, "-=0.5")
+    if (window.gsap) {
+        playIntro();
+        return;
+    }
 
-    // Fade letters slightly before wipe
-    .to(letters, {
-        opacity: 1,
-        duration: 1
-    }, "-=0.4")
-
-    // Liquid white wipe expanding
-    .to(wipe, {
-        opacity: 0,
-        scale: 25,
-        duration: 1.4,
-        ease: "power4.inOut"
-    }, "-=0.2")
-
-    // Fade out intro overlay
-    .to(overlay, {
-        opacity: 0,
-        duration: 1,
-        ease: "power2.out"
-    }, "-=1")
-
-    // Remove from DOM
-    .add(() => {
-        overlay.remove();
-        wipe.remove();
-    });
+    // GSAP is only fetched for the first-visit intro, not on repeat visits.
+    const gsapScript = document.createElement("script");
+    gsapScript.src = "https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js";
+    gsapScript.async = true;
+    gsapScript.onload = playIntro;
+    gsapScript.onerror = removeIntro;
+    document.head.appendChild(gsapScript);
 });
-
 
 /*-----------------------------------------
  SCROLL REVEAL
