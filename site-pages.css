@@ -418,3 +418,26 @@ body:not(.sp-page-body) .contact-btn .icon-3{display:none}
   }
   body:not(.sp-page-body) .nav-links a{font-size:8px;letter-spacing:.08em}
 }
+
+
+/* Six-discipline About page layout: equal cards, balanced on every screen. */
+.sp-discipline-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.sp-discipline-card {
+  min-height: 300px;
+  display: flex;
+  flex-direction: column;
+}
+.sp-discipline-card p {
+  min-height: 0;
+  flex: 1;
+}
+@media (max-width: 900px) {
+  .sp-discipline-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 580px) {
+  .sp-discipline-grid { grid-template-columns: minmax(0, 1fr); }
+  .sp-discipline-card { min-height: 250px; }
+}
