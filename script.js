@@ -903,6 +903,18 @@ document.addEventListener("keydown", (e) => {
 
 
 (function () {
+  function setCassetteArchiveError(container, message) {
+    if (!container) return;
+    container.classList.add("ca-archive-error");
+    container.classList.remove("ca-archive-ready");
+    const title = container.querySelector(".ca-archive-loading-title");
+    const detail = container.querySelector(".ca-archive-loading-detail");
+    const hud = container.querySelector(".ca-archive-hud");
+    if (title) title.textContent = "The archive could not start";
+    if (detail) detail.textContent = message;
+    if (hud) hud.textContent = message;
+  }
+
   async function initCassetteArchive(container) {
     if (!container || container.dataset.caInitialized) return;
     container.dataset.caInitialized = '1';
@@ -949,14 +961,19 @@ document.addEventListener("keydown", (e) => {
     const canvas = qEl('.ca-archive-canvas');
     const hudEl = qEl('.ca-archive-hud');
     const idx = qEl('.ca-archive-index');
+    const loadingDetailEl = qEl('.ca-archive-loading-detail');
+    if (loadingDetailEl) loadingDetailEl.textContent = "Loading the 3D engine and preparing the tapes.";
     const n = D.length, cl = (v, a, b) => Math.min(b, Math.max(a, v));
 
-    if (!window.THREE) { hudEl.textContent = 'The 3D engine could not load.'; return; }
+    if (!window.THREE) {
+      setCassetteArchiveError(container, "The 3D engine could not be loaded. Check your connection and try again.");
+      return;
+    }
     let R;
     try {
       R = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
     } catch (e) {
-      hudEl.textContent = 'WebGL is unavailable in this browser.';
+      setCassetteArchiveError(container, "WebGL is unavailable in this browser.");
       return;
     }
 
@@ -2994,6 +3011,11 @@ document.addEventListener("keydown", (e) => {
       const ri = cl(Math.round(cur), 0, n - 1);
       if (ri !== cs) { cs = ri; show(ri); setTimeout(() => { if (cs === ri) bake(tapes[ri]); }, 600); }
       R.render(S, cam);
+      if (!container.classList.contains("ca-archive-ready")) {
+        container.classList.add("ca-archive-ready");
+        const loadingLayer = qEl(".ca-archive-loading");
+        if (loadingLayer) loadingLayer.setAttribute("aria-hidden", "true");
+      }
       cassetteRenderFrame = cassetteVisible && !document.hidden ? requestAnimationFrame(tick) : 0;
     }
 
@@ -3054,11 +3076,14 @@ document.addEventListener("keydown", (e) => {
     container.dataset.caObserved = "1";
 
     const activate = () => {
+      container.classList.remove("ca-archive-ready", "ca-archive-error");
+      const loadingDetail = container.querySelector(".ca-archive-loading-detail");
+      if (loadingDetail) loadingDetail.textContent = "Loading the 3D engine and preparing the tapes.";
+
       ensureThree()
         .then(() => initCassetteArchive(container))
         .catch(() => {
-          const hud = container.querySelector(".ca-archive-hud");
-          if (hud) hud.textContent = "The 3D archive could not be loaded. Please refresh and try again.";
+          setCassetteArchiveError(container, "The 3D archive could not be loaded. Check your connection and refresh to retry.");
         });
     };
 
@@ -3068,7 +3093,7 @@ document.addEventListener("keydown", (e) => {
           observer.disconnect();
           activate();
         }
-      }, { rootMargin: "480px 0px" });
+      }, { rootMargin: "1400px 0px" });
       observer.observe(container);
     } else {
       activate();
