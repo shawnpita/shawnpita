@@ -1676,3 +1676,19 @@ body:not(.sp-page-body) .contact-btn .icon-3{display:none}
     height: 30px;
   }
 }
+
+
+/* Final alignment and seam calibration. */
+.sp-site-footer--home .sp-footer-signature-image {
+  height: calc(100% + 72px);
+  bottom: auto;
+}
+.ca-archive-widget::after {
+  z-index: 1;
+}
+@media(max-width:720px) {
+  .sp-site-footer--home .sp-footer-signature-image {
+    height: calc(100% + 88px);
+    bottom: auto;
+  }
+}
