@@ -729,25 +729,43 @@ const warmSlideImagesMDDR = index => {
 };
 
 /* ── Carousel Navigation ── */
+const syncSlidePositionsMDDR = (activeIndex, direction) => {
+    slidesMDDR.forEach((slide, index) => {
+        const offset = (index - activeIndex + slidesMDDR.length) % slidesMDDR.length;
+        const status = offset === 0 ? "active"
+            : offset === 1 ? "after"
+            : offset === slidesMDDR.length - 1 ? "before"
+            : "inactive";
+
+        slide.dataset.status = status;
+        if (direction) slide.dataset.direction = direction;
+        slide.setAttribute("aria-hidden", status === "inactive" ? "true" : "false");
+
+        slide.querySelectorAll(".article-nav-button-MDDR").forEach(button => {
+            button.tabIndex = status === "active" ? 0 : -1;
+        });
+    });
+};
+
+syncSlidePositionsMDDR(activeIndexMDDR);
+
+slidesMDDR.forEach(slide => {
+    slide.addEventListener("click", event => {
+        if (event.target.closest("button")) return;
+        if (slide.dataset.status === "before") handleLeftClickMDDR();
+        if (slide.dataset.status === "after") handleRightClickMDDR();
+    });
+});
+
 const goToSlideMDDR = (nextIndex, direction) => {
-    // ignore clicks / timers that arrive while a slide is still moving
     if (isAnimatingMDDR || nextIndex === activeIndexMDDR) return;
+
     isAnimatingMDDR = true;
     clearTimeout(autoplayTimerMDDR);
+    loadSlideImageMDDR(slidesMDDR[nextIndex]);
 
-    const currentSlide = slidesMDDR[activeIndexMDDR];
-    const nextSlide = slidesMDDR[nextIndex];
-    loadSlideImageMDDR(nextSlide);
-    const goingRight = direction === "right";
-
-    // 1) park the incoming slide flush against the edge it enters from (no transition)
-    nextSlide.dataset.status = goingRight ? "becoming-active-from-after" : "becoming-active-from-before";
-    void nextSlide.offsetWidth; // make the browser apply that position before animating
-
-    // 2) start BOTH slides in the same frame: edge to edge, no gap, no overlap
-    currentSlide.dataset.status = goingRight ? "before" : "after";
-    nextSlide.dataset.status = "active";
     activeIndexMDDR = nextIndex;
+    syncSlidePositionsMDDR(activeIndexMDDR, direction);
 
     setTimeout(() => {
         isAnimatingMDDR = false;
