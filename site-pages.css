@@ -1956,7 +1956,6 @@ body#top[data-page="home"] .sp-home-wave-halo {
   filter: blur(5px);
 }
 body#top[data-page="home"] .sp-home-wave-line {
-  stroke: url("#sp-home-wave-gradient");
   stroke-width: 1.8;
   opacity: .66;
 }
