@@ -86,29 +86,66 @@ document.addEventListener("DOMContentLoaded", () => {
 ------------------------------------------*/
 const fadeSections = document.querySelectorAll(".fade-section");
 
-const revealOnScroll = () => {
-    fadeSections.forEach(sec => {
-        const position = sec.getBoundingClientRect().top;
-        if (position < window.innerHeight * 0.8) {
-            sec.classList.add("visible");
-        }
-    });
-};
+if ("IntersectionObserver" in window) {
+    const fadeSectionObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("visible");
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.01, rootMargin: "0px 0px -10% 0px" });
 
-window.addEventListener("scroll", revealOnScroll);
-revealOnScroll();
+    fadeSections.forEach(section => fadeSectionObserver.observe(section));
+} else {
+    const revealOnScroll = () => {
+        fadeSections.forEach(sec => {
+            if (sec.getBoundingClientRect().top < window.innerHeight * 0.8) {
+                sec.classList.add("visible");
+            }
+        });
+    };
+    window.addEventListener("scroll", revealOnScroll, { passive: true });
+    revealOnScroll();
+}
 
 
 /*-----------------------------------------
  PARALLAX HERO
 ------------------------------------------*/
-const heroImg = document.querySelector(".hero-image");
+const hero = document.querySelector(".hero");
+const heroImg = hero?.querySelector(".hero-image");
+const heroReduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const heroFinePointer = window.matchMedia("(pointer: fine)").matches;
 
-window.addEventListener("mousemove", e => {
-    const x = (e.clientX / window.innerWidth - 0.5) * 10;
-    const y = (e.clientY / window.innerHeight - 0.5) * 10;
-    heroImg.style.transform = `translate(${x}px, ${y}px) scale(1.05)`;
-});
+if (hero && heroImg && !heroReduceMotion && heroFinePointer) {
+    let heroPointerFrame = 0;
+    let latestHeroPointer = null;
+
+    hero.addEventListener("pointermove", event => {
+        latestHeroPointer = { x: event.clientX, y: event.clientY };
+        if (heroPointerFrame) return;
+
+        heroPointerFrame = requestAnimationFrame(() => {
+            heroPointerFrame = 0;
+            if (!latestHeroPointer) return;
+
+            const bounds = hero.getBoundingClientRect();
+            if (!bounds.width || !bounds.height) return;
+
+            const x = (latestHeroPointer.x - bounds.left) / bounds.width - 0.5;
+            const y = (latestHeroPointer.y - bounds.top) / bounds.height - 0.5;
+            heroImg.style.transform = `translate3d(${x * 8}px, ${y * 6}px, 0) scale(1.045)`;
+        });
+    }, { passive: true });
+
+    hero.addEventListener("pointerleave", () => {
+        latestHeroPointer = null;
+        if (heroPointerFrame) cancelAnimationFrame(heroPointerFrame);
+        heroPointerFrame = 0;
+        heroImg.style.transform = "translate3d(0, 0, 0) scale(1.045)";
+    }, { passive: true });
+}
 
 /*-----------------------------------------
  CUSTOM CURSOR
@@ -215,9 +252,34 @@ window.addEventListener("mousemove", e => {
         }
       }
 
-      function updateTextPosition(t) {
-        if (simulateMouseMovement) fakeMousePosition(t);
+      const waveHero = document.querySelector(".hero");
+      const waveReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const waveFrameInterval = window.matchMedia("(max-width: 768px)").matches ? 1000 / 24 : 1000 / 30;
+      let waveVisible = !("IntersectionObserver" in window) || !waveHero;
+      let waveFrameId = 0;
+      let waveLastFrame = 0;
 
+      function startWaveLoop() {
+        if (waveReducedMotion || !waveVisible || document.hidden || waveFrameId) return;
+        waveFrameId = requestAnimationFrame(updateTextPosition);
+      }
+
+      function stopWaveLoop() {
+        if (waveFrameId) cancelAnimationFrame(waveFrameId);
+        waveFrameId = 0;
+      }
+
+      function updateTextPosition(t) {
+        waveFrameId = 0;
+        if (waveReducedMotion || !waveVisible || document.hidden) return;
+
+        if (t - waveLastFrame < waveFrameInterval) {
+          waveFrameId = requestAnimationFrame(updateTextPosition);
+          return;
+        }
+        waveLastFrame = t;
+
+        if (simulateMouseMovement) fakeMousePosition(t);
         lerpV2(distanceLerped, distanceFromCenter);
 
         for (let idx = 1; idx <= copies.length; idx++) {
@@ -229,18 +291,34 @@ window.addEventListener("mousemove", e => {
           copy.style.transform = makeTransformString(y, z, rot, sk);
         }
 
-        requestAnimationFrame(updateTextPosition);
+        waveFrameId = requestAnimationFrame(updateTextPosition);
       }
 
       // init center
       updateCenter();
 
-      // event listeners
-      document.addEventListener('mousemove', trackMousePosition);
-      window.addEventListener('resize', updateCenter);
+      // Keep the layered heading lively without running a full-speed loop offscreen.
+      if (!waveReducedMotion) {
+        document.addEventListener('mousemove', trackMousePosition, { passive: true });
+        window.addEventListener('resize', updateCenter, { passive: true });
 
-      // start animation loop
-      requestAnimationFrame(updateTextPosition);
+        if (waveHero && "IntersectionObserver" in window) {
+          const waveVisibilityObserver = new IntersectionObserver(entries => {
+            waveVisible = entries.some(entry => entry.isIntersecting);
+            if (waveVisible) startWaveLoop();
+            else stopWaveLoop();
+          }, { threshold: 0.01 });
+          waveVisibilityObserver.observe(waveHero);
+        }
+
+        document.addEventListener("visibilitychange", () => {
+          if (document.hidden) stopWaveLoop();
+          else startWaveLoop();
+        });
+        startWaveLoop();
+      } else {
+        applyInitialTransforms();
+      }
 
       // fallback: apply transforms after typewriter finishes
       setTimeout(function() {
@@ -609,8 +687,8 @@ document.addEventListener("DOMContentLoaded", () => {
 ===================================================== */
 
 /* ── Settings ── */
-const AUTOPLAY_START_DELAY_MDDR = 2000; // ms to wait after the carousel appears on screen
-const AUTOPLAY_INTERVAL_MDDR = 5000;    // ms each slide stays before moving on
+const AUTOPLAY_START_DELAY_MDDR = 2400; // allow the section to settle before the first move
+const AUTOPLAY_INTERVAL_MDDR = 7200;    // give people time to read each service
 const SLIDE_DURATION_MDDR = 700;        // ms the slide animation lasts (also sent to the CSS)
 
 const wrapperMDDR = document.getElementById("carouselWrapper-MDDR");
@@ -624,6 +702,26 @@ let isAnimatingMDDR = false;
 let isInViewMDDR = false;
 let autoplayTimerMDDR = null;
 
+const loadSlideImageMDDR = slide => {
+    const image = slide?.querySelector(".service-image-MDDR");
+    if (!image || !image.dataset.src || image.hasAttribute("src")) return;
+    image.loading = "eager";
+    image.fetchPriority = "low";
+    image.src = image.dataset.src;
+    image.removeAttribute("data-src");
+};
+
+const warmSlideImagesMDDR = index => {
+    if (!isInViewMDDR) return;
+    loadSlideImageMDDR(slidesMDDR[index]);
+    const nextIndex = (index + 1) % slidesMDDR.length;
+    const warmNext = () => {
+        if (isInViewMDDR) loadSlideImageMDDR(slidesMDDR[nextIndex]);
+    };
+    if ("requestIdleCallback" in window) requestIdleCallback(warmNext, { timeout: 1600 });
+    else setTimeout(warmNext, 450);
+};
+
 /* ── Carousel Navigation ── */
 const goToSlideMDDR = (nextIndex, direction) => {
     // ignore clicks / timers that arrive while a slide is still moving
@@ -633,6 +731,7 @@ const goToSlideMDDR = (nextIndex, direction) => {
 
     const currentSlide = slidesMDDR[activeIndexMDDR];
     const nextSlide = slidesMDDR[nextIndex];
+    loadSlideImageMDDR(nextSlide);
     const goingRight = direction === "right";
 
     // 1) park the incoming slide flush against the edge it enters from (no transition)
@@ -646,6 +745,7 @@ const goToSlideMDDR = (nextIndex, direction) => {
 
     setTimeout(() => {
         isAnimatingMDDR = false;
+        warmSlideImagesMDDR(activeIndexMDDR);
         scheduleAutoplayMDDR(AUTOPLAY_INTERVAL_MDDR);
     }, SLIDE_DURATION_MDDR);
 };
@@ -667,7 +767,10 @@ const scheduleAutoplayMDDR = (delay) => {
 new IntersectionObserver(
     (entries) => {
         isInViewMDDR = entries[entries.length - 1].isIntersecting;
-        if (isInViewMDDR) scheduleAutoplayMDDR(AUTOPLAY_START_DELAY_MDDR);
+        if (isInViewMDDR) {
+            warmSlideImagesMDDR(activeIndexMDDR);
+            scheduleAutoplayMDDR(AUTOPLAY_START_DELAY_MDDR);
+        }
         else clearTimeout(autoplayTimerMDDR);
     }, {
         threshold: 0.15,
@@ -804,7 +907,7 @@ document.addEventListener("keydown", (e) => {
       return;
     }
 
-    R.setPixelRatio(Math.min(devicePixelRatio, 2));
+    R.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
     R.outputEncoding = THREE.sRGBEncoding;
     R.toneMapping = THREE.ACESFilmicToneMapping;
     R.toneMappingExposure = 1.08;
@@ -830,7 +933,7 @@ document.addEventListener("keydown", (e) => {
     key.position.set(-5.5, 8.5, 12.0);
     key.target = root;
     key.castShadow = true;
-    key.shadow.mapSize.set(2048, 2048);
+    key.shadow.mapSize.set(1024, 1024);
     key.shadow.camera.left = -7.5;
     key.shadow.camera.right = 7.5;
     key.shadow.camera.top = 7.5;
@@ -2725,6 +2828,11 @@ document.addEventListener("keydown", (e) => {
         return;
       }
 
+      if (!cassetteVisible || document.hidden) {
+        cassetteRenderFrame = 0;
+        return;
+      }
+
       const dt = Math.min(.05, (now - last) / 1000 || .016), t = now / 1000; last = now;
       const v = tg - cur; cur += v * (1 - Math.exp(-dt * 5));
       ptr.sx += (ptr.x - ptr.sx) * (1 - Math.exp(-dt * 4)); ptr.sy += (ptr.y - ptr.sy) * (1 - Math.exp(-dt * 4));
@@ -2833,20 +2941,89 @@ document.addEventListener("keydown", (e) => {
       const ri = cl(Math.round(cur), 0, n - 1);
       if (ri !== cs) { cs = ri; show(ri); setTimeout(() => { if (cs === ri) bake(tapes[ri]); }, 600); }
       R.render(S, cam);
-      cassetteRenderFrame = requestAnimationFrame(tick);
+      cassetteRenderFrame = cassetteVisible && !document.hidden ? requestAnimationFrame(tick) : 0;
     }
 
-    window.addEventListener('sp:after-page-swap', () => {
-      if (container.isConnected && !cassetteRenderFrame) {
-        cassetteRenderFrame = requestAnimationFrame(tick);
-      }
-    });
+    let cassetteVisible = false;
+    const startCassetteRender = () => {
+      if (!container.isConnected || !cassetteVisible || document.hidden || cassetteRenderFrame) return;
+      last = performance.now();
+      cassetteRenderFrame = requestAnimationFrame(tick);
+    };
+    const stopCassetteRender = () => {
+      if (cassetteRenderFrame) cancelAnimationFrame(cassetteRenderFrame);
+      cassetteRenderFrame = 0;
+    };
 
-    cassetteRenderFrame = requestAnimationFrame(tick);
+    if ("IntersectionObserver" in window) {
+      const archiveVisibilityObserver = new IntersectionObserver(entries => {
+        cassetteVisible = entries.some(entry => entry.isIntersecting);
+        if (cassetteVisible) startCassetteRender();
+        else stopCassetteRender();
+      }, { threshold: 0.01 });
+      archiveVisibilityObserver.observe(container);
+    } else {
+      cassetteVisible = true;
+    }
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) stopCassetteRender();
+      else startCassetteRender();
+    });
+    window.addEventListener("sp:after-page-swap", startCassetteRender);
+    startCassetteRender();
   }
 
   window.initCassetteArchive = initCassetteArchive;
-  const boot = () => document.querySelectorAll('[data-ca-archive]').forEach(initCassetteArchive);
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+
+  // Load the 3D engine only when the archive is close to entering the viewport.
+  let threeLoadPromise = null;
+  const ensureThree = () => {
+    if (window.THREE) return Promise.resolve();
+    if (threeLoadPromise) return threeLoadPromise;
+
+    threeLoadPromise = new Promise((resolve, reject) => {
+      const script = document.createElement("script");
+      script.src = "https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js";
+      script.async = true;
+      script.onload = resolve;
+      script.onerror = () => reject(new Error("Three.js could not be loaded."));
+      document.head.appendChild(script);
+    }).catch(error => {
+      threeLoadPromise = null;
+      throw error;
+    });
+    return threeLoadPromise;
+  };
+
+  const watchArchive = container => {
+    if (!container || container.dataset.caObserved) return;
+    container.dataset.caObserved = "1";
+
+    const activate = () => {
+      ensureThree()
+        .then(() => initCassetteArchive(container))
+        .catch(() => {
+          const hud = container.querySelector(".ca-archive-hud");
+          if (hud) hud.textContent = "The 3D archive could not be loaded. Please refresh and try again.";
+        });
+    };
+
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver(entries => {
+        if (entries.some(entry => entry.isIntersecting)) {
+          observer.disconnect();
+          activate();
+        }
+      }, { rootMargin: "480px 0px" });
+      observer.observe(container);
+    } else {
+      activate();
+    }
+  };
+
+  const boot = () => document.querySelectorAll("[data-ca-archive]").forEach(watchArchive);
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
   else boot();
+  document.addEventListener("sp:after-page-swap", boot);
 })();
