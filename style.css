@@ -3506,18 +3506,10 @@ border-radius: 0 500px 500px 0;
 
 
         /* ── Article Images ── */
-        main>article:first-child>.article-image-section-MDDR {
-            background-image: url("assets/pexels-sinan-kriya-2162662325-39579121.jpg");
-        }
-        main>article:nth-child(2)>.article-image-section-MDDR {
-            background-image: url("assets/pexels-nevtug-yalcin-491138436-39246336.jpg");
-        }
-        main>article:nth-child(3)>.article-image-section-MDDR {
-            background-image: url("assets/pexels-jakubzerdzicki-39694477.jpg");
-        }
-        main>article:nth-child(4)>.article-image-section-MDDR {
-            background-image: url("assets/pexels-mizunokozuki-13929967.jpg");
-        }
+        
+        
+        
+        
 
         main>article>.article-image-section-MDDR {
             background-position: center;
@@ -4409,4 +4401,306 @@ main>article>.article-description-section-MDDR>p {
   .ca-archive-widget .ca-archive-fade {
     transition: none;
   }
+}
+
+
+/* ==========================================================
+   HOMEPAGE PERFORMANCE + SERVICE SLIDESHOW REFINEMENT
+   Keep the original interactions; reduce expensive paint work.
+========================================================== */
+
+/* The hero artwork is moved with a frame-throttled transform. */
+.hero .hero-image {
+    transition: none;
+    will-change: transform;
+    transform: translate3d(0, 0, 0) scale(1.045);
+}
+
+/* The glass effect is drawn into the shapes instead of repeatedly
+   sampling and blurring the moving content behind six layers. */
+.hero .floating-shape {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    backface-visibility: hidden;
+}
+
+/* A calmer, editorial introduction for the services carousel. */
+.services-intro-MDDR {
+    width: min(1180px, calc(100% - 64px));
+    margin: clamp(64px, 9vw, 116px) auto 26px;
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(250px, .85fr);
+    align-items: end;
+    gap: 48px;
+    color: #242820;
+}
+.services-intro-copy-MDDR > span {
+    display: inline-block;
+    margin-bottom: 17px;
+    color: #777d6e;
+    font: 700 10px/1.2 "Inter Tight", sans-serif;
+    letter-spacing: .2em;
+}
+.services-intro-copy-MDDR h2 {
+    max-width: 720px;
+    margin: 0;
+    font: 500 clamp(2.25rem, 5vw, 4.45rem)/.99 "Inter Tight", sans-serif;
+    letter-spacing: -.055em;
+    color: #252a22;
+}
+.services-intro-MDDR > p {
+    max-width: 390px;
+    margin: 0 0 5px;
+    color: #77796f;
+    font: 400 14px/1.85 "Inter Tight", sans-serif;
+}
+
+/* Give the carousel a clear frame without piling on glow and blur. */
+#carouselWrapper-MDDR {
+    height: clamp(620px, 78vh, 820px);
+    margin-top: 0;
+    will-change: auto;
+}
+#carouselWrapper-MDDR > main {
+    overflow: hidden;
+    border: 1px solid rgba(30, 37, 29, .12);
+    border-radius: 3px;
+    background: #20261f;
+}
+#carouselWrapper-MDDR > main > article {
+    grid-template-columns: minmax(0, 1.12fr) minmax(300px, .88fr);
+    grid-template-rows: minmax(0, 1fr) 190px;
+    transition: transform 560ms cubic-bezier(.22, 1, .36, 1);
+}
+#carouselWrapper-MDDR .article-image-section-MDDR {
+    position: relative;
+    min-width: 0;
+    overflow: hidden;
+    background: #282d25;
+}
+#carouselWrapper-MDDR .service-image-MDDR {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    opacity: .96;
+    transform: scale(1);
+    transition: transform 900ms cubic-bezier(.2, .7, .2, 1);
+}
+#carouselWrapper-MDDR article[data-status="active"] .service-image-MDDR {
+    transform: scale(1.025);
+}
+#carouselWrapper-MDDR .article-image-section-MDDR::after {
+    z-index: 1;
+    background: linear-gradient(180deg, rgba(16, 20, 15, .04), rgba(16, 20, 15, .28));
+}
+#carouselWrapper-MDDR .article-description-section-MDDR {
+    position: relative;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 18px;
+    padding: clamp(30px, 4.2vw, 62px);
+    overflow: hidden;
+    border: 0;
+    border-radius: 0;
+    background: #efeee7;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+}
+#carouselWrapper-MDDR .article-icons-MDDR {
+    opacity: .095;
+    pointer-events: none;
+}
+#carouselWrapper-MDDR .service-kicker-MDDR {
+    position: relative;
+    z-index: 2;
+    display: block;
+    color: #777e6e;
+    font: 700 9px/1.4 "Inter Tight", sans-serif;
+    letter-spacing: .19em;
+}
+#carouselWrapper-MDDR .article-description-section-MDDR > p {
+    position: relative;
+    z-index: 2;
+    max-width: 430px;
+    margin: 0;
+    color: #30372d;
+    font: 400 clamp(15px, 1.45vw, 18px)/1.8 "Inter Tight", sans-serif;
+}
+#carouselWrapper-MDDR .service-tags-MDDR {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    max-width: 440px;
+    margin-top: 3px;
+}
+#carouselWrapper-MDDR .service-tags-MDDR span {
+    display: inline-flex;
+    align-items: center;
+    min-height: 28px;
+    padding: 5px 10px;
+    border: 1px solid rgba(48, 55, 45, .17);
+    border-radius: 2px;
+    color: #596052;
+    background: rgba(255, 255, 255, .35);
+    font: 600 9px/1.2 "Inter Tight", sans-serif;
+    letter-spacing: .035em;
+}
+#carouselWrapper-MDDR .article-title-section-MDDR {
+    align-items: flex-start;
+    justify-content: center;
+    flex-direction: column;
+    gap: 12px;
+    padding: 26px clamp(24px, 4vw, 52px);
+    border: 0;
+    border-top: 1px solid rgba(242, 242, 231, .16);
+    border-radius: 0;
+    background: #252b23;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+}
+#carouselWrapper-MDDR .article-title-section-MDDR h2 {
+    flex: 0 1 auto;
+    margin: 0;
+    color: #f0efe6;
+    background: none;
+    -webkit-background-clip: initial;
+    -webkit-text-fill-color: currentColor;
+    font: 600 clamp(1.55rem, 2.6vw, 2.5rem)/1.08 "Inter Tight", sans-serif;
+    letter-spacing: -.045em;
+    text-transform: none;
+}
+#carouselWrapper-MDDR .article-title-section-MDDR h2::before {
+    content: attr(data-count);
+    display: block;
+    margin-bottom: 10px;
+    color: #aab49b;
+    font: 700 9px/1 "Inter Tight", sans-serif;
+    letter-spacing: .18em;
+}
+#carouselWrapper-MDDR .article-title-section-MDDR > i {
+    display: none;
+}
+#carouselWrapper-MDDR .article-nav-section-MDDR {
+    justify-content: stretch;
+    border: 0;
+    border-top: 1px solid rgba(242, 242, 231, .16);
+    background: #252b23;
+}
+#carouselWrapper-MDDR .article-nav-section-MDDR .article-nav-button-MDDR {
+    color: rgba(240, 239, 230, .7);
+    font-size: 25px;
+    transition: color .2s ease, background-color .2s ease;
+}
+#carouselWrapper-MDDR .article-nav-section-MDDR .article-nav-button-MDDR:hover {
+    color: #f0efe6;
+    background: rgba(255, 255, 255, .055);
+}
+#carouselWrapper-MDDR .article-nav-section-MDDR .article-nav-button-MDDR:nth-child(2) {
+    border-left: 1px solid rgba(242, 242, 231, .16);
+}
+
+@media (max-width: 900px) {
+    .services-intro-MDDR {
+        width: min(100% - 36px, 680px);
+        grid-template-columns: 1fr;
+        gap: 15px;
+        margin: 66px auto 22px;
+    }
+    .services-intro-copy-MDDR h2 {
+        max-width: 620px;
+        font-size: clamp(2.2rem, 8vw, 3.5rem);
+    }
+    .services-intro-MDDR > p {
+        max-width: 540px;
+        font-size: 13px;
+    }
+    #carouselWrapper-MDDR {
+        height: auto;
+        min-height: 0;
+        margin: 0 auto 64px;
+        padding: 0 12px;
+    }
+    #carouselWrapper-MDDR > main {
+        height: 790px;
+        flex: 0 0 auto;
+    }
+    #carouselWrapper-MDDR > main > article {
+        height: 100%;
+        min-height: 0;
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: 240px 112px minmax(0, 1fr) 70px;
+    }
+    #carouselWrapper-MDDR .article-image-section-MDDR {
+        min-height: 0;
+    }
+    #carouselWrapper-MDDR .article-title-section-MDDR {
+        min-height: 112px;
+        padding: 18px 24px;
+    }
+    #carouselWrapper-MDDR .article-title-section-MDDR h2 {
+        font-size: clamp(1.45rem, 5vw, 2rem);
+    }
+    #carouselWrapper-MDDR .article-description-section-MDDR {
+        min-height: 0;
+        justify-content: center;
+        gap: 13px;
+        padding: 22px 24px;
+    }
+    #carouselWrapper-MDDR .article-description-section-MDDR > p {
+        font-size: 14px;
+        line-height: 1.65;
+    }
+    #carouselWrapper-MDDR .service-tags-MDDR {
+        gap: 6px;
+    }
+    #carouselWrapper-MDDR .article-nav-section-MDDR {
+        min-height: 70px;
+    }
+}
+@media (max-width: 480px) {
+    .services-intro-MDDR {
+        width: calc(100% - 32px);
+    }
+    #carouselWrapper-MDDR {
+        padding: 0 8px;
+    }
+    #carouselWrapper-MDDR > main {
+        height: 740px;
+    }
+    #carouselWrapper-MDDR > main > article {
+        grid-template-rows: 205px 104px minmax(0, 1fr) 64px;
+    }
+    #carouselWrapper-MDDR .article-title-section-MDDR {
+        min-height: 104px;
+        padding: 16px 18px;
+    }
+    #carouselWrapper-MDDR .article-description-section-MDDR {
+        padding: 17px 18px;
+    }
+    #carouselWrapper-MDDR .article-description-section-MDDR > p {
+        font-size: 13px;
+    }
+    #carouselWrapper-MDDR .service-tags-MDDR span {
+        min-height: 25px;
+        padding: 4px 8px;
+        font-size: 8px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero .floating-shape,
+    #carouselWrapper-MDDR .service-image-MDDR {
+        animation: none !important;
+        transition: none !important;
+    }
+    .hero .hero-image {
+        transform: none !important;
+        transition: none !important;
+    }
 }
