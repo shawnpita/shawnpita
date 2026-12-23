@@ -2772,17 +2772,24 @@ document.addEventListener("keydown", (e) => {
       IB.forEach((b, k) => b.classList.toggle('ca-archive-is-active', k === i));
     }
 
+    let desktopCassetteScale = 1;
+
     function fit() {
       const w = container.clientWidth, h = container.clientHeight;
       if (!w || !h) return;
       const as = w / h, wide = as > 1.1;
-      // Landscape desktop framing must include the full vertical cassette
-      // travel arc. Mobile already uses a farther camera because of its narrow
-      // aspect ratio; use a comparable distance on desktop so tapes can rise
-      // out of frame gradually instead of being clipped midway through the exit.
-      const Dd = wide ? 32.5 : Math.max(19.5, 12.5 / (.63 * as));
+      const desktopView = w >= 721;
+      // Give desktop a wider vertical camera window for the upper overlap,
+      // then bring the camera slightly closer and enlarge the tapes. Mobile
+      // keeps its original 35-degree camera and unscaled cassette geometry.
+      const Dd = desktopView ? 30.5 : (wide ? 32.5 : Math.max(19.5, 12.5 / (.63 * as)));
+      desktopCassetteScale = desktopView ? 1.12 : 1;
       R.setSize(w, h, false);
-      cam.aspect = as; cam.position.set(0, .8, Dd); cam.lookAt(0, 0, 0); cam.updateProjectionMatrix();
+      cam.fov = desktopView ? 38 : 35;
+      cam.aspect = as;
+      cam.position.set(0, .8, Dd);
+      cam.lookAt(0, desktopView ? .34 : 0, 0);
+      cam.updateProjectionMatrix();
       root.position.set(wide ? (w > 1100 ? 2.4 : 1.6) : 0, 0, 0);
       S.fog.near = Dd + 1; S.fog.far = Dd + 10;
       key.position.set(root.position.x - 5.5, 8.5, 12.0);
@@ -2944,7 +2951,7 @@ document.addEventListener("keydown", (e) => {
         }
         const ph = d * .88;
         g.position.set(0, -10 * Math.sin(ph) + (rm ? 0 : Math.sin(t * 1.2 + i) * .07 * e), -10 * (1 - Math.cos(ph)) + e * 1.1);
-        g.scale.setScalar(.82 + .33 * e);
+        g.scale.setScalar(desktopCassetteScale * (.82 + .33 * e));
         if (e < .5) T.ft = 0;
         T.flip += (T.ft - T.flip) * (1 - Math.exp(-dt * 5));
         const baseRotX = -ph + ptr.sy * .16 * e + v * .03;
