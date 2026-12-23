@@ -2776,7 +2776,11 @@ document.addEventListener("keydown", (e) => {
       const w = container.clientWidth, h = container.clientHeight;
       if (!w || !h) return;
       const as = w / h, wide = as > 1.1;
-      const Dd = wide ? (w > 1100 ? 20.5 : 19.5) : Math.max(19.5, 12.5 / (.63 * as));
+      // Landscape desktop framing must include the full vertical cassette
+      // travel arc. Mobile already uses a farther camera because of its narrow
+      // aspect ratio; use a comparable distance on desktop so tapes can rise
+      // out of frame gradually instead of being clipped midway through the exit.
+      const Dd = wide ? 32.5 : Math.max(19.5, 12.5 / (.63 * as));
       R.setSize(w, h, false);
       cam.aspect = as; cam.position.set(0, .8, Dd); cam.lookAt(0, 0, 0); cam.updateProjectionMatrix();
       root.position.set(wide ? (w > 1100 ? 2.4 : 1.6) : 0, 0, 0);
@@ -3047,12 +3051,20 @@ document.addEventListener("keydown", (e) => {
     };
 
     if ("IntersectionObserver" in window) {
+      const desktopCassetteViewport = window.matchMedia("(min-width: 721px)").matches;
+      const renderTarget = canvas || container;
+      const renderMargin = desktopCassetteViewport
+        ? "260px 0px 260px 0px"
+        : "140px 0px 140px 0px";
       const archiveVisibilityObserver = new IntersectionObserver(entries => {
         cassetteVisible = entries.some(entry => entry.isIntersecting);
         if (cassetteVisible) startCassetteRender();
         else stopCassetteRender();
-      }, { threshold: 0.01, rootMargin: "140px 0px 140px 0px" });
-      archiveVisibilityObserver.observe(container);
+      }, { threshold: 0.001, rootMargin: renderMargin });
+      // Observe the actual transformed canvas. On desktop it extends beyond
+      // the archive's layout box, so observing only the section can stop
+      // rendering before the final visible part of the upward exit is gone.
+      archiveVisibilityObserver.observe(renderTarget);
     } else {
       cassetteVisible = true;
     }
