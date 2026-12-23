@@ -5251,187 +5251,9 @@ main>article>.article-description-section-MDDR>p {
 }
 
 
-/* ==========================================================
-   SHAWNPITA — DISCIPLINE PRESENTATION
-   Keep the original Nova motion language; make the content
-   read like a personal creative portfolio, not a template.
-========================================================== */
-.nova-block {
-    width: 100%;
-    max-width: none;
-    padding: clamp(28px, 5vw, 62px) 0;
-    border-radius: 0;
-    background: #e9e7df;
-}
-.nova-container {
-    width: min(1320px, calc(100% - 48px));
-    padding: clamp(38px, 5.8vw, 78px);
-    border-radius: 30px;
-    overflow: hidden;
-    background:
-        radial-gradient(circle at 12% 8%, rgba(197,223,139,.15), transparent 34%),
-        radial-gradient(circle at 90% 85%, rgba(193,137,117,.12), transparent 36%),
-        #141a15;
-    box-shadow: 0 35px 90px rgba(20,26,21,.2);
-}
-.nova-orb--1 { background:#9cad79; opacity:.12; }
-.nova-orb--2 { background:#b47e69; opacity:.13; }
-.nova-orb--3 { background:#c5df8b; opacity:.07; }
-.nova-badge {
-    margin-bottom: 34px;
-    color: rgba(240,239,232,.72);
-    letter-spacing: .15em;
-}
-.nova-badge-dot {
-    background: #c5df8b;
-    box-shadow: 0 0 16px rgba(197,223,139,.65);
-}
-.nova-eyebrow {
-    color: rgba(240,239,232,.56);
-    font-size: 10px;
-    letter-spacing: .2em;
-}
-.nova-title {
-    max-width: 1000px;
-    color: #f0efe8;
-    font-size: clamp(54px, 8vw, 112px);
-    line-height: .95;
-}
-.nova-title span { color: rgba(240,239,232,.63); }
-.nova-title strong {
-    background: linear-gradient(120deg, #c5df8b, #f0efe8 55%, #c5df8b);
-    background-size: 220% 100%;
-}
-.nova-description {
-    max-width: 780px;
-    margin: 34px 0 42px auto;
-}
-.nova-description p {
-    color: rgba(240,239,232,.72);
-    font-size: clamp(16px, 1.7vw, 21px);
-    line-height: 1.7;
-}
-.nova-description p span {
-    color: #e5efcd;
-    background: rgba(197,223,139,.1);
-}
-.nova-grid {
-    width: 100%;
-    margin: 34px 0 0;
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 16px;
-}
-.nova-card {
-    min-width: 0;
-    min-height: 310px;
-    max-width: none;
-    padding: 30px 26px 28px;
-    border-radius: 22px;
-    background: linear-gradient(145deg, rgba(255,255,255,.075), rgba(255,255,255,.025));
-    border-color: rgba(240,239,232,.1);
-    box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 18px 38px rgba(0,0,0,.16);
-    -webkit-backdrop-filter: blur(14px);
-    backdrop-filter: blur(14px);
-    will-change: auto;
-}
-.nova-card::before { border-radius: 22px; }
-.nova-card:hover {
-    transform: translateY(-6px);
-    border-color: rgba(197,223,139,.38);
-    box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 26px 48px rgba(0,0,0,.22);
-}
-.nova-card-number {
-    top: 25px;
-    right: 25px;
-    color: rgba(240,239,232,.42);
-    font-size: 10px;
-}
-.nova-card-icon {
-    width: 50px;
-    height: 50px;
-    margin-bottom: 30px;
-    border-radius: 16px;
-    color: #d7e7bc;
-    background: rgba(197,223,139,.08);
-    border-color: rgba(197,223,139,.16);
-    font-size: 23px;
-}
-.nova-card h3 {
-    max-width: 270px;
-    color: #f0efe8;
-    font-size: 20px;
-    line-height: 1.2;
-}
-.nova-card p {
-    max-width: 340px;
-    color: rgba(240,239,232,.67);
-    font-size: 12px;
-    line-height: 1.75;
-}
-.nova-card-tags { gap: 6px; }
-.nova-card-tags span {
-    padding: 6px 10px;
-    color: rgba(240,239,232,.7);
-    background: rgba(255,255,255,.035);
-    border-color: rgba(240,239,232,.11);
-    font-size: 9px;
-}
-.nova-card--featured {
-    background: linear-gradient(145deg, rgba(197,223,139,.13), rgba(255,255,255,.025));
-    border-color: rgba(197,223,139,.22);
-}
-.nova-ribbon { margin: 64px 0 42px; }
-.nova-ribbon-text {
-    color: rgba(240,239,232,.52);
-    font-size: 10px;
-    letter-spacing: .16em;
-}
-.nova-ribbon-text strong { color: #c5df8b; }
-.nova-cta {
-    color: #f0efe8;
-    background: rgba(255,255,255,.055);
-    border-color: rgba(240,239,232,.16);
-}
-.nova-cta::before {
-    background: linear-gradient(135deg, rgba(197,223,139,.2), rgba(180,126,105,.16));
-}
-.nova-cta-arrow { background: #c5df8b; color: #172016; }
-.nova-cta:hover .nova-cta-arrow { background: #e7efd8; }
 
-.home-pillars-heading {
-    max-width: 760px;
-    margin: 0 auto 48px;
-    text-align: center;
-    color: #1c241d;
-}
-.home-pillars-heading > p {
-    margin: 0 0 14px;
-    color: #74816d;
-    font: 800 9px/1.4 "Inter Tight",sans-serif;
-    letter-spacing: .19em;
-}
-.home-pillars-heading h2 {
-    margin: 0 0 14px;
-    color: #252d25;
-    font: 500 clamp(2.3rem,5vw,4.3rem)/.98 "Inter Tight",sans-serif;
-    letter-spacing: -.055em;
-}
-.home-pillars-heading h2 em {
-    color: #71845c;
-    font-family: "Instrument Serif",serif;
-    font-weight: 400;
-}
-.home-pillars-heading > span {
-    color: #74786e;
-    font: 400 13px/1.8 "Inter Tight",sans-serif;
-}
-.home-pillar-icon {
-    display: inline-block;
-    color: #556c42;
-    font-size: 43px;
-    line-height: 120px;
-}
+
+/* Gallery introduction copy. */
 .gallery-intro {
     max-width: 570px;
     margin: 12px auto 30px;
@@ -5439,83 +5261,19 @@ main>article>.article-description-section-MDDR>p {
     text-align: center;
     font: 400 13px/1.8 "Inter Tight",sans-serif;
 }
-@media (max-width: 900px) {
-    .nova-block { padding: 24px 0; }
-    .nova-container {
-        width: calc(100% - 28px);
-        padding: 40px 26px 54px;
-        border-radius: 24px;
-    }
-    .nova-block .nova-grid {
-        grid-template-columns: repeat(2, minmax(0,1fr));
-        margin-right: 0;
-        gap: 13px;
-    }
-    .nova-block .nova-card {
-        min-height: 285px;
-        width: auto;
-        max-width: none;
-        padding: 25px 20px 24px;
-    }
-    .nova-block .nova-card h3 { font-size: 18px; }
-    .nova-block .nova-card p { font-size: 11px; }
-    .nova-description { margin: 28px 0 36px; }
-    .nova-ribbon { margin: 42px 0 30px; }
-}
-@media (max-width: 560px) {
-    .nova-container {
-        width: calc(100% - 20px);
-        padding: 32px 18px 42px;
-        border-radius: 20px;
-    }
-    .nova-block .nova-grid { grid-template-columns: 1fr; }
-    .nova-block .nova-card {
-        min-height: 0;
-        padding: 24px 21px 23px;
-    }
-    .nova-block .nova-card-icon { margin-bottom: 21px; }
-    .nova-title { font-size: clamp(42px, 11vw, 60px); }
-    .nova-badge { font-size: 8px; letter-spacing: .1em; }
-    .nova-description p { font-size: 15px; }
-    .nova-ribbon-text { font-size: 8px; }
-}
-@media (prefers-reduced-motion: reduce) {
-    .nova-orb,
-    .nova-badge-dot,
-    .nova-title strong { animation: none !important; }
-    .nova-card,
-    .nova-cta { transition: none !important; }
-}
 
-
-/* Desktop hero: clear the fixed navigation and keep the intro compact. */
+/* Desktop hero offset retained from the previous correction. */
 @media screen and (min-width: 769px) {
-    .hero-content {
-        bottom: 18%;
-    }
+    .hero-content { bottom: 18%; }
     .wave-header h1,
-    .wave-header span.copy {
-        padding-bottom: 6rem;
-    }
+    .wave-header span.copy { padding-bottom: 6rem; }
     .fade-text3 {
         max-width: 360px;
         padding-bottom: 6rem;
     }
 }
 
-/* Retain the original PST medallion layout, with discipline icons inside it. */
-.home-pillar-icon {
-    display: block;
-    width: 120px;
-    height: 120px;
-    line-height: 120px;
-    text-align: center;
-    color: #506d36;
-    font-size: 43px;
-}
-
-
-/* The hero action is a link now, but keeps the original button silhouette. */
+/* Keep the hero's check-out link visually identical to its original button. */
 a.magnetic-btn.big-btn {
     display: inline-flex;
     align-items: center;
@@ -5523,6 +5281,78 @@ a.magnetic-btn.big-btn {
     text-decoration: none;
 }
 
+/* NOVA SIGNATURE FIX
+   Preserve the original pink/red container, glowing orbs, glass cards,
+   original three-column proportions, shimmer and hover treatment. */
+.nova-block,
+.nova-container,
+.nova-content,
+.nova-headline,
+.nova-title {
+    overflow: visible;
+}
+.nova-headline {
+    width: 100%;
+    max-width: none;
+}
+.nova-title {
+    width: 100%;
+    max-width: 1100px;
+    white-space: normal;
+    overflow-wrap: normal;
+}
+.nova-title .nova-wife-word {
+    display: block;
+    width: max-content;
+    max-width: 100%;
+    white-space: nowrap;
+    position: relative;
+    z-index: 6;
+    padding-right: .08em;
+    color: #fff;
+    background: linear-gradient(135deg, #ffffff 0%, #a0bfff 40%, #ffffff 80%);
+    background-size: 300% 100%;
+    animation: shimmerMove 5s linear infinite;
+}
+@supports (-webkit-background-clip: text) {
+    .nova-title .nova-wife-word {
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        color: transparent;
+    }
+}
+@media (max-width: 900px) {
+    .nova-headline,
+    .nova-title { max-width: 100%; }
+    .nova-title .nova-wife-word { max-width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .nova-title .nova-wife-word { animation: none; }
+}
+
+/* Desktop slideshow: remove the card outline and floating rectangular frame.
+   The four service panels and their navigation remain fully functional. */
+@media (min-width: 901px) {
+    #carouselWrapper-MDDR > main > article {
+        border: 0;
+        outline: 0;
+        border-radius: 0;
+        box-shadow: none;
+        background: transparent;
+    }
+    #carouselWrapper-MDDR > main > article[data-status="active"],
+    #carouselWrapper-MDDR > main > article[data-status="before"],
+    #carouselWrapper-MDDR > main > article[data-status="after"] {
+        box-shadow: none;
+    }
+    #carouselWrapper-MDDR .article-image-section-MDDR,
+    #carouselWrapper-MDDR .article-description-section-MDDR,
+    #carouselWrapper-MDDR .article-title-section-MDDR,
+    #carouselWrapper-MDDR .article-nav-section-MDDR {
+        border-radius: 0;
+    }
+}
 
 /* ==========================================================
    CASSETTE ARCHIVE — visible startup state
