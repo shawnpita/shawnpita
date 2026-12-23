@@ -119,6 +119,8 @@
   // Carry scroll position across native page loads (inner pages) and let the
   // persistent Home router keep per-page positions while swapping page roots.
   const scrollContinuityKey = "sp-scroll-continuity-v1";
+  const normalizeScrollPath = path =>
+    path.endsWith("/index.html") ? path.slice(0, -"index.html".length) : path;
 
   function queueNativeScrollPosition(event) {
     if (event.defaultPrevented || event.button !== 0 ||
@@ -134,7 +136,7 @@
 
     try {
       sessionStorage.setItem(scrollContinuityKey, JSON.stringify({
-        to: destination.pathname,
+        to: normalizeScrollPath(destination.pathname),
         y: window.scrollY
       }));
     } catch (_) {}
@@ -150,10 +152,9 @@
     if (!pending) return;
 
     try { sessionStorage.removeItem(scrollContinuityKey); } catch (_) {}
-    if (pending.to !== location.pathname || location.hash ||
+    if (pending.to !== normalizeScrollPath(location.pathname) || location.hash ||
         !Number.isFinite(pending.y)) return;
 
-    history.scrollRestoration = "manual";
     const restore = () => {
       requestAnimationFrame(() => requestAnimationFrame(() => {
         const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);

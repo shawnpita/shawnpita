@@ -1951,7 +1951,6 @@ body#top[data-page="home"] .sp-home-wave-svg {
   will-change: transform;
 }
 body#top[data-page="home"] .sp-home-wave-halo {
-  stroke: url("#sp-home-wave-gradient");
   stroke-width: 13;
   opacity: .13;
   filter: blur(5px);
@@ -1966,7 +1965,6 @@ body#top[data-page="home"] .sp-home-wave-line--lower {
   opacity: .35;
 }
 body#top[data-page="home"] .sp-home-wave-line--fine {
-  stroke: url("#sp-home-wave-fine");
   stroke-width: 1;
   stroke-dasharray: 3 17;
   opacity: .65;
