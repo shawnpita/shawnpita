@@ -2537,3 +2537,256 @@ body#top[data-page="home"] .hero.hero-bubble-fallback .floating-shape {
     transition: none !important;
   }
 }
+
+
+/* ==========================================================
+   DESKTOP CASSETTES — rebalance width against height
+   Keep the mobile camera and tape geometry unchanged.
+========================================================== */
+@media (min-width: 721px) {
+  #cassette-archive .ca-archive-canvas {
+    transform: none !important;
+  }
+}
+
+/* ==========================================================
+   SERVICE SLIDESHOW — full-bleed glass card and free icon float
+========================================================== */
+@media (min-width: 901px) {
+  #carouselWrapper-MDDR {
+    position: relative;
+    width: 100vw;
+    max-width: 100vw;
+    height: clamp(620px, 78vh, 820px);
+    margin-left: calc(50% - 50vw);
+    margin-right: calc(50% - 50vw);
+    padding: 0;
+    overflow: visible;
+    isolation: isolate;
+  }
+
+  #carouselWrapper-MDDR > main {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    overflow: visible;
+    border: 0 !important;
+    outline: 0 !important;
+    border-radius: 0;
+    background: transparent !important;
+    box-shadow: none !important;
+    perspective: 1400px;
+  }
+
+  #carouselWrapper-MDDR > main > article {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    isolation: isolate;
+    border: 0 !important;
+    outline: 0 !important;
+    border-radius: 30px;
+    background: rgba(27, 39, 28, .12);
+    box-shadow:
+      0 26px 72px rgba(11, 20, 12, .16),
+      0 1px 0 rgba(255,255,255,.28) inset;
+    transition:
+      transform 650ms cubic-bezier(.22,1,.36,1),
+      box-shadow 420ms ease;
+  }
+
+  #carouselWrapper-MDDR > main > article[data-status="active"] {
+    z-index: 3;
+  }
+
+  #carouselWrapper-MDDR > main > article[data-status="before"],
+  #carouselWrapper-MDDR > main > article[data-status="after"] {
+    z-index: 2;
+  }
+
+  /* Keep the photo itself crisp; round only its own card corners. */
+  #carouselWrapper-MDDR .article-image-section-MDDR {
+    min-width: 0;
+    overflow: hidden;
+    border: 0 !important;
+    border-radius: 30px 0 0 0;
+    background: #252d25;
+  }
+
+  #carouselWrapper-MDDR .article-image-section-MDDR::after {
+    border-radius: inherit;
+  }
+
+  /* Light sage glass: translucent, softly blurred and integrated with the
+     site's warm-green palette instead of a hard rectangular white panel. */
+  #carouselWrapper-MDDR .article-description-section-MDDR {
+    position: relative;
+    min-width: 0;
+    overflow: hidden;
+    border: 0 !important;
+    border-radius: 0 30px 0 0;
+    background:
+      radial-gradient(ellipse at 88% 8%, rgba(255,255,255,.48), transparent 46%),
+      linear-gradient(138deg, rgba(233,239,224,.88), rgba(207,222,199,.70) 58%, rgba(222,231,214,.78));
+    -webkit-backdrop-filter: blur(26px) saturate(155%);
+    backdrop-filter: blur(26px) saturate(155%);
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,.55),
+      inset 1px 0 0 rgba(255,255,255,.22);
+  }
+
+  #carouselWrapper-MDDR .article-description-section-MDDR::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      linear-gradient(118deg, rgba(255,255,255,.20), transparent 38%),
+      radial-gradient(ellipse at 92% 100%, rgba(83,128,82,.12), transparent 55%);
+    opacity: .9;
+  }
+
+  #carouselWrapper-MDDR .article-description-section-MDDR > * {
+    position: relative;
+    z-index: 2;
+  }
+
+  #carouselWrapper-MDDR .article-title-section-MDDR {
+    min-width: 0;
+    border: 0 !important;
+    border-radius: 0 0 0 30px;
+    background:
+      radial-gradient(ellipse at 12% 0%, rgba(173,209,151,.19), transparent 52%),
+      linear-gradient(135deg, rgba(25,39,28,.94), rgba(35,51,36,.84));
+    -webkit-backdrop-filter: blur(24px) saturate(135%);
+    backdrop-filter: blur(24px) saturate(135%);
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,.14),
+      inset -1px 0 0 rgba(255,255,255,.08);
+  }
+
+  #carouselWrapper-MDDR .article-nav-section-MDDR {
+    min-width: 0;
+    border: 0 !important;
+    border-radius: 0 0 30px 0;
+    background:
+      linear-gradient(135deg, rgba(20,33,23,.92), rgba(38,53,37,.86));
+    -webkit-backdrop-filter: blur(22px) saturate(135%);
+    backdrop-filter: blur(22px) saturate(135%);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.13);
+  }
+
+  #carouselWrapper-MDDR .article-nav-section-MDDR .article-nav-button-MDDR {
+    color: rgba(239,245,232,.86);
+    transition: color .22s ease, background .22s ease, transform .22s ease;
+  }
+
+  #carouselWrapper-MDDR .article-nav-section-MDDR .article-nav-button-MDDR:hover {
+    color: #fff;
+    background: rgba(255,255,255,.09);
+  }
+
+  #carouselWrapper-MDDR .article-nav-section-MDDR .article-nav-button-MDDR + .article-nav-button-MDDR {
+    border-left: 1px solid rgba(255,255,255,.10);
+  }
+
+  /* The detached icon layer extends beyond the card and is not clipped by
+     the slideshow viewport. Icons remain inside the browser's screen edges. */
+  #carouselWrapper-MDDR .article-icons-MDDR {
+    position: absolute;
+    z-index: 12;
+    inset: -76px 0 -62px;
+    display: block;
+    overflow: visible !important;
+    opacity: 1 !important;
+    pointer-events: none;
+    container-type: normal;
+  }
+
+  #carouselWrapper-MDDR .service-float-MDDR {
+    width: clamp(44px, 4.2vw, 60px);
+    height: clamp(44px, 4.2vw, 60px);
+    border: 1px solid rgba(255,255,255,.82);
+    background:
+      radial-gradient(ellipse at 28% 18%, rgba(255,255,255,.98), transparent 60%),
+      linear-gradient(145deg, rgba(248,252,244,.94), rgba(222,235,220,.84));
+    box-shadow:
+      0 14px 34px rgba(12,22,13,.20),
+      0 0 24px rgba(177,231,187,.22),
+      inset 0 1px 0 rgba(255,255,255,.98),
+      inset 0 -5px 12px rgba(122,159,131,.12);
+    -webkit-backdrop-filter: blur(15px) saturate(170%);
+    backdrop-filter: blur(15px) saturate(170%);
+    opacity: 1;
+    transform: translate3d(0,0,0) scale(1);
+    transition: transform .34s cubic-bezier(.2,.8,.2,1), box-shadow .3s ease;
+  }
+
+  #carouselWrapper-MDDR .service-float-MDDR > i {
+    font-size: clamp(18px, 1.8vw, 25px);
+    line-height: 1;
+    opacity: 1 !important;
+    filter: drop-shadow(0 2px 5px currentColor) drop-shadow(0 0 10px currentColor);
+    text-shadow: 0 0 12px currentColor, 0 0 22px currentColor;
+    animation: serviceIconBob 4.6s ease-in-out infinite;
+    animation-delay: calc(var(--float-index) * -360ms);
+  }
+
+  #carouselWrapper-MDDR .service-float-MDDR:hover {
+    transform: translate3d(0,-5px,0) scale(1.08);
+    box-shadow:
+      0 18px 40px rgba(12,22,13,.22),
+      0 0 28px rgba(173,236,193,.38),
+      inset 0 1px 0 #fff;
+  }
+
+  #carouselWrapper-MDDR article[data-status="active"] .service-float-MDDR {
+    opacity: 1 !important;
+  }
+
+  #carouselWrapper-MDDR article[data-status="before"] .service-float-MDDR,
+  #carouselWrapper-MDDR article[data-status="after"] .service-float-MDDR {
+    opacity: .82 !important;
+  }
+
+  /* Bright, legible technology brand colours; inline legacy colours are
+     intentionally overridden so navy/black icons no longer disappear. */
+  #carouselWrapper-MDDR article[data-index="0"] .service-float-MDDR:nth-child(1) > i { color: #ff3d2e !important; }
+  #carouselWrapper-MDDR article[data-index="0"] .service-float-MDDR:nth-child(2) > i { color: #20c7f7 !important; }
+  #carouselWrapper-MDDR article[data-index="0"] .service-float-MDDR:nth-child(3) > i { color: #e8c900 !important; }
+  #carouselWrapper-MDDR article[data-index="0"] .service-float-MDDR:nth-child(4) > i { color: #8b6cff !important; }
+  #carouselWrapper-MDDR article[data-index="0"] .service-float-MDDR:nth-child(5) > i { color: #7184e8 !important; }
+  #carouselWrapper-MDDR article[data-index="0"] .service-float-MDDR:nth-child(6) > i { color: #242a32 !important; }
+
+  #carouselWrapper-MDDR article[data-index="1"] .service-float-MDDR:nth-child(1) > i { color: #4285f4 !important; }
+  #carouselWrapper-MDDR article[data-index="1"] .service-float-MDDR:nth-child(2) > i { color: #ff9900 !important; }
+  #carouselWrapper-MDDR article[data-index="1"] .service-float-MDDR:nth-child(3) > i { color: #f05138 !important; }
+  #carouselWrapper-MDDR article[data-index="1"] .service-float-MDDR:nth-child(4) > i { color: #3776ab !important; }
+  #carouselWrapper-MDDR article[data-index="1"] .service-float-MDDR:nth-child(5) > i { color: #29c978 !important; }
+  #carouselWrapper-MDDR article[data-index="1"] .service-float-MDDR:nth-child(6) > i { color: #635bff !important; }
+
+  #carouselWrapper-MDDR article[data-index="2"] .service-float-MDDR:nth-child(1) > i { color: #ec4899 !important; }
+  #carouselWrapper-MDDR article[data-index="2"] .service-float-MDDR:nth-child(2) > i { color: #38bdf8 !important; }
+  #carouselWrapper-MDDR article[data-index="2"] .service-float-MDDR:nth-child(3) > i { color: #34d399 !important; }
+  #carouselWrapper-MDDR article[data-index="2"] .service-float-MDDR:nth-child(4) > i { color: #ff6b35 !important; }
+  #carouselWrapper-MDDR article[data-index="2"] .service-float-MDDR:nth-child(5) > i { color: #a78bfa !important; }
+  #carouselWrapper-MDDR article[data-index="2"] .service-float-MDDR:nth-child(6) > i { color: #ff1744 !important; }
+
+  #carouselWrapper-MDDR article[data-index="3"] .service-float-MDDR:nth-child(1) > i { color: #ff1744 !important; }
+  #carouselWrapper-MDDR article[data-index="3"] .service-float-MDDR:nth-child(2) > i { color: #e1306c !important; }
+  #carouselWrapper-MDDR article[data-index="3"] .service-float-MDDR:nth-child(3) > i { color: #20242b !important; }
+  #carouselWrapper-MDDR article[data-index="3"] .service-float-MDDR:nth-child(4) > i { color: #e60023 !important; }
+  #carouselWrapper-MDDR article[data-index="3"] .service-float-MDDR:nth-child(5) > i { color: #16c7d8 !important; }
+  #carouselWrapper-MDDR article[data-index="3"] .service-float-MDDR:nth-child(6) > i { color: #8b5cf6 !important; }
+
+  /* Anchor floating orbs slightly in from the viewport edge so the full
+     circular glass badges remain visible while extending past the card. */
+  #carouselWrapper-MDDR .service-float-MDDR:nth-child(1) { left: 1.2%; top: 25%; }
+  #carouselWrapper-MDDR .service-float-MDDR:nth-child(2) { right: 1.2%; top: 14%; }
+  #carouselWrapper-MDDR .service-float-MDDR:nth-child(3) { left: 39%; bottom: -8%; }
+  #carouselWrapper-MDDR .service-float-MDDR:nth-child(4) { right: 13%; bottom: -8%; }
+  #carouselWrapper-MDDR .service-float-MDDR:nth-child(5) { left: 22%; top: -8%; }
+  #carouselWrapper-MDDR .service-float-MDDR:nth-child(6) { right: 39%; top: -8%; }
+}
+

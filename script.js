@@ -2879,7 +2879,7 @@ document.addEventListener("keydown", (e) => {
       // then bring the camera slightly closer and enlarge the tapes. Mobile
       // keeps its original 35-degree camera and unscaled cassette geometry.
       const Dd = desktopView ? 30.5 : (wide ? 32.5 : Math.max(19.5, 12.5 / (.63 * as)));
-      desktopCassetteScale = desktopView ? 1.24 : 1;
+      desktopCassetteScale = desktopView ? 1.14 : 1;
       R.setSize(w, h, false);
       cam.fov = desktopView ? 40 : 35;
       cam.aspect = as;
@@ -3047,7 +3047,8 @@ document.addEventListener("keydown", (e) => {
         }
         const ph = d * .88;
         g.position.set(0, -10 * Math.sin(ph) + (rm ? 0 : Math.sin(t * 1.2 + i) * .07 * e), -10 * (1 - Math.cos(ph)) + e * 1.1);
-        g.scale.setScalar(desktopCassetteScale * (.82 + .33 * e));
+        const cassetteBaseScale = desktopCassetteScale * (.82 + .33 * e);
+        g.scale.set(cassetteBaseScale * (desktopView ? 1.12 : 1), cassetteBaseScale, cassetteBaseScale);
         if (e < .5) T.ft = 0;
         T.flip += (T.ft - T.flip) * (1 - Math.exp(-dt * 5));
         const baseRotX = -ph + ptr.sy * .16 * e + v * .03;
