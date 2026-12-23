@@ -2446,6 +2446,58 @@ body#top[data-page="home"] .reveal--phone.phone-messages-ready .popup-two {
       sp-phone-message-float 5.8s ease-in-out 1.48s infinite;
   }
 }
+/* Hover alone no longer turns the page: it stays ready for a deliberate tap/click. */
+body#top[data-page="home"] .book:not(.book-is-open):not(.book-auto-open):hover {
+  transform: none;
+}
+body#top[data-page="home"] .book:not(.book-is-open):not(.book-auto-open):hover .book-cover {
+  transform: translateZ(40px);
+}
+body#top[data-page="home"] .book:not(.book-is-open):not(.book-auto-open):hover .book-main {
+  transform: translateZ(20px);
+}
+body#top[data-page="home"] .book:not(.book-is-open):not(.book-auto-open):hover .book-inside {
+  transform: translateZ(0);
+}
+
+@media (max-width: 900px) {
+  body#top[data-page="home"] .book.book-auto-open .book-cover,
+  body#top[data-page="home"] .book.book-is-open .book-cover {
+    transform: translateZ(30px) rotateY(-130deg) translateX(-15px);
+  }
+  body#top[data-page="home"] .book.book-auto-open .book-main,
+  body#top[data-page="home"] .book.book-is-open .book-main {
+    transform: translateZ(15px) rotateY(-12deg) translateX(140px);
+  }
+  body#top[data-page="home"] .book.book-auto-open .book-inside,
+  body#top[data-page="home"] .book.book-is-open .book-inside {
+    transform: translateZ(0) translateX(-8px);
+  }
+}
+@media (max-width: 600px) {
+  body#top[data-page="home"] .book.book-auto-open .book-cover,
+  body#top[data-page="home"] .book.book-is-open .book-cover {
+    transform: translateZ(25px) rotateY(-130deg) translateX(-10px);
+  }
+  body#top[data-page="home"] .book.book-auto-open .book-main,
+  body#top[data-page="home"] .book.book-is-open .book-main {
+    transform: translateZ(10px) rotateY(-10deg) translateX(110px);
+  }
+  body#top[data-page="home"] .book.book-auto-open .book-inside,
+  body#top[data-page="home"] .book.book-is-open .book-inside {
+    transform: translateZ(0) translateX(-6px);
+  }
+}
+@media (max-width: 400px) {
+  body#top[data-page="home"] .book.book-auto-open .book-cover,
+  body#top[data-page="home"] .book.book-is-open .book-cover {
+    transform: translateZ(25px) rotateY(-130deg) translateX(-10px);
+  }
+  body#top[data-page="home"] .book.book-auto-open .book-main,
+  body#top[data-page="home"] .book.book-is-open .book-main {
+    transform: translateZ(8px) rotateY(-8deg) translateX(90px);
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   body#top[data-page="home"] .reveal--phone .popup,
   body#top[data-page="home"] .reveal--phone.phone-messages-ready .popup {
