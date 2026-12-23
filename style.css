@@ -4732,7 +4732,7 @@ main>article>.article-description-section-MDDR>p {
     width: 100%;
     height: clamp(550px, 56vw, 690px);
     min-height: 0;
-    overflow: visible;
+    overflow: hidden;
     perspective: 1500px;
     perspective-origin: 50% 48%;
     transform-style: preserve-3d;
@@ -5147,10 +5147,12 @@ main>article>.article-description-section-MDDR>p {
     #carouselWrapper-MDDR > main > article[data-status="before"] {
         transform: translate3d(calc(-50% - 110%),-50%,-80px) scale(.84);
         opacity: 0;
+        pointer-events: none;
     }
     #carouselWrapper-MDDR > main > article[data-status="after"] {
         transform: translate3d(calc(-50% + 110%),-50%,-80px) scale(.84);
         opacity: 0;
+        pointer-events: none;
     }
     #carouselWrapper-MDDR .article-image-section-MDDR {
         grid-area: image;
