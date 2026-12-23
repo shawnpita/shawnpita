@@ -1910,8 +1910,8 @@ body#top[data-page="home"] .sp-home-hero-waves {
   z-index: 1;
   width: 100%;
   height: clamp(230px, 29vh, 320px);
-  margin-top: -122px;
-  margin-bottom: calc(52px - clamp(230px, 29vh, 320px));
+  margin-top: -180px;
+  margin-bottom: calc(110px - clamp(230px, 29vh, 320px));
   overflow: hidden;
   isolation: isolate;
   pointer-events: none;
@@ -1947,8 +1947,24 @@ body#top[data-page="home"] .sp-home-wave-svg {
   height: 100%;
   overflow: hidden;
   opacity: .98;
-  filter: drop-shadow(0 0 7px rgba(105, 224, 157, .42))
-          drop-shadow(0 0 18px rgba(144, 223, 164, .24));
+  -webkit-mask-image: linear-gradient(
+    180deg,
+    #000 0%,
+    #000 48%,
+    rgba(0, 0, 0, .82) 66%,
+    rgba(0, 0, 0, .36) 84%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    180deg,
+    #000 0%,
+    #000 48%,
+    rgba(0, 0, 0, .82) 66%,
+    rgba(0, 0, 0, .36) 84%,
+    transparent 100%
+  );
+  filter: drop-shadow(0 0 7px rgba(105, 224, 157, .34))
+          drop-shadow(0 0 18px rgba(144, 223, 164, .2));
   pointer-events: none;
 }
 body#top[data-page="home"] .sp-home-wave-layer {
@@ -2001,12 +2017,14 @@ body#top[data-page="home"] .parental-label {
   z-index: 20;
 }
 @keyframes sp-home-wave-drift-right {
-  from { transform: translate3d(-2.4%, 0, 0); }
-  to { transform: translate3d(2.4%, 0, 0); }
+  0% { transform: translate3d(-1.5%, -5px, 0) scaleX(1.018); }
+  50% { transform: translate3d(1.35%, 3px, 0) scaleX(1.035); }
+  100% { transform: translate3d(-1.5%, 7px, 0) scaleX(1.018); }
 }
 @keyframes sp-home-wave-drift-left {
-  from { transform: translate3d(2.8%, 0, 0); }
-  to { transform: translate3d(-2.8%, 0, 0); }
+  0% { transform: translate3d(1.7%, 6px, 0) scaleX(1.032); }
+  50% { transform: translate3d(-1.4%, -3px, 0) scaleX(1.016); }
+  100% { transform: translate3d(1.7%, -7px, 0) scaleX(1.032); }
 }
 @keyframes sp-home-wave-shimmer {
   to { stroke-dashoffset: -180; }
@@ -2014,8 +2032,8 @@ body#top[data-page="home"] .parental-label {
 @media (max-width: 600px) {
   body#top[data-page="home"] .sp-home-hero-waves {
     height: clamp(120px, 16vh, 150px);
-    margin-top: -82px;
-    margin-bottom: calc(82px - clamp(120px, 16vh, 150px));
+    margin-top: -112px;
+    margin-bottom: calc(112px - clamp(120px, 16vh, 150px));
     background:
       radial-gradient(ellipse 100% 54% at 50% 8%, rgba(113, 204, 145, .15), transparent 74%),
       linear-gradient(
@@ -2028,7 +2046,23 @@ body#top[data-page="home"] .parental-label {
       );
   }
   body#top[data-page="home"] .sp-home-wave-svg {
-    opacity: .88;
+    opacity: .92;
+    -webkit-mask-image: linear-gradient(
+      180deg,
+      #000 0%,
+      #000 40%,
+      rgba(0, 0, 0, .72) 70%,
+      rgba(0, 0, 0, .22) 90%,
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      180deg,
+      #000 0%,
+      #000 40%,
+      rgba(0, 0, 0, .72) 70%,
+      rgba(0, 0, 0, .22) 90%,
+      transparent 100%
+    );
   }
   body#top[data-page="home"] .sp-home-wave-layer--jade {
     animation-duration: 39s;
@@ -2147,16 +2181,19 @@ body#top[data-page="home"] .sp-home-water-wave-layer--front .sp-home-water-ridge
   filter: drop-shadow(0 0 8px rgba(190, 236, 180, .34));
 }
 @keyframes sp-home-water-drift-a {
-  from { transform: translate3d(-1.5%, 2px, 0); }
-  to { transform: translate3d(1.5%, -2px, 0); }
+  0% { transform: translate3d(-1.35%, -7px, 0) scaleX(1.018); }
+  50% { transform: translate3d(1.25%, 1px, 0) scaleX(1.036); }
+  100% { transform: translate3d(-1.35%, 9px, 0) scaleX(1.018); }
 }
 @keyframes sp-home-water-drift-b {
-  from { transform: translate3d(1.8%, -1px, 0); }
-  to { transform: translate3d(-1.8%, 2px, 0); }
+  0% { transform: translate3d(1.55%, 8px, 0) scaleX(1.03); }
+  50% { transform: translate3d(-1.2%, 0, 0) scaleX(1.015); }
+  100% { transform: translate3d(1.55%, -8px, 0) scaleX(1.03); }
 }
 @keyframes sp-home-water-drift-c {
-  from { transform: translate3d(-1.2%, -1px, 0); }
-  to { transform: translate3d(1.2%, 1px, 0); }
+  0% { transform: translate3d(-1.1%, -3px, 0) scaleX(1.012); }
+  50% { transform: translate3d(1.1%, 4px, 0) scaleX(1.025); }
+  100% { transform: translate3d(-1.1%, 10px, 0) scaleX(1.012); }
 }
 
 /* Keep the replacement word in the same bold, widely tracked label style,
