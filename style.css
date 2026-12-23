@@ -5487,11 +5487,29 @@ main>article>.article-description-section-MDDR>p {
     .nova-cta { transition: none !important; }
 }
 
-/* Centre the discipline symbols inside the inherited feature medallions. */
-.listar-feature-icon-inner div .home-pillar-icon {
+
+/* Desktop hero: clear the fixed navigation and keep the intro compact. */
+@media screen and (min-width: 769px) {
+    .hero-content {
+        bottom: 18%;
+    }
+    .wave-header h1,
+    .wave-header span.copy {
+        padding-bottom: 6rem;
+    }
+    .fade-text3 {
+        max-width: 360px;
+        padding-bottom: 6rem;
+    }
+}
+
+/* Retain the original PST medallion layout, with discipline icons inside it. */
+.home-pillar-icon {
     display: block;
     width: 120px;
     height: 120px;
     line-height: 120px;
     text-align: center;
+    color: #506d36;
+    font-size: 43px;
 }
