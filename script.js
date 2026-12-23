@@ -126,30 +126,46 @@ const heroFinePointer = window.matchMedia("(pointer: fine)").matches;
 
 if (hero && heroImg && !heroReduceMotion && heroFinePointer) {
     let heroPointerFrame = 0;
-    let latestHeroPointer = null;
+    let targetX = 0;
+    let targetY = 0;
+    let currentX = 0;
+    let currentY = 0;
+
+    const renderHeroParallax = () => {
+        heroPointerFrame = 0;
+        currentX += (targetX - currentX) * 0.11;
+        currentY += (targetY - currentY) * 0.11;
+
+        heroImg.style.transform = `translate3d(${currentX.toFixed(2)}px, ${currentY.toFixed(2)}px, 0) scale(1.035)`;
+
+        if (Math.abs(targetX - currentX) > 0.025 || Math.abs(targetY - currentY) > 0.025) {
+            heroPointerFrame = requestAnimationFrame(renderHeroParallax);
+        } else {
+            currentX = targetX;
+            currentY = targetY;
+            heroImg.style.transform = `translate3d(${currentX.toFixed(2)}px, ${currentY.toFixed(2)}px, 0) scale(1.035)`;
+        }
+    };
+
+    const requestHeroParallax = () => {
+        if (!heroPointerFrame) heroPointerFrame = requestAnimationFrame(renderHeroParallax);
+    };
 
     hero.addEventListener("pointermove", event => {
-        latestHeroPointer = { x: event.clientX, y: event.clientY };
-        if (heroPointerFrame) return;
+        const bounds = hero.getBoundingClientRect();
+        if (!bounds.width || !bounds.height) return;
 
-        heroPointerFrame = requestAnimationFrame(() => {
-            heroPointerFrame = 0;
-            if (!latestHeroPointer) return;
-
-            const bounds = hero.getBoundingClientRect();
-            if (!bounds.width || !bounds.height) return;
-
-            const x = (latestHeroPointer.x - bounds.left) / bounds.width - 0.5;
-            const y = (latestHeroPointer.y - bounds.top) / bounds.height - 0.5;
-            heroImg.style.transform = `translate3d(${x * 8}px, ${y * 6}px, 0) scale(1.045)`;
-        });
+        const x = (event.clientX - bounds.left) / bounds.width - 0.5;
+        const y = (event.clientY - bounds.top) / bounds.height - 0.5;
+        targetX = Math.max(-3, Math.min(3, x * 6));
+        targetY = Math.max(-2, Math.min(2, y * 4));
+        requestHeroParallax();
     }, { passive: true });
 
     hero.addEventListener("pointerleave", () => {
-        latestHeroPointer = null;
-        if (heroPointerFrame) cancelAnimationFrame(heroPointerFrame);
-        heroPointerFrame = 0;
-        heroImg.style.transform = "translate3d(0, 0, 0) scale(1.045)";
+        targetX = 0;
+        targetY = 0;
+        requestHeroParallax();
     }, { passive: true });
 }
 
