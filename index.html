@@ -6,16 +6,14 @@
     <title>shawnpita</title>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="site-pages.css">
-    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="preconnect" href="https://fonts.gstatic.com">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Lilita+One&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700&display=swap" rel="stylesheet">
-   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700;800;900&family=Inter+Tight:wght@400;500;600;700&family=Lilita+One&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
+    <link rel="preload" as="image" href="assets/lukas-zischke-v3BUn75rY8Y-unsplash.jpg" fetchpriority="high">
     <script type="module"
   src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js">
 </script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 </head>
 
 <body id="top" data-page="home">
@@ -239,7 +237,7 @@
     id="ambientAudio"
     src="sound/music.mp3"
     loop
-    preload="auto"
+    preload="none"
 ></audio>
 
 
@@ -341,6 +339,14 @@
 
 
   
+<section class="services-intro-MDDR" aria-labelledby="services-heading">
+  <div class="services-intro-copy-MDDR">
+    <span>WHAT I WORK ON</span>
+    <h2 id="services-heading">A few ways I turn ideas into things people can use.</h2>
+  </div>
+  <p>Web development, product thinking, animation and digital content — connected by a care for how the finished thing feels.</p>
+</section>
+
 <div class="carousel-wrapper-MDDR" id="carouselWrapper-MDDR">
 
     <!-- CAROUSEL -->
@@ -349,7 +355,7 @@
         <!-- SLIDE 1: SOFTWARE DEVELOPMENT -->
         <article data-index="0" data-status="active">
 
-            <div class="article-image-section-MDDR article-section-MDDR"></div>
+            <div class="article-image-section-MDDR article-section-MDDR"><img class="service-image-MDDR" data-src="assets/pexels-sinan-kriya-2162662325-39579121.jpg" alt="" loading="lazy" decoding="async"></div>
 
             <div class="article-description-section-MDDR article-section-MDDR">
                 <!-- 6 icons (2 across x 3 down) sitting behind the text -->
@@ -361,14 +367,11 @@
                    <i class="fa-brands fa-php fa-float" style="color: rgb(48, 83, 255);"></i>
                    <i class="fa-brands fa-github fa-float" style="color: rgb(9, 9, 86);"></i>
                 </div>
-                <p>
-                    Turning ideas into functional digital products.
-                   
-                </p>
+                <span class="service-kicker-MDDR">01 / BUILDING FOR THE WEB</span><p>I design and build responsive websites and React interfaces, with the front end and the practical details behind it both in mind.</p><div class="service-tags-MDDR"><span>React</span><span>JavaScript</span><span>Responsive UI</span><span>Supabase</span></div>
             </div>
 
             <div class="article-title-section-MDDR article-section-MDDR">
-                <h2>Software Development</h2>
+                <h2 data-count="01 / 04">Web &amp; React Development</h2>
                 <i class="fa-solid fa-plus"></i>
             </div>
 
@@ -390,7 +393,7 @@
         <!-- SLIDE 2: MOBILE DEVELOPMENT -->
         <article data-index="1" data-status="inactive">
 
-            <div class="article-image-section-MDDR article-section-MDDR"></div>
+            <div class="article-image-section-MDDR article-section-MDDR"><img class="service-image-MDDR" data-src="assets/pexels-nevtug-yalcin-491138436-39246336.jpg" alt="" loading="lazy" decoding="async"></div>
 
             <div class="article-description-section-MDDR article-section-MDDR">
                 <div class="article-icons-MDDR" aria-hidden="true">
@@ -401,14 +404,11 @@
                     <i class="fa-brands fa-android fa-float" style="color: rgb(11, 116, 9);"></i>
                   <i class="fa-brands fa-stripe fa-float" style="color: rgb(99, 230, 190);"></i>
                 </div>
-                <p>
-                    Creating seamless digital experiences across devices.
-                    
-                </p>
+                <span class="service-kicker-MDDR">02 / MAKING USEFUL PRODUCTS</span><p>From an idea to a usable product, I shape the interface, user flow and features that make it useful. SP-Flow is the creative workspace I’m building.</p><div class="service-tags-MDDR"><span>Product design</span><span>UX thinking</span><span>SP-Flow</span><span>Prototyping</span></div>
             </div>
 
             <div class="article-title-section-MDDR article-section-MDDR">
-                <h2>Mobile Apps &amp; Digital Products</h2>
+                <h2 data-count="02 / 04">Digital Products &amp; SP-Flow</h2>
                 <i class="fa-solid fa-plus"></i>
             </div>
 
@@ -430,7 +430,7 @@
         <!-- SLIDE 3: VIDEO EDITING -->
         <article data-index="2" data-status="inactive">
 
-            <div class="article-image-section-MDDR article-section-MDDR"></div>
+            <div class="article-image-section-MDDR article-section-MDDR"><img class="service-image-MDDR" data-src="assets/pexels-jakubzerdzicki-39694477.jpg" alt="" loading="lazy" decoding="async"></div>
 
             <div class="article-description-section-MDDR article-section-MDDR">
                 <div class="article-icons-MDDR" aria-hidden="true">
@@ -441,14 +441,11 @@
                     <i class="fa-solid fa-wand-magic-sparkles"></i>
                     <i class="fa-brands fa-youtube-shorts fa-float" style="color: rgb(0, 0, 0);"></i>
                 </div>
-                <p>
-                    Bringing stories to life through visual creativity.
-                    
-                </p>
+                <span class="service-kicker-MDDR">03 / MOTION, PICTURE & SOUND</span><p>I animate, edit and shape sound to give projects their rhythm — from motion-led visuals to short-form content and music-led pieces.</p><div class="service-tags-MDDR"><span>Animation</span><span>Video editing</span><span>Motion design</span><span>Sound</span></div>
             </div>
 
             <div class="article-title-section-MDDR article-section-MDDR">
-                <h2>EDITING &amp; Motion Design</h2>
+                <h2 data-count="03 / 04">Animation, Video &amp; Sound</h2>
                 <i class="fa-solid fa-plus"></i>
             </div>
 
@@ -470,7 +467,7 @@
         <!-- SLIDE 4: ACCOUNT MANAGEMENT -->
         <article data-index="3" data-status="inactive">
 
-            <div class="article-image-section-MDDR article-section-MDDR"></div>
+            <div class="article-image-section-MDDR article-section-MDDR"><img class="service-image-MDDR" data-src="assets/pexels-mizunokozuki-13929967.jpg" alt="" loading="lazy" decoding="async"></div>
 
             <div class="article-description-section-MDDR article-section-MDDR">
                 <div class="article-icons-MDDR" aria-hidden="true">
@@ -481,13 +478,11 @@
                     <i class="fa-brands fa-tiktok fa-float" style="color: rgb(0, 0, 0);"></i>
                   <i class="fa-brands fa-twitch fa-float" style="color: rgb(116, 0, 255);"></i>
                 </div>
-                <p>
-                    Building and managing meaningful digital presence.
-                </p>
+                <span class="service-kicker-MDDR">04 / SHOWING UP WELL ONLINE</span><p>I plan and create content, refine the voice of a page and manage the details that help a brand stay recognisable and consistent.</p><div class="service-tags-MDDR"><span>Content strategy</span><span>Creative direction</span><span>Short-form</span><span>Account management</span></div>
             </div>
 
             <div class="article-title-section-MDDR article-section-MDDR">
-                <h2>Social Media &amp; Account Management</h2>
+                <h2 data-count="04 / 04">Social Media &amp; Digital Presence</h2>
                 <i class="fa-solid fa-plus"></i>
             </div>
 
@@ -834,6 +829,7 @@
       <span class="sp-footer-overline">AROUND THE WEB</span>
       <a href="https://github.com/shawnpita" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
       <a href="https://www.instagram.com/shawnpita_/" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+      <a href="https://www.linkedin.com/in/shawnpita-dev/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
       <a href="https://github.com/shawnpita/sp-flow" target="_blank" rel="noopener noreferrer">SP-Flow source ↗</a>
     </div>
     <div class="sp-footer-note">
@@ -851,9 +847,8 @@
 
 </div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-
-<script src="script.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script defer src="script.js"></script>
 <script src="site-pages.js" defer></script>
 
 </body>
