@@ -1,6 +1,73 @@
 (() => {
   "use strict";
 
+  // Social profile pop-ups are shared by direct page loads and in-app page swaps.
+  const socialProfiles = {
+    youtube: {
+      title: "YouTube",
+      handle: "@shawnpita101",
+      url: "https://www.youtube.com/@shawnpita101",
+      label: "Open YouTube channel",
+      icon: '<i class="fa-brands fa-youtube" aria-hidden="true"></i>'
+    },
+    instagram: {
+      title: "Instagram",
+      handle: "@shawnpita_",
+      url: "https://www.instagram.com/shawnpita_/",
+      label: "Open Instagram profile",
+      icon: '<i class="fa-brands fa-instagram" aria-hidden="true"></i>'
+    },
+    tiktok: {
+      title: "TikTok",
+      handle: "@shawnpita_",
+      url: "https://www.tiktok.com/@shawnpita_",
+      label: "Open TikTok profile",
+      icon: '<i class="fa-brands fa-tiktok" aria-hidden="true"></i>'
+    },
+    pinterest: {
+      title: "Pinterest",
+      handle: "Featured pin",
+      url: "https://pin.it/4wuNO0ir8",
+      label: "Open Pinterest pin",
+      icon: '<i class="fa-brands fa-pinterest-p" aria-hidden="true"></i>'
+    }
+  };
+
+  window.openSocialProfile = function (platform) {
+    const profile = socialProfiles[platform];
+    const dialog = document.getElementById("spSocialDialog");
+    if (!profile || !dialog) return;
+
+    const title = document.getElementById("spSocialDialogTitle");
+    const handle = document.getElementById("spSocialDialogHandle");
+    const icon = document.getElementById("spSocialDialogIcon");
+    const link = document.getElementById("spSocialDialogLink");
+    if (!title || !handle || !icon || !link) return;
+
+    title.textContent = profile.title;
+    handle.textContent = profile.handle;
+    icon.innerHTML = profile.icon;
+    link.href = profile.url;
+    link.innerHTML = profile.label + ' <span aria-hidden="true">↗</span>';
+
+    if (typeof dialog.showModal === "function") {
+      if (!dialog.open) dialog.showModal();
+    } else {
+      window.open(profile.url, "_blank", "noopener,noreferrer");
+    }
+  };
+
+  window.closeSocialProfile = function () {
+    const dialog = document.getElementById("spSocialDialog");
+    if (dialog && dialog.open) dialog.close();
+  };
+
+  document.addEventListener("click", function (event) {
+    const dialog = document.getElementById("spSocialDialog");
+    if (dialog && event.target === dialog) dialog.close();
+  });
+
+
   function initSitePageFeatures(root = document) {
     if (typeof window.__spPageFeatureCleanup === "function") {
       window.__spPageFeatureCleanup();
