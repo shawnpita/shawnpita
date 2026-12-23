@@ -5486,3 +5486,12 @@ main>article>.article-description-section-MDDR>p {
     .nova-card,
     .nova-cta { transition: none !important; }
 }
+
+/* Centre the discipline symbols inside the inherited feature medallions. */
+.listar-feature-icon-inner div .home-pillar-icon {
+    display: block;
+    width: 120px;
+    height: 120px;
+    line-height: 120px;
+    text-align: center;
+}
