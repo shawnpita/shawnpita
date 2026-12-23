@@ -3260,40 +3260,29 @@ document.addEventListener("keydown", (e) => {
   document.addEventListener("sp:after-page-swap", boot);
 })();
 
-/* Match the desktop trace to the real nav-button divider and finish
-   cleanly at the card's top edge. Mobile hides the trace entirely. */
+/* Draw the desktop light only along the nav-button divider. */
 (() => {
   const cards = document.querySelectorAll("#carouselWrapper-MDDR > main > article");
   if (!cards.length) return;
 
   const update = card => {
-    const w = card.clientWidth;
-    const h = card.clientHeight;
+    const w = card.clientWidth, h = card.clientHeight;
     const svg = card.querySelector(".service-corner-trace-MDDR");
-    if (!w || !h || !svg) return;
-
-    const style = getComputedStyle(card);
-    const radius = Math.min(parseFloat(style.borderBottomRightRadius) || 30, w / 2, h / 2);
-    const inset = 1.5;
-    const cardRect = card.getBoundingClientRect();
     const nav = card.querySelector(".article-nav-section-MDDR");
-    const secondButton = nav && nav.querySelector(".article-nav-button-MDDR + .article-nav-button-MDDR");
+    if (!w || !h || !svg || !nav) return;
 
-    let startX = w * 0.75;
-    if (secondButton && cardRect.width) {
-      const dividerRect = secondButton.getBoundingClientRect();
-      startX = (dividerRect.left - cardRect.left) * (w / cardRect.width);
-    }
-    startX = Math.max(radius + 8, Math.min(w - radius - 8, startX));
+    const cardRect = card.getBoundingClientRect();
+    const navRect = nav.getBoundingClientRect();
+    const secondButton = nav.querySelector(".article-nav-button-MDDR + .article-nav-button-MDDR");
+    if (!cardRect.width || !navRect.height || !secondButton) return;
 
-    const r = Math.max(1, radius - inset);
-    const d = [
-      "M", startX, h - inset,
-      "H", w - radius,
-      "A", r, r, 0, 0, 0, w - inset, h - radius,
-      "V", radius,
-      "A", r, r, 0, 0, 0, w - radius, inset
-    ].join(" ");
+    const dividerRect = secondButton.getBoundingClientRect();
+    const scaleX = w / cardRect.width;
+    const scaleY = h / cardRect.height;
+    const x = Math.max(1, Math.min(w - 1, (dividerRect.left - cardRect.left) * scaleX));
+    const top = Math.max(1, Math.min(h - 1, (navRect.top - cardRect.top) * scaleY));
+    const bottom = Math.max(top + 1, Math.min(h - 1, (navRect.bottom - cardRect.top) * scaleY));
+    const d = `M ${x} ${bottom} V ${top}`;
 
     svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
     svg.querySelectorAll("path").forEach(path => {
@@ -3302,16 +3291,21 @@ document.addEventListener("keydown", (e) => {
     });
   };
 
-  const refresh = () => cards.forEach(update);
+  const refresh = () => {
+    if (window.matchMedia("(min-width: 901px)").matches) cards.forEach(update);
+  };
   if ("ResizeObserver" in window) {
     const observer = new ResizeObserver(refresh);
     cards.forEach(card => {
       observer.observe(card);
       const nav = card.querySelector(".article-nav-section-MDDR");
+      const button = nav?.querySelector(".article-nav-button-MDDR + .article-nav-button-MDDR");
       if (nav) observer.observe(nav);
+      if (button) observer.observe(button);
     });
   } else {
     window.addEventListener("resize", refresh);
   }
+  window.addEventListener("resize", refresh);
   refresh();
 })();
