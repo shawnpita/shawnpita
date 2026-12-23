@@ -2869,12 +2869,14 @@ document.addEventListener("keydown", (e) => {
     }
 
     let desktopCassetteScale = 1;
+    let desktopCassetteView = false;
 
     function fit() {
       const w = container.clientWidth, h = container.clientHeight;
       if (!w || !h) return;
       const as = w / h, wide = as > 1.1;
       const desktopView = w >= 721;
+      desktopCassetteView = desktopView;
       // Give desktop a wider vertical camera window for the upper overlap,
       // then bring the camera slightly closer and enlarge the tapes. Mobile
       // keeps its original 35-degree camera and unscaled cassette geometry.
@@ -3048,7 +3050,7 @@ document.addEventListener("keydown", (e) => {
         const ph = d * .88;
         g.position.set(0, -10 * Math.sin(ph) + (rm ? 0 : Math.sin(t * 1.2 + i) * .07 * e), -10 * (1 - Math.cos(ph)) + e * 1.1);
         const cassetteBaseScale = desktopCassetteScale * (.82 + .33 * e);
-        g.scale.set(cassetteBaseScale * (desktopView ? 1.12 : 1), cassetteBaseScale, cassetteBaseScale);
+        g.scale.set(cassetteBaseScale * (desktopCassetteView ? 1.12 : 1), cassetteBaseScale, cassetteBaseScale);
         if (e < .5) T.ft = 0;
         T.flip += (T.ft - T.flip) * (1 - Math.exp(-dt * 5));
         const baseRotX = -ph + ptr.sy * .16 * e + v * .03;
