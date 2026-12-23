@@ -5944,3 +5944,48 @@ body#top[data-page="home"] {
 @media(prefers-reduced-motion:reduce) {
   .sp-visual-card,.sp-visual-card-image > img,.sp-visual-card-link b { transition:none !important; }
 }
+
+
+/* VISUAL HUB — keep the section surface exactly on the white page background. */
+body#top[data-page="home"] .sp-visual-hub,
+body#top[data-page="home"] .sp-visual-hub.fade-section,
+body#top[data-page="home"] .sp-visual-hub.fade-section.visible {
+  background: #fff !important;
+  background-image: none !important;
+}
+
+/* Give SELECTED VISUALS a clear bottom edge and keep the heading above the cards. */
+.reveal-section.fade-section {
+  position: relative;
+  z-index: 3;
+  display: block;
+  min-height: 0;
+  padding: clamp(70px,7vw,104px) 24px clamp(46px,5vw,68px);
+  margin: 0;
+  overflow: visible;
+}
+.reveal-section.fade-section.visible {
+  padding-top: clamp(70px,7vw,104px);
+  padding-bottom: clamp(46px,5vw,68px);
+}
+.reveal-section.fade-section .reveal-text {
+  display: inline-block;
+  line-height: 1.02;
+  padding: 0 0 .14em;
+  overflow: visible;
+}
+.sp-visual-hub {
+  position: relative;
+  z-index: 1;
+  clear: both;
+  margin-top: 0;
+}
+@media(max-width:620px) {
+  .reveal-section.fade-section {
+    padding: 56px 14px 36px;
+  }
+  .reveal-section.fade-section.visible {
+    padding-top: 56px;
+    padding-bottom: 36px;
+  }
+}

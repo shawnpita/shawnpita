@@ -1298,3 +1298,105 @@ body:not(.sp-page-body) .contact-btn .icon-3{display:none}
 .sp-archive-footer-shell {
   background: #dcdad3;
 }
+
+
+/* ==========================================================
+   FOOTER IMAGE — full-height background through the bottom edge
+   Flower image belongs to the SHAWNPITA signature, not the service carousel.
+========================================================== */
+.sp-site-footer--home {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 0 !important;
+  border-radius: 0;
+  background: #090d0a;
+}
+.sp-site-footer--home::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border: 0;
+  border-radius: 0;
+  pointer-events: none;
+  background-image: url("assets/footer-flowers.webp");
+  background-size: cover;
+  background-position: center 44%;
+  background-repeat: no-repeat;
+  opacity: .42;
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(0,0,0,.05) 6%,
+    rgba(0,0,0,.22) 17%,
+    rgba(0,0,0,.66) 32%,
+    #000 45%,
+    #000 55%,
+    rgba(0,0,0,.66) 68%,
+    rgba(0,0,0,.22) 83%,
+    rgba(0,0,0,.05) 94%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(0,0,0,.05) 6%,
+    rgba(0,0,0,.22) 17%,
+    rgba(0,0,0,.66) 32%,
+    #000 45%,
+    #000 55%,
+    rgba(0,0,0,.66) 68%,
+    rgba(0,0,0,.22) 83%,
+    rgba(0,0,0,.05) 94%,
+    transparent 100%
+  );
+}
+.sp-site-footer--home::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      90deg,
+      #090d0a 0%,
+      rgba(9,13,10,.62) 13%,
+      rgba(9,13,10,.10) 39%,
+      rgba(9,13,10,.10) 61%,
+      rgba(9,13,10,.62) 87%,
+      #090d0a 100%
+    ),
+    linear-gradient(
+      0deg,
+      rgba(9,13,10,.48) 0%,
+      rgba(9,13,10,.14) 28%,
+      rgba(9,13,10,.22) 72%,
+      rgba(9,13,10,.40) 100%
+    );
+}
+.sp-site-footer--home .sp-footer-signature {
+  border: 0 !important;
+  background: transparent;
+}
+.sp-site-footer--home .sp-footer-signature-image,
+.sp-site-footer--home .sp-footer-signature-shade {
+  display: none !important;
+}
+.sp-site-footer--home .sp-footer-bottom {
+  border-top: 0 !important;
+}
+@media(max-width:720px) {
+  .sp-site-footer--home::before {
+    opacity: .38;
+    background-position: 53% center;
+    -webkit-mask-image: linear-gradient(90deg,transparent 0%,rgba(0,0,0,.10) 7%,rgba(0,0,0,.72) 28%,#000 46%,#000 54%,rgba(0,0,0,.72) 72%,rgba(0,0,0,.10) 93%,transparent 100%);
+    mask-image: linear-gradient(90deg,transparent 0%,rgba(0,0,0,.10) 7%,rgba(0,0,0,.72) 28%,#000 46%,#000 54%,rgba(0,0,0,.72) 72%,rgba(0,0,0,.10) 93%,transparent 100%);
+  }
+  .sp-site-footer--home::after {
+    background:
+      linear-gradient(90deg,#090d0a 0%,rgba(9,13,10,.52) 13%,transparent 42%,transparent 58%,rgba(9,13,10,.52) 87%,#090d0a 100%),
+      linear-gradient(0deg,rgba(9,13,10,.44) 0%,rgba(9,13,10,.10) 42%,rgba(9,13,10,.32) 100%);
+  }
+}

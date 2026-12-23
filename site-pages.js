@@ -143,6 +143,7 @@
     description: document.querySelector('meta[name="description"]')?.content || ""
   };
   let navigationSequence = 0;
+  let activeKey;
 
   const routeKey = url => {
     let path = url.pathname;
@@ -150,8 +151,8 @@
     return path.endsWith("/") ? path : path;
   };
 
-  const currentKey = () => routeKey(new URL(location.href));
-  pageCache.set(currentKey(), activeEntry);
+  activeKey = routeKey(new URL(location.href));
+  pageCache.set(activeKey, activeEntry);
 
   function scrollToLocation(url) {
     if (url.hash) {
@@ -209,7 +210,7 @@
     if (url.origin !== location.origin || !url.pathname.startsWith(siteBase)) return false;
 
     const key = routeKey(url);
-    const oldKey = currentKey();
+    const oldKey = activeKey;
 
     // Same-page links can scroll without destroying the current DOM.
     if (key === oldKey) {
@@ -234,6 +235,7 @@
       activeEntry.root.remove();
       document.body.appendChild(nextEntry.root);
       activeEntry = nextEntry;
+      activeKey = key;
       applyPageMetadata(activeEntry);
       initSitePageFeatures(activeEntry.root);
 
