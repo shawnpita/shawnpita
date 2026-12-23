@@ -494,6 +494,36 @@ function stopAmbientMusic() {
 
 
 /* =========================================
+   STOP AUDIO WHEN THE SITE DOCUMENT IS LEFT
+   SPA page swaps do not fire pagehide, so music
+   continues across Home / About / Explore / SP-Flow.
+========================================= */
+function stopAmbientMusicImmediately() {
+    if (window.__spAmbientAutoplayTimer) {
+        clearTimeout(window.__spAmbientAutoplayTimer);
+        window.__spAmbientAutoplayTimer = null;
+    }
+    clearInterval(fadeTimer);
+
+    if (ambientAudio) {
+        ambientAudio.pause();
+        ambientAudio.volume = 0;
+        try { ambientAudio.currentTime = 0; } catch (_) {}
+    }
+
+    isPlaying = false;
+    if (ambientMusic) ambientMusic.classList.remove("playing");
+    if (ambientStatus) ambientStatus.textContent = "Sound Off";
+    if (ambientToggle) {
+        ambientToggle.setAttribute("aria-pressed", "false");
+        ambientToggle.setAttribute("aria-label", "Turn background music on");
+    }
+}
+
+window.addEventListener("pagehide", stopAmbientMusicImmediately);
+window.addEventListener("beforeunload", stopAmbientMusicImmediately);
+
+/* =========================================
    CASSETTE AUDIO PRIORITY
 ========================================= */
 
@@ -547,10 +577,9 @@ window.addEventListener("load", async () => {
        the audio resource.
     */
 
-    setTimeout(async () => {
-
+    window.__spAmbientAutoplayTimer = setTimeout(async () => {
         await startAmbientMusic();
-
+        window.__spAmbientAutoplayTimer = null;
     }, 100);
 
 });
