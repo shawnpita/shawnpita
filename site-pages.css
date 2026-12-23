@@ -2555,9 +2555,9 @@ body#top[data-page="home"] .hero.hero-bubble-fallback .floating-shape {
 @media (min-width: 901px) {
   #carouselWrapper-MDDR {
     position: relative;
-    width: min(1100px, calc(100% - 72px));
-    max-width: 1100px;
-    height: clamp(580px, 72vh, 740px);
+    width: min(1000px, calc(100% - 72px));
+    max-width: 1000px;
+    height: clamp(560px, 64vh, 640px);
     margin: 0 auto;
     padding: 0;
     overflow: visible;
@@ -2579,8 +2579,9 @@ body#top[data-page="home"] .hero.hero-bubble-fallback .floating-shape {
   }
 
   #carouselWrapper-MDDR > main > article {
-    width: 100%;
-    height: 100%;
+    width: min(790px, 66vw);
+    height: min(540px, 48vw);
+    min-height: 450px;
     overflow: visible;
     isolation: isolate;
     border: 0 !important;
@@ -2694,58 +2695,66 @@ body#top[data-page="home"] .hero.hero-bubble-fallback .floating-shape {
      the slideshow viewport. Icons remain inside the browser's screen edges. */
   #carouselWrapper-MDDR .article-icons-MDDR {
     position: absolute;
-    z-index: 12;
-    inset: -76px 0 -62px;
-    display: block;
+    z-index: 20;
+    inset: -72px -36px -58px;
+    display: block !important;
     overflow: visible !important;
+    visibility: visible !important;
     opacity: 1 !important;
     pointer-events: none;
     container-type: normal;
   }
 
   #carouselWrapper-MDDR .service-float-MDDR {
-    width: clamp(48px, 4.6vw, 66px);
-    height: clamp(48px, 4.6vw, 66px);
-    border: 1px solid rgba(255,255,255,.82);
+    position: absolute;
+    display: grid;
+    width: clamp(46px, 4.2vw, 60px);
+    height: clamp(46px, 4.2vw, 60px);
+    place-items: center;
+    border: 1px solid rgba(255,255,255,.94);
+    border-radius: 50%;
     background:
-      radial-gradient(ellipse at 28% 18%, rgba(255,255,255,.98), transparent 60%),
-      linear-gradient(145deg, rgba(248,252,244,.94), rgba(222,235,220,.84));
+      radial-gradient(ellipse at 28% 18%, rgba(255,255,255,1), transparent 60%),
+      linear-gradient(145deg, rgba(255,255,252,.99), rgba(237,243,232,.97));
     box-shadow:
-      0 12px 28px rgba(12,22,13,.17),
-      0 0 12px rgba(177,231,187,.13),
-      inset 0 1px 0 rgba(255,255,255,.98),
-      inset 0 -5px 12px rgba(122,159,131,.12);
-    -webkit-backdrop-filter: blur(15px) saturate(170%);
-    backdrop-filter: blur(15px) saturate(170%);
-    opacity: 1;
-    transform: translate3d(0,0,0) scale(1);
-    transition: transform .34s cubic-bezier(.2,.8,.2,1), box-shadow .3s ease;
+      0 8px 20px rgba(12,22,13,.14),
+      inset 0 1px 0 rgba(255,255,255,1);
+    -webkit-backdrop-filter: blur(10px) saturate(125%);
+    backdrop-filter: blur(10px) saturate(125%);
+    visibility: visible !important;
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+    transition: transform .28s ease, box-shadow .28s ease;
   }
 
   #carouselWrapper-MDDR .service-float-MDDR > i {
-    font-size: clamp(21px, 2vw, 29px);
+    display: block;
+    font-size: clamp(21px, 2vw, 27px);
     line-height: 1;
     opacity: 1 !important;
-    filter: drop-shadow(0 1px 3px currentColor) drop-shadow(0 0 5px currentColor);
-    text-shadow: 0 0 6px currentColor, 0 0 12px currentColor;
+    visibility: visible !important;
+    filter: none;
+    text-shadow: none;
     animation: serviceIconBob 4.6s ease-in-out infinite;
     animation-delay: calc(var(--float-index) * -360ms);
   }
 
   #carouselWrapper-MDDR .service-float-MDDR:hover {
-    transform: translate3d(0,-5px,0) scale(1.08);
+    transform: translate3d(0,-4px,0) scale(1.06) !important;
     box-shadow:
-      0 16px 34px rgba(12,22,13,.20),
-      0 0 18px rgba(173,236,193,.22),
+      0 11px 24px rgba(12,22,13,.17),
       inset 0 1px 0 #fff;
   }
 
   #carouselWrapper-MDDR article[data-status="active"] .service-float-MDDR {
+    visibility: visible !important;
     opacity: 1 !important;
   }
 
   #carouselWrapper-MDDR article[data-status="before"] .service-float-MDDR,
   #carouselWrapper-MDDR article[data-status="after"] .service-float-MDDR {
+    visibility: visible !important;
     opacity: .82 !important;
   }
 
@@ -2753,7 +2762,7 @@ body#top[data-page="home"] .hero.hero-bubble-fallback .floating-shape {
      intentionally overridden so navy/black icons no longer disappear. */
   #carouselWrapper-MDDR article[data-index="0"] .service-float-MDDR:nth-child(1) > i { color: #ff3d2e !important; }
   #carouselWrapper-MDDR article[data-index="0"] .service-float-MDDR:nth-child(2) > i { color: #20c7f7 !important; }
-  #carouselWrapper-MDDR article[data-index="0"] .service-float-MDDR:nth-child(3) > i { color: #e8c900 !important; }
+  #carouselWrapper-MDDR article[data-index="0"] .service-float-MDDR:nth-child(3) > i { color: #a98200 !important; }
   #carouselWrapper-MDDR article[data-index="0"] .service-float-MDDR:nth-child(4) > i { color: #8b6cff !important; }
   #carouselWrapper-MDDR article[data-index="0"] .service-float-MDDR:nth-child(5) > i { color: #7184e8 !important; }
   #carouselWrapper-MDDR article[data-index="0"] .service-float-MDDR:nth-child(6) > i { color: #242a32 !important; }
