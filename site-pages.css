@@ -2558,7 +2558,7 @@ body#top[data-page="home"] .hero.hero-bubble-fallback .floating-shape {
     width: min(1000px, calc(100% - 72px));
     max-width: 1000px;
     height: clamp(560px, 64vh, 640px);
-    margin: 0 auto;
+    margin: 0 auto clamp(150px, 12vw, 176px);
     padding: 0;
     overflow: visible;
     isolation: isolate;
