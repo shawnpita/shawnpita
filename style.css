@@ -5513,3 +5513,134 @@ a.magnetic-btn.big-btn {
   will-change: transform;
   transform: translate3d(0,0,0) scale(1.035);
 }
+
+
+/* ==========================================================
+   HOME FEATURE HUB — Cassette Archive / Motion / SP-Flow
+========================================================== */
+.sp-visual-hub {
+  position: relative;
+  isolation: isolate;
+  padding: clamp(72px,8vw,112px) 24px clamp(82px,9vw,126px);
+  color: #f0efe8;
+  background:
+    radial-gradient(ellipse at 12% 10%,rgba(197,223,139,.09),transparent 34%),
+    radial-gradient(ellipse at 92% 82%,rgba(80,105,83,.12),transparent 38%),
+    #090b0a;
+}
+.sp-visual-hub-inner { width: min(1180px,100%); margin: 0 auto; }
+.sp-visual-hub-heading {
+  display:flex; align-items:flex-end; justify-content:space-between;
+  gap:42px; margin-bottom:clamp(28px,4vw,46px);
+}
+.sp-visual-kicker {
+  display:block; margin-bottom:15px; color:#c5df8b;
+  font:800 9px/1.4 "Inter Tight",sans-serif; letter-spacing:.2em;
+}
+.sp-visual-hub-heading h2 {
+  margin:0; color:#f3f1e9;
+  font:500 clamp(2.8rem,6.8vw,6rem)/.92 "Inter Tight",sans-serif;
+  letter-spacing:-.07em;
+}
+.sp-visual-hub-heading h2 em {
+  color:#c5df8b; font-family:"Instrument Serif",serif; font-weight:400;
+}
+.sp-visual-hub-heading > p {
+  max-width:360px; margin:0 0 5px; color:rgba(240,239,232,.58);
+  font:400 12px/1.9 "Inter Tight",sans-serif;
+}
+.sp-visual-hub-grid {
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px;
+}
+.sp-visual-card {
+  display:flex; min-width:0; min-height:100%; flex-direction:column; overflow:hidden;
+  border:1px solid rgba(240,239,232,.12); border-radius:22px; color:#f0efe8;
+  background:linear-gradient(145deg,rgba(255,255,255,.065),rgba(255,255,255,.018));
+  box-shadow:0 18px 50px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.045);
+  text-decoration:none;
+  transition:transform .3s cubic-bezier(.2,.7,.2,1),border-color .3s ease,box-shadow .3s ease;
+}
+.sp-visual-card:hover {
+  transform:translateY(-7px); border-color:rgba(197,223,139,.38);
+  box-shadow:0 26px 65px rgba(0,0,0,.34),0 0 35px rgba(197,223,139,.06);
+}
+.sp-visual-card:focus-visible { outline:2px solid #c5df8b; outline-offset:5px; }
+.sp-visual-card-image {
+  position:relative; height:clamp(190px,22vw,270px); overflow:hidden; background:#131a15;
+}
+.sp-visual-card-image::after {
+  content:""; position:absolute; inset:0;
+  background:linear-gradient(180deg,rgba(4,7,5,.22),transparent 36%,rgba(4,7,5,.48));
+  pointer-events:none;
+}
+.sp-visual-card-image > img {
+  display:block; width:100%; height:100%; object-fit:cover;
+  transition:transform .7s cubic-bezier(.2,.7,.2,1),filter .4s ease;
+}
+.sp-visual-card:hover .sp-visual-card-image > img { transform:scale(1.055); filter:saturate(1.08); }
+.sp-visual-card--cassette .sp-visual-card-image > img { object-position:center 48%; }
+.sp-visual-card--video .sp-visual-card-image > img { object-position:center; }
+.sp-visual-card--flow .sp-visual-card-image {
+  display:grid; place-items:center;
+  background:radial-gradient(circle at 50% 48%,rgba(197,223,139,.18),transparent 48%),linear-gradient(145deg,#182119,#090d0a);
+}
+.sp-visual-card--flow .sp-visual-card-image > img {
+  width:min(46%,170px); height:min(70%,180px); object-fit:contain;
+  border-radius:24px; box-shadow:0 18px 45px rgba(0,0,0,.4),0 0 38px rgba(197,223,139,.12);
+}
+.sp-visual-image-label {
+  position:absolute; z-index:2; top:15px; left:15px; padding:8px 10px;
+  border:1px solid rgba(255,255,255,.2); border-radius:999px; color:rgba(255,255,255,.9);
+  background:rgba(7,10,8,.42); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
+  font:800 7px/1.2 "Inter Tight",sans-serif; letter-spacing:.14em;
+}
+.sp-visual-image-symbol {
+  position:absolute; z-index:2; right:15px; bottom:15px; display:grid;
+  width:38px; height:38px; place-items:center; border:1px solid rgba(255,255,255,.22);
+  border-radius:50%; color:#f4f2e9; background:rgba(7,10,8,.42);
+  -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); font-size:13px;
+}
+.sp-visual-play {
+  right:auto; bottom:auto; top:50%; left:50%; width:58px; height:58px; padding-left:3px;
+  border-color:rgba(255,255,255,.5); background:rgba(8,12,9,.55);
+  box-shadow:0 10px 36px rgba(0,0,0,.3),0 0 30px rgba(255,255,255,.12);
+  transform:translate(-50%,-50%); font-size:17px;
+}
+.sp-visual-card-copy {
+  display:flex; flex:1; flex-direction:column; align-items:flex-start; padding:22px 22px 21px;
+}
+.sp-visual-card-type {
+  color:#a8b894; font:800 7px/1.4 "Inter Tight",sans-serif; letter-spacing:.18em;
+}
+.sp-visual-card-copy h3 {
+  margin:12px 0 9px; color:#f0efe8;
+  font:600 clamp(1.45rem,2vw,1.9rem)/1.05 "Inter Tight",sans-serif; letter-spacing:-.045em;
+}
+.sp-visual-card-copy p {
+  max-width:330px; margin:0 0 22px; color:rgba(240,239,232,.56);
+  font:400 11px/1.8 "Inter Tight",sans-serif;
+}
+.sp-visual-card-link {
+  display:inline-flex; align-items:center; gap:14px; margin-top:auto; color:#d6e9ad;
+  font:800 8px/1.4 "Inter Tight",sans-serif; letter-spacing:.15em;
+}
+.sp-visual-card-link b { display:inline-block; font-size:14px; transition:transform .2s ease; }
+.sp-visual-card:hover .sp-visual-card-link b { transform:translate(3px,-3px); }
+@media(max-width:900px) {
+  .sp-visual-hub-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .sp-visual-card:last-child { grid-column:1/-1; }
+  .sp-visual-card:last-child .sp-visual-card-image { height:260px; }
+}
+@media(max-width:620px) {
+  .sp-visual-hub { padding:66px 18px 78px; }
+  .sp-visual-hub-heading { align-items:flex-start; flex-direction:column; gap:16px; }
+  .sp-visual-hub-heading h2 { font-size:clamp(2.7rem,12vw,4.2rem); }
+  .sp-visual-hub-grid { grid-template-columns:1fr; gap:13px; }
+  .sp-visual-card:last-child { grid-column:auto; }
+  .sp-visual-card:last-child .sp-visual-card-image { height:210px; }
+  .sp-visual-card-image { height:230px; }
+  .sp-visual-card-copy { padding:20px 19px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .sp-visual-card,.sp-visual-card-image > img,.sp-visual-card-link b { transition:none !important; }
+}
