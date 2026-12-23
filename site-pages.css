@@ -3138,3 +3138,49 @@ body#top[data-page="home"] .hero.hero-bubble-fallback .floating-shape {
   #carouselWrapper-MDDR > main > article,
   #carouselWrapper-MDDR .article-nav-section-MDDR { border-bottom-right-radius: 19px !important; }
 }
+
+/* Mobile: distribute service icons around the entire card, not over its photo. */
+@media (max-width: 900px) {
+  #carouselWrapper-MDDR > main > article > .article-icons-MDDR {
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    transform: none !important;
+    overflow: visible !important;
+    pointer-events: none;
+  }
+  #carouselWrapper-MDDR > main > article .service-float-MDDR {
+    --edge: clamp(12px, 3.5vw, 28px);
+    width: 32px !important;
+    height: 32px !important;
+    left: auto !important;
+    right: auto !important;
+    top: auto !important;
+    bottom: auto !important;
+    transform: none !important;
+    animation: none !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+  #carouselWrapper-MDDR > main > article .service-float-MDDR:nth-child(1) { left: var(--edge) !important; top: -17px !important; }
+  #carouselWrapper-MDDR > main > article .service-float-MDDR:nth-child(2) { right: var(--edge) !important; top: -17px !important; }
+  #carouselWrapper-MDDR > main > article .service-float-MDDR:nth-child(3) { left: -16px !important; top: 38% !important; }
+  #carouselWrapper-MDDR > main > article .service-float-MDDR:nth-child(4) { right: -16px !important; top: 48% !important; }
+  #carouselWrapper-MDDR > main > article .service-float-MDDR:nth-child(5) { left: 18% !important; bottom: -17px !important; }
+  #carouselWrapper-MDDR > main > article .service-float-MDDR:nth-child(6) { right: 18% !important; bottom: -17px !important; }
+  #carouselWrapper-MDDR { margin-bottom: clamp(110px, 28vw, 150px) !important; }
+}
+/* Keep the mockup action labels sharp: glass belongs behind, not on, the text. */
+body#top[data-page="home"] .book .glow-btn,
+body#top[data-page="home"] .phone-overlay .glow-btn {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  filter: none !important;
+  text-shadow: none !important;
+  -webkit-font-smoothing: antialiased;
+}
+body#top[data-page="home"] .book .glow-btn::after,
+body#top[data-page="home"] .phone-overlay .glow-btn::after {
+  font-size: 1em;
+  line-height: 1;
+}
