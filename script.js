@@ -729,22 +729,100 @@ document.addEventListener("DOMContentLoaded", () => {
 
    (function() {
       const items = document.querySelectorAll(".reveal");
-      const observer = new IntersectionObserver((entries) => {
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      const attachBookInteraction = book => {
+        if (!book || book.dataset.interactionReady === "true") return;
+        book.dataset.interactionReady = "true";
+
+        let previewOpenTimer = 0;
+        let previewCloseTimer = 0;
+
+        const cancelPreview = () => {
+          window.clearTimeout(previewOpenTimer);
+          window.clearTimeout(previewCloseTimer);
+          previewOpenTimer = 0;
+          previewCloseTimer = 0;
+        };
+
+        const setOpen = isOpen => {
+          book.classList.toggle("book-is-open", isOpen);
+          book.classList.remove("book-auto-open");
+          book.setAttribute("aria-expanded", String(isOpen));
+        };
+
+        const toggleOpen = () => {
+          cancelPreview();
+          const isOpen = book.classList.contains("book-is-open") || book.classList.contains("book-auto-open");
+          setOpen(!isOpen);
+        };
+
+        book.addEventListener("click", event => {
+          if (event.target.closest("a, button")) return;
+          toggleOpen();
+        });
+
+        book.addEventListener("keydown", event => {
+          if (event.target !== book || !["Enter", " "].includes(event.key)) return;
+          event.preventDefault();
+          toggleOpen();
+        });
+
+        book.startPreview = () => {
+          if (reduceMotion || book.dataset.previewPlayed === "true") return;
+          book.dataset.previewPlayed = "true";
+          previewOpenTimer = window.setTimeout(() => {
+            if (book.classList.contains("book-is-open")) return;
+            book.classList.add("book-auto-open");
+            book.setAttribute("aria-expanded", "true");
+            previewCloseTimer = window.setTimeout(() => {
+              book.classList.remove("book-auto-open");
+              book.setAttribute("aria-expanded", "false");
+            }, 2050);
+          }, 720);
+        };
+      };
+
+      items.forEach(item => {
+        if (item.classList.contains("reveal--booklet")) {
+          attachBookInteraction(item.querySelector(".book"));
+        }
+      });
+
+      const observer = new IntersectionObserver(entries => {
         entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("show");
-            setTimeout(() => {
-              let obj = entry.target.querySelector(".book-float, .phone-float");
-              if (obj) {
-                obj.classList.add("start");
-              }
-            }, 1520);
-            observer.unobserve(entry.target);
+          if (!entry.isIntersecting) return;
+
+          const item = entry.target;
+          const isPhone = item.classList.contains("reveal--phone");
+          const isBooklet = item.classList.contains("reveal--booklet");
+          item.classList.add("show");
+
+          const object = item.querySelector(".book-float, .phone-float");
+          const floatDelay = isPhone ? 2260 : 1900;
+          if (object) {
+            window.setTimeout(() => object.classList.add("start"), floatDelay);
           }
+
+          // The message cards are armed only by the phone's own intersection,
+          // not by the booklet reveal. This matters in the stacked mobile layout.
+          if (isPhone) {
+            const messageDelay = window.matchMedia("(max-width: 600px)").matches ? 2950 : 2820;
+            window.setTimeout(() => item.classList.add("phone-messages-ready"), messageDelay);
+          }
+
+          // Wait for the booklet's entrance and settling motion before its
+          // one-time self-opening preview. It then rests closed for the visitor.
+          if (isBooklet) {
+            const book = item.querySelector(".book");
+            window.setTimeout(() => book?.startPreview?.(), 2520);
+          }
+
+          observer.unobserve(item);
         });
       }, { threshold: 0.22, rootMargin: "0px 0px -8% 0px" });
 
-      items.forEach(i => observer.observe(i));
+      items.forEach(item => observer.observe(item));
     })();
 
 

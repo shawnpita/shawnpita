@@ -6017,10 +6017,10 @@ body#top[data-page="home"] .sp-visual-hub.fade-section.visible {
   animation-timing-function: cubic-bezier(.19, 1, .22, 1);
 }
 .showcase > .reveal--booklet.show {
-  animation: sp-booklet-arrive 1.36s cubic-bezier(.19, 1, .22, 1) both;
+  animation: sp-booklet-arrive 1.78s cubic-bezier(.19, 1, .22, 1) both;
 }
 .showcase > .reveal--phone.show {
-  animation: sp-phone-arrive 1.36s cubic-bezier(.19, 1, .22, 1) .12s both;
+  animation: sp-phone-arrive 1.96s cubic-bezier(.19, 1, .22, 1) .16s both;
 }
 @keyframes sp-booklet-arrive {
   0% {
@@ -6055,11 +6055,11 @@ body#top[data-page="home"] .sp-visual-hub.fade-section.visible {
 }
 @media (max-width: 600px) {
   .showcase > .reveal--booklet.show {
-    animation-duration: 1.2s;
+    animation-duration: 1.72s;
   }
   .showcase > .reveal--phone.show {
-    animation-duration: 1.2s;
-    animation-delay: .08s;
+    animation-duration: 1.88s;
+    animation-delay: .18s;
   }
   @keyframes sp-phone-arrive {
     0% {

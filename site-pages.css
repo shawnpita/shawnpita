@@ -2116,21 +2116,35 @@ body#top[data-page="home"] .sp-home-water-wave-layer--mid {
 body#top[data-page="home"] .sp-home-water-wave-layer--front {
   animation: sp-home-water-drift-c 38s ease-in-out infinite alternate;
 }
+body#top[data-page="home"] .sp-home-water-sheet-tint {
+  opacity: .86;
+  mix-blend-mode: multiply;
+}
 body#top[data-page="home"] .sp-home-water-ridge-glow {
   fill: none;
   stroke: url(#sp-home-water-highlight);
-  stroke-width: 11;
+  stroke-width: 12;
   stroke-linecap: round;
-  opacity: .18;
-  filter: blur(5px);
+  opacity: .2;
+  filter: blur(5.5px);
 }
 body#top[data-page="home"] .sp-home-water-ridge {
   fill: none;
   stroke: url(#sp-home-water-highlight);
-  stroke-width: 2.2;
+  stroke-width: 2.3;
   stroke-linecap: round;
-  opacity: .42;
-  filter: drop-shadow(0 1px 5px rgba(225, 239, 205, .16));
+  opacity: .46;
+  filter: drop-shadow(0 1px 6px rgba(225, 239, 205, .2));
+}
+body#top[data-page="home"] .sp-home-water-wave-layer--front .sp-home-water-ridge-glow {
+  stroke-width: 20;
+  opacity: .48;
+  filter: blur(8px);
+}
+body#top[data-page="home"] .sp-home-water-wave-layer--front .sp-home-water-ridge {
+  stroke-width: 3.1;
+  opacity: .62;
+  filter: drop-shadow(0 0 8px rgba(190, 236, 180, .34));
 }
 @keyframes sp-home-water-drift-a {
   from { transform: translate3d(-1.5%, 2px, 0); }
@@ -2246,6 +2260,14 @@ body#top[data-page="home"] .phone-overlay .glow-btn {
     stroke-width: 1.55;
     opacity: .32;
   }
+  body#top[data-page="home"] .sp-home-water-wave-layer--front .sp-home-water-ridge-glow {
+    stroke-width: 13;
+    opacity: .3;
+  }
+  body#top[data-page="home"] .sp-home-water-wave-layer--front .sp-home-water-ridge {
+    stroke-width: 2.2;
+    opacity: .48;
+  }
   body#top[data-page="home"] .parental-label .label-top-text {
     font-size: clamp(14px, 4.35vw, 17px);
     letter-spacing: .2em;
@@ -2317,6 +2339,120 @@ body#top[data-page="home"] .phone-overlay .glow-btn {
 }
 @media (prefers-reduced-motion: reduce) {
   body#top[data-page="home"] .sp-home-water-wave-layer {
+    animation: none !important;
+  }
+}
+
+
+/* ==========================================================
+   SHOWCASE SEQUENCE — tactile booklet + viewport-aware phone
+========================================================== */
+@media (min-width: 901px) {
+  body#top[data-page="home"] .showcase > .reveal--booklet {
+    position: relative;
+    left: -18px;
+    top: 16px;
+  }
+}
+@media (max-width: 900px) {
+  body#top[data-page="home"] .showcase > .reveal--booklet {
+    position: relative;
+    top: 8px;
+  }
+}
+
+/* The same page-turn is used by the hover, preview and click states. */
+body#top[data-page="home"] .book {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+body#top[data-page="home"] .book .book-cover,
+body#top[data-page="home"] .book .book-main,
+body#top[data-page="home"] .book .book-inside {
+  transition-duration: 1.34s;
+  transition-timing-function: cubic-bezier(.2, .85, .25, 1);
+}
+body#top[data-page="home"] .book.book-auto-open .book-cover,
+body#top[data-page="home"] .book.book-is-open .book-cover {
+  transform: translateZ(40px) rotateY(-130deg) translateX(-20px);
+}
+body#top[data-page="home"] .book.book-auto-open .book-main,
+body#top[data-page="home"] .book.book-is-open .book-main {
+  transform: translateZ(20px) rotateY(-15deg) translateX(180px);
+}
+body#top[data-page="home"] .book.book-auto-open .book-inside,
+body#top[data-page="home"] .book.book-is-open .book-inside {
+  transform: translateZ(0) translateX(-10px);
+}
+body#top[data-page="home"] .book:focus-visible {
+  outline: 2px solid rgba(201, 231, 167, .92);
+  outline-offset: 8px;
+  border-radius: 30px;
+}
+
+/* Message chips wait until the phone's own reveal observer fires. */
+body#top[data-page="home"] .reveal--phone .popup {
+  opacity: 0;
+  visibility: hidden;
+  transform: translate3d(0, 18px, 0) scale(.88);
+  filter: blur(5px);
+  animation: none;
+  pointer-events: none;
+}
+body#top[data-page="home"] .reveal--phone.phone-messages-ready .popup {
+  pointer-events: auto;
+}
+body#top[data-page="home"] .reveal--phone.phone-messages-ready .popup-one {
+  animation:
+    sp-phone-message-appear 780ms cubic-bezier(.16, 1, .3, 1) both,
+    sp-phone-message-float 5.4s ease-in-out 780ms infinite;
+}
+body#top[data-page="home"] .reveal--phone.phone-messages-ready .popup-two {
+  animation:
+    sp-phone-message-appear 780ms cubic-bezier(.16, 1, .3, 1) .62s both,
+    sp-phone-message-float 5.8s ease-in-out 1.4s infinite;
+}
+@keyframes sp-phone-message-appear {
+  0% {
+    opacity: 0;
+    visibility: hidden;
+    transform: translate3d(0, 20px, 0) scale(.86);
+    filter: blur(6px);
+    box-shadow: 0 0 0 rgba(174, 226, 147, 0);
+  }
+  72% {
+    opacity: 1;
+    visibility: visible;
+    transform: translate3d(0, -3px, 0) scale(1.035);
+    filter: blur(0);
+    box-shadow: 0 0 24px rgba(174, 226, 147, .48), 0 14px 38px rgba(0, 0, 0, .24);
+  }
+  100% {
+    opacity: 1;
+    visibility: visible;
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: blur(0);
+    box-shadow: 0 0 17px rgba(174, 226, 147, .27), 0 14px 38px rgba(0, 0, 0, .24);
+  }
+}
+@keyframes sp-phone-message-float {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(0, -9px, 0) scale(1); }
+}
+@media (max-width: 600px) {
+  body#top[data-page="home"] .reveal--phone.phone-messages-ready .popup-two {
+    animation:
+      sp-phone-message-appear 780ms cubic-bezier(.16, 1, .3, 1) .7s both,
+      sp-phone-message-float 5.8s ease-in-out 1.48s infinite;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  body#top[data-page="home"] .reveal--phone .popup,
+  body#top[data-page="home"] .reveal--phone.phone-messages-ready .popup {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    filter: none;
     animation: none !important;
   }
 }

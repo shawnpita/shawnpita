@@ -205,46 +205,53 @@
       <!-- Broad, translucent water sheets give the fine ribbons a more
            natural ocean swell instead of making the transition only line-based. -->
       <linearGradient id="sp-home-water-deep" x1="0%" y1="0%" x2="0%" y2="100%">
-        <stop offset="0%" stop-color="#1b3022" stop-opacity=".52" />
-        <stop offset="38%" stop-color="#344b31" stop-opacity=".35" />
-        <stop offset="72%" stop-color="#70835a" stop-opacity=".14" />
+        <stop offset="0%" stop-color="#1b3022" stop-opacity=".48" />
+        <stop offset="38%" stop-color="#344b31" stop-opacity=".32" />
+        <stop offset="72%" stop-color="#70835a" stop-opacity=".13" />
         <stop offset="100%" stop-color="#a9bb98" stop-opacity="0" />
       </linearGradient>
+      <linearGradient id="sp-home-water-tint" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#5b5428" stop-opacity=".48" />
+        <stop offset="28%" stop-color="#4a4b2b" stop-opacity=".34" />
+        <stop offset="58%" stop-color="#30442b" stop-opacity=".26" />
+        <stop offset="100%" stop-color="#162f23" stop-opacity=".46" />
+      </linearGradient>
       <linearGradient id="sp-home-water-mid" x1="0%" y1="0%" x2="0%" y2="100%">
-        <stop offset="0%" stop-color="#3c5536" stop-opacity=".36" />
-        <stop offset="42%" stop-color="#657b4f" stop-opacity=".25" />
-        <stop offset="78%" stop-color="#a1b28d" stop-opacity=".10" />
+        <stop offset="0%" stop-color="#314932" stop-opacity=".35" />
+        <stop offset="42%" stop-color="#657b4f" stop-opacity=".22" />
+        <stop offset="78%" stop-color="#a1b28d" stop-opacity=".09" />
         <stop offset="100%" stop-color="#d2ddc8" stop-opacity="0" />
       </linearGradient>
       <linearGradient id="sp-home-water-front" x1="0%" y1="0%" x2="0%" y2="100%">
-        <stop offset="0%" stop-color="#9aaa7d" stop-opacity=".25" />
+        <stop offset="0%" stop-color="#9aaa7d" stop-opacity=".24" />
         <stop offset="48%" stop-color="#c2d0b4" stop-opacity=".15" />
         <stop offset="100%" stop-color="#eef3e9" stop-opacity="0" />
       </linearGradient>
       <linearGradient id="sp-home-water-highlight" x1="0%" y1="0%" x2="100%" y2="0%">
-        <stop offset="0%" stop-color="#e5f0d9" stop-opacity="0" />
-        <stop offset="24%" stop-color="#e5f0d9" stop-opacity=".18" />
-        <stop offset="52%" stop-color="#f5f7e8" stop-opacity=".38" />
-        <stop offset="76%" stop-color="#d8e7c8" stop-opacity=".16" />
-        <stop offset="100%" stop-color="#e5f0d9" stop-opacity="0" />
+        <stop offset="0%" stop-color="#d9d08a" stop-opacity=".08" />
+        <stop offset="24%" stop-color="#c9dda5" stop-opacity=".25" />
+        <stop offset="52%" stop-color="#e7f1d5" stop-opacity=".54" />
+        <stop offset="76%" stop-color="#bfe7c1" stop-opacity=".36" />
+        <stop offset="100%" stop-color="#a7dfb8" stop-opacity=".16" />
       </linearGradient>
     </defs>
 
-    <!-- Slow, broad ocean-like swells sit below the sharper seven-ribbon structure. -->
+    <!-- Broad, downward-facing ocean troughs sit beneath the seven finer ribbons. -->
     <g class="sp-home-water-wave-layer sp-home-water-wave-layer--deep">
-      <path class="sp-home-water-sheet" fill="url(#sp-home-water-deep)" d="M-180 142 C10 91 165 120 350 162 C520 200 632 112 820 136 C1000 160 1105 218 1290 181 C1450 149 1580 130 1780 170 L1780 320 L-180 320 Z" />
-      <path class="sp-home-water-ridge-glow" d="M-180 142 C10 91 165 120 350 162 C520 200 632 112 820 136 C1000 160 1105 218 1290 181 C1450 149 1580 130 1780 170" />
-      <path class="sp-home-water-ridge" d="M-180 142 C10 91 165 120 350 162 C520 200 632 112 820 136 C1000 160 1105 218 1290 181 C1450 149 1580 130 1780 170" />
+      <path class="sp-home-water-sheet" fill="url(#sp-home-water-deep)" d="M-180 92 C5 124 110 205 292 214 C470 223 590 145 772 130 C954 115 1086 180 1268 207 C1450 234 1600 161 1780 122 L1780 320 L-180 320 Z" />
+      <path class="sp-home-water-sheet-tint" fill="url(#sp-home-water-tint)" d="M-180 92 C5 124 110 205 292 214 C470 223 590 145 772 130 C954 115 1086 180 1268 207 C1450 234 1600 161 1780 122 L1780 320 L-180 320 Z" />
+      <path class="sp-home-water-ridge-glow" d="M-180 92 C5 124 110 205 292 214 C470 223 590 145 772 130 C954 115 1086 180 1268 207 C1450 234 1600 161 1780 122" />
+      <path class="sp-home-water-ridge" d="M-180 92 C5 124 110 205 292 214 C470 223 590 145 772 130 C954 115 1086 180 1268 207 C1450 234 1600 161 1780 122" />
     </g>
     <g class="sp-home-water-wave-layer sp-home-water-wave-layer--mid">
-      <path class="sp-home-water-sheet" fill="url(#sp-home-water-mid)" d="M-180 197 C10 158 155 191 335 220 C510 248 640 172 820 184 C1000 195 1102 254 1280 228 C1460 202 1600 187 1780 224 L1780 320 L-180 320 Z" />
-      <path class="sp-home-water-ridge-glow" d="M-180 197 C10 158 155 191 335 220 C510 248 640 172 820 184 C1000 195 1102 254 1280 228 C1460 202 1600 187 1780 224" />
-      <path class="sp-home-water-ridge" d="M-180 197 C10 158 155 191 335 220 C510 248 640 172 820 184 C1000 195 1102 254 1280 228 C1460 202 1600 187 1780 224" />
+      <path class="sp-home-water-sheet" fill="url(#sp-home-water-mid)" d="M-180 153 C6 180 122 245 310 251 C498 257 625 196 806 181 C987 166 1113 223 1294 245 C1475 267 1620 209 1780 171 L1780 320 L-180 320 Z" />
+      <path class="sp-home-water-ridge-glow" d="M-180 153 C6 180 122 245 310 251 C498 257 625 196 806 181 C987 166 1113 223 1294 245 C1475 267 1620 209 1780 171" />
+      <path class="sp-home-water-ridge" d="M-180 153 C6 180 122 245 310 251 C498 257 625 196 806 181 C987 166 1113 223 1294 245 C1475 267 1620 209 1780 171" />
     </g>
     <g class="sp-home-water-wave-layer sp-home-water-wave-layer--front">
-      <path class="sp-home-water-sheet" fill="url(#sp-home-water-front)" d="M-180 252 C20 220 160 246 340 263 C520 280 660 236 840 239 C1030 242 1120 286 1320 272 C1510 259 1620 239 1780 264 L1780 320 L-180 320 Z" />
-      <path class="sp-home-water-ridge-glow" d="M-180 252 C20 220 160 246 340 263 C520 280 660 236 840 239 C1030 242 1120 286 1320 272 C1510 259 1620 239 1780 264" />
-      <path class="sp-home-water-ridge" d="M-180 252 C20 220 160 246 340 263 C520 280 660 236 840 239 C1030 242 1120 286 1320 272 C1510 259 1620 239 1780 264" />
+      <path class="sp-home-water-sheet" fill="url(#sp-home-water-front)" d="M-180 214 C15 236 132 283 316 289 C500 295 630 253 812 238 C994 223 1125 261 1308 280 C1491 299 1640 261 1780 226 L1780 320 L-180 320 Z" />
+      <path class="sp-home-water-ridge-glow" d="M-180 214 C15 236 132 283 316 289 C500 295 630 253 812 238 C994 223 1125 261 1308 280 C1491 299 1640 261 1780 226" />
+      <path class="sp-home-water-ridge" d="M-180 214 C15 236 132 283 316 289 C500 295 630 253 812 238 C994 223 1125 261 1308 280 C1491 299 1640 261 1780 226" />
     </g>
 
     <g class="sp-home-wave-layer sp-home-wave-layer--jade" fill="none" stroke="url(#sp-home-wave-jade)" stroke-linecap="round">
@@ -345,7 +352,7 @@
       <div class="reveal reveal--booklet">
         <div class="book-float">
           <div class="object-shadow"></div>
-          <div class="book">
+          <div class="book" role="group" tabindex="0" aria-label="Interactive creative booklet. Press Enter or Space to open or close." aria-expanded="false">
             <div class="book-inside">
               <img src="assets/WhatsApp Image 2026-07-25 at 5.52.28 AM.jpeg" alt="inside visual">
               <div class="overlay-content">
