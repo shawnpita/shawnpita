@@ -2471,29 +2471,64 @@ body#top[data-page="home"] .phone-overlay .glow-btn:focus-visible {
 
 
 
-/* HOME HERO — stable liquid-glass bubble handoff */
-html.sp-js body#top[data-page="home"] .hero:not(.hero-vfx-fallback) .floating-shape {
-  opacity: 0 !important;
-  visibility: hidden !important;
-  animation-play-state: paused !important;
+
+/* HOME HERO — preserve the photo; let only decorative bubbles overflow. */
+body#top[data-page="home"] .hero {
+  position: relative;
+  z-index: 2;
+  isolation: isolate;
+  overflow: visible !important;
 }
 
-body#top[data-page="home"] .hero.hero-vfx-active .floating-shape {
-  opacity: 0 !important;
-  visibility: hidden !important;
-  animation-play-state: paused !important;
+body#top[data-page="home"] .hero .hero-media-clip {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  isolation: isolate;
+  pointer-events: none;
+  background: transparent;
 }
 
-body#top[data-page="home"] .hero.hero-vfx-fallback .floating-shape {
-  opacity: 1;
-  visibility: visible;
+body#top[data-page="home"] .hero .hero-media-clip .hero-image {
+  /* Preserve the existing image dimensions, crop, object position and
+     parallax transform; only move its clipping boundary into this wrapper. */
+  display: block;
 }
 
-/* The VFX canvas is positioned over the hero image only. Keep all live
-   headings, description copy and actions in their original DOM layer. */
+body#top[data-page="home"] .hero .hero-media-clip .parallax-layer {
+  z-index: 1;
+}
+
+body#top[data-page="home"] .hero .hero-bubble-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 5;
+  display: block;
+  width: 100%;
+  height: calc(100% + 112px);
+  overflow: visible;
+  pointer-events: none;
+}
+
 body#top[data-page="home"] .hero .hero-content {
   position: absolute;
   z-index: 10;
+}
+
+/* No low-detail bubble flash while the transparent glass renderer starts. */
+html.sp-js body#top[data-page="home"] .hero:not(.hero-bubble-fallback) .floating-shape,
+body#top[data-page="home"] .hero.hero-bubble-canvas-ready .floating-shape {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  animation-play-state: paused !important;
+}
+
+body#top[data-page="home"] .hero.hero-bubble-fallback .floating-shape {
+  opacity: 1;
+  visibility: visible;
+  animation-play-state: running;
 }
 
 @media (prefers-reduced-motion: reduce) {

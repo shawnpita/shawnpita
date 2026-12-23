@@ -1,388 +1,269 @@
 /*
- * SHAWNPITA — hero-local liquid-glass bubbles
+ * SHAWNPITA — floating liquid-glass bubbles
  *
- * The shader is attached directly to the hero image. VFX-JS therefore tracks
- * the image's transformed box through scrolling and pointer parallax. The
- * shader clips the expanded image to the visible hero bounds.
+ * These are transparent decorative drawings only. The canvas never samples
+ * or modifies the hero image, so the underlying photo and its crop remain
+ * exactly as authored in the page styles.
  */
-const HERO = document.querySelector(".hero");
-const HERO_IMAGE = HERO?.querySelector(".hero-image");
+(() => {
+  "use strict";
 
-const BUBBLE_COUNT = 8;
-const REDUCED_MOTION = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const hero = document.querySelector(".hero");
+  if (!hero) return;
 
-if (HERO && HERO_IMAGE) {
-  if (REDUCED_MOTION) {
-    HERO.classList.add("hero-vfx-fallback");
-  } else {
-    const STARTED_AT = performance.now() / 1000;
-    let lastClickAt = STARTED_AT - 10;
-    let pointerActive = false;
-    const pointer = { x: 0, y: 0 };
-    const easedPointer = { x: 0, y: 0 };
-    const bubbles = new Float32Array(BUBBLE_COUNT * 4);
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const spill = 112; // Maximum visible bubble canvas extension below the hero.
+  const bubbles = [
+    { x: 0.575, y: 0.555, radius: 43, dx: 40, dy: 34, phase: 0.3, speed: 0.34, spill: 0 },
+    { x: 0.485, y: 0.905, radius: 32, dx: 45, dy: 28, phase: 2.2, speed: 0.27, spill: 78 },
+    { x: 0.615, y: 0.405, radius: 29, dx: 34, dy: 31, phase: 4.1, speed: 0.31, spill: 0 },
+    { x: 0.105, y: 0.765, radius: 48, dx: 28, dy: 43, phase: 1.4, speed: 0.24, spill: 0 },
+    { x: 0.675, y: 0.825, radius: 66, dx: 48, dy: 31, phase: 3.1, speed: 0.22, spill: 58 },
+    { x: 0.255, y: 0.925, radius: 35, dx: 42, dy: 28, phase: 5.2, speed: 0.29, spill: 82 },
+    { x: 0.855, y: 0.305, radius: 26, dx: 27, dy: 25, phase: 2.8, speed: 0.36, spill: 0 },
+    { x: 0.905, y: 0.685, radius: 38, dx: 33, dy: 36, phase: 0.9, speed: 0.26, spill: 0 }
+  ];
 
-    // Bubble centers are measured in the hero, not in the full-page canvas.
-    // The first six retain the existing visual arrangement; two subtle
-    // smaller accents add depth without crowding the wordmark.
-    const anchors = [
-      { x: 0.605, y: 0.585, radius: 0.025, z:  0.006 },
-      { x: 0.445, y: 0.955, radius: 0.024, z: -0.012 },
-      { x: 0.630, y: 0.430, radius: 0.021, z:  0.014 },
-      { x: 0.050, y: 0.780, radius: 0.029, z: -0.006 },
-      { x: 0.595, y: 0.880, radius: 0.055, z:  0.010 },
-      { x: 0.215, y: 0.915, radius: 0.025, z: -0.016 },
-      { x: 0.875, y: 0.300, radius: 0.019, z:  0.018 },
-      { x: 0.920, y: 0.700, radius: 0.022, z: -0.010 }
-    ];
+  const canvas = document.createElement("canvas");
+  canvas.className = "hero-bubble-canvas";
+  canvas.setAttribute("aria-hidden", "true");
+  canvas.setAttribute("role", "presentation");
 
-    const HERO_SHADER = String.raw`
-      precision highp float;
+  const heroContent = hero.querySelector(".hero-content");
+  hero.insertBefore(canvas, heroContent || null);
 
-      uniform sampler2D src;
-      uniform vec2 resolution;
-      uniform vec2 offset;
-      uniform float time;
-      uniform float clickTime;
-      uniform vec4 heroClip;
-      uniform float bubbleData[${BUBBLE_COUNT * 4}];
+  const ctx = canvas.getContext("2d", { alpha: true, desynchronized: true });
+  if (!ctx) {
+    hero.classList.add("hero-bubble-fallback");
+    canvas.remove();
+    return;
+  }
 
-      out vec4 outColor;
+  let width = 0;
+  let height = 0;
+  let dpr = 1;
+  let frameId = 0;
+  let lastFrame = 0;
+  let lastPulse = -10000;
+  let pointerTargetX = 0;
+  let pointerTargetY = 0;
+  let pointerX = 0;
+  let pointerY = 0;
+  let isVisible = true;
+  const startedAt = performance.now();
 
-      const int N_BUBBLES = ${BUBBLE_COUNT};
-      const int RAY_STEPS = 30;
-      const int DISP_STEPS = 5;
-      const float DISP = 0.019;
-      const float SCATTER = 0.012;
+  function resizeCanvas() {
+    const rect = hero.getBoundingClientRect();
+    width = Math.max(1, rect.width);
+    height = Math.max(1, hero.offsetHeight);
+    dpr = Math.min(window.devicePixelRatio || 1, 1.6);
 
-      mat2 rot(float angle) {
-        float c = cos(angle);
-        float s = sin(angle);
-        return mat2(c, -s, s, c);
-      }
+    canvas.style.width = "100%";
+    canvas.style.height = (height + spill) + "px";
+    canvas.width = Math.round(width * dpr);
+    canvas.height = Math.round((height + spill) * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    draw(performance.now(), true);
+  }
 
-      float mapBubble(vec3 point, vec3 center, float radius, float phase) {
-        vec3 q = point - center;
-        q.xz *= rot(sin(time * 0.22 + phase) * 0.028);
-        q.y += sin(q.z * 25.0 + time * 0.72 + phase) * 0.0014;
-        q.z += cos(q.x * 21.0 + time * 0.60 + phase) * 0.0012;
-        return length(q) - radius;
-      }
+  function strokeArc(x, y, radius, start, end, gradient, lineWidth) {
+    ctx.beginPath();
+    ctx.arc(x, y, radius, start, end);
+    ctx.strokeStyle = gradient;
+    ctx.lineWidth = lineWidth;
+    ctx.lineCap = "round";
+    ctx.stroke();
+  }
 
-      vec3 calcNormal(vec3 point, vec3 center, float radius, float phase) {
-        vec2 e = vec2(0.0012, 0.0);
-        return normalize(vec3(
-          mapBubble(point + e.xyy, center, radius, phase) -
-          mapBubble(point - e.xyy, center, radius, phase),
-          mapBubble(point + e.yxy, center, radius, phase) -
-          mapBubble(point - e.yxy, center, radius, phase),
-          mapBubble(point + e.yyx, center, radius, phase) -
-          mapBubble(point - e.yyx, center, radius, phase)
-        ));
-      }
+  function drawGlassBubble(bubble, x, y, radius, time, pulse) {
+    const r = radius * (1 + pulse * 0.035);
+    const alpha = 0.82 + Math.sin(time * 0.55 + bubble.phase) * 0.045;
 
-      vec2 hash22(vec2 p) {
-        vec3 p3 = fract(vec3(p.xyx) * vec3(0.1031, 0.1030, 0.0973));
-        p3 += dot(p3, p3.yzx + 33.33);
-        return fract((p3.xx + p3.yz) * p3.zy) * 2.0 - 1.0;
-      }
+    ctx.save();
+    ctx.globalAlpha = alpha;
 
-      vec3 spectrum(float x) {
-        return clamp(vec3(
-          1.5 - abs(4.0 * x - 1.0),
-          1.5 - abs(4.0 * x - 2.0),
-          1.5 - abs(4.0 * x - 3.0)
-        ), 0.0, 1.0);
-      }
+    // Very soft ambient halo, with no blur applied to the background image.
+    ctx.shadowColor = "rgba(112, 237, 174, 0.18)";
+    ctx.shadowBlur = r * 0.34;
+    ctx.beginPath();
+    ctx.arc(x, y, r * 0.985, 0, Math.PI * 2);
+    const body = ctx.createRadialGradient(
+      x - r * 0.36, y - r * 0.42, r * 0.035,
+      x + r * 0.05, y + r * 0.04, r * 1.02
+    );
+    body.addColorStop(0, "rgba(255,255,255,0.145)");
+    body.addColorStop(0.23, "rgba(211,255,232,0.070)");
+    body.addColorStop(0.56, "rgba(116,221,170,0.035)");
+    body.addColorStop(0.83, "rgba(71,157,124,0.028)");
+    body.addColorStop(1, "rgba(6,38,29,0.105)");
+    ctx.fillStyle = body;
+    ctx.fill();
 
-      vec4 sampleSource(vec2 uv) {
-        return texture(src, clamp(uv, vec2(0.001), vec2(0.999)));
-      }
+    // Fine pearlescent perimeter.
+    ctx.shadowBlur = 0;
+    const rim = ctx.createLinearGradient(x - r, y - r, x + r, y + r);
+    rim.addColorStop(0, "rgba(255,255,255,0.76)");
+    rim.addColorStop(0.18, "rgba(170,245,224,0.62)");
+    rim.addColorStop(0.38, "rgba(141,199,255,0.36)");
+    rim.addColorStop(0.58, "rgba(224,190,255,0.28)");
+    rim.addColorStop(0.78, "rgba(136,249,190,0.47)");
+    rim.addColorStop(1, "rgba(255,255,255,0.61)");
+    ctx.beginPath();
+    ctx.arc(x, y, r * 0.965, 0, Math.PI * 2);
+    ctx.strokeStyle = rim;
+    ctx.lineWidth = Math.max(1, r * 0.026);
+    ctx.stroke();
 
-      void main() {
-        vec2 uv = (gl_FragCoord.xy - offset) / resolution;
-        vec4 original = sampleSource(uv);
+    // Inner glass edge creates the spherical lens impression.
+    ctx.beginPath();
+    ctx.arc(x, y, r * 0.91, 0.08, Math.PI * 1.94);
+    ctx.strokeStyle = "rgba(234,255,244,0.22)";
+    ctx.lineWidth = Math.max(0.7, r * 0.012);
+    ctx.stroke();
 
-        // The source image is deliberately larger than the hero for its
-        // existing parallax movement. Clip the VFX output to the hero frame.
-        if (uv.x < heroClip.x || uv.y < heroClip.y ||
-            uv.x > heroClip.z || uv.y > heroClip.w) {
-          outColor = vec4(0.0);
-          return;
-        }
+    // Upper-left softbox reflection.
+    ctx.save();
+    ctx.translate(x - r * 0.29, y - r * 0.49);
+    ctx.rotate(-0.53);
+    const shine = ctx.createRadialGradient(0, 0, 0, 0, 0, r * 0.53);
+    shine.addColorStop(0, "rgba(255,255,255,0.74)");
+    shine.addColorStop(0.24, "rgba(255,255,255,0.30)");
+    shine.addColorStop(0.68, "rgba(227,255,242,0.045)");
+    shine.addColorStop(1, "rgba(255,255,255,0)");
+    ctx.beginPath();
+    ctx.ellipse(0, 0, r * 0.39, r * 0.145, 0, 0, Math.PI * 2);
+    ctx.fillStyle = shine;
+    ctx.fill();
 
-        float aspect = resolution.y / resolution.x;
-        vec2 p = (uv - 0.5) * vec2(1.0, aspect);
+    ctx.beginPath();
+    ctx.ellipse(-r * 0.04, -r * 0.015, r * 0.20, r * 0.042, 0, 0, Math.PI * 2);
+    ctx.fillStyle = "rgba(255,255,255,0.72)";
+    ctx.fill();
+    ctx.restore();
 
-        // Select only the closest bubble. This avoids evaluating all eight
-        // SDFs inside every ray-march iteration.
-        float closestDistance = 100.0;
-        vec3 activeCenter = vec3(0.0);
-        float activeRadius = 0.0;
-        float activePhase = 0.0;
+    // Subtle lower-right reflected crescent with a cool-to-green tint.
+    const lower = ctx.createLinearGradient(x + r * 0.15, y + r * 0.18, x + r, y + r);
+    lower.addColorStop(0, "rgba(124,232,203,0)");
+    lower.addColorStop(0.52, "rgba(127,220,195,0.22)");
+    lower.addColorStop(1, "rgba(222,255,241,0.60)");
+    strokeArc(x, y, r * 0.84, 0.28, 1.20, lower, Math.max(1.1, r * 0.035));
 
-        for (int i = 0; i < N_BUBBLES; i++) {
-          int j = i * 4;
-          vec3 center = vec3(bubbleData[j], bubbleData[j + 1], bubbleData[j + 2]);
-          float radius = max(bubbleData[j + 3], 0.001);
-          float distanceToBubble = length(p - center.xy);
+    // A second fine spectral arc keeps the highlights glassy rather than neon.
+    const spectral = ctx.createLinearGradient(x - r, y + r * 0.6, x + r, y - r * 0.6);
+    spectral.addColorStop(0, "rgba(126,220,255,0)");
+    spectral.addColorStop(0.34, "rgba(157,230,255,0.28)");
+    spectral.addColorStop(0.62, "rgba(227,188,255,0.24)");
+    spectral.addColorStop(1, "rgba(255,255,255,0)");
+    strokeArc(x, y, r * 0.965, 3.48, 4.82, spectral, Math.max(0.8, r * 0.016));
 
-          if (distanceToBubble < closestDistance) {
-            closestDistance = distanceToBubble;
-            activeCenter = center;
-            activeRadius = radius;
-            activePhase = float(i) * 1.47;
-          }
-        }
+    // Small caustic glint, offset so each orb catches light differently.
+    ctx.save();
+    ctx.globalCompositeOperation = "screen";
+    ctx.translate(x + r * 0.40, y - r * 0.23);
+    ctx.rotate(0.52);
+    const glint = ctx.createLinearGradient(-r * 0.15, 0, r * 0.15, 0);
+    glint.addColorStop(0, "rgba(255,255,255,0)");
+    glint.addColorStop(0.5, "rgba(255,255,255,0.38)");
+    glint.addColorStop(1, "rgba(255,255,255,0)");
+    ctx.beginPath();
+    ctx.ellipse(0, 0, r * 0.16, Math.max(1, r * 0.025), 0, 0, Math.PI * 2);
+    ctx.fillStyle = glint;
+    ctx.fill();
+    ctx.restore();
 
-        if (closestDistance > activeRadius * 1.75) {
-          outColor = original;
-          return;
-        }
+    ctx.restore();
+  }
 
-        float pulse = exp(-max(clickTime, 0.0) * 2.8);
-        activeRadius *= 1.0 + pulse * 0.025;
+  function draw(now, immediate = false) {
+    if (!width || !height) return;
+    const time = (now - startedAt) / 1000;
+    const pulse = Math.max(0, 1 - (now - lastPulse) / 680);
 
-        vec3 ro = vec3(p, -2.0);
-        vec3 rd = normalize(vec3(0.0, 0.0, 2.0));
-        float t = 0.0;
-        float entry = 0.0;
-        float thickness = 0.0;
-        bool inside = false;
-        bool completeHit = false;
-        vec3 firstNormal = vec3(0.0);
-        vec3 lastNormal = vec3(0.0);
+    ctx.clearRect(0, 0, width, height + spill);
+    pointerX += (pointerTargetX - pointerX) * 0.045;
+    pointerY += (pointerTargetY - pointerY) * 0.045;
 
-        for (int i = 0; i < RAY_STEPS; i++) {
-          if (t > 4.5) break;
+    bubbles.forEach((bubble) => {
+      const phaseTime = time * bubble.speed + bubble.phase;
+      const floatX = Math.sin(phaseTime) * bubble.dx +
+                     Math.cos(phaseTime * 0.58 + bubble.phase) * bubble.dx * 0.24;
+      const floatY = Math.sin(phaseTime * 0.83) * bubble.dy +
+                     Math.cos(phaseTime * 0.43 + bubble.phase) * bubble.dy * 0.22;
+      const lowerDrift = bubble.spill
+        ? Math.max(0, Math.sin(time * 0.16 + bubble.phase)) * bubble.spill
+        : 0;
 
-          vec3 position = ro + rd * t;
-          float distanceToSurface = mapBubble(
-            position, activeCenter, activeRadius, activePhase
-          );
-          float advance = inside ? -distanceToSurface : distanceToSurface;
+      const x = bubble.x * width + floatX + pointerX * 13;
+      const y = bubble.y * height + floatY + lowerDrift + pointerY * 10;
+      drawGlassBubble(bubble, x, y, bubble.radius, time, pulse);
+    });
 
-          if (advance < 0.0004) {
-            vec3 normal = calcNormal(
-              position, activeCenter, activeRadius, activePhase
-            );
-
-            if (!inside) {
-              firstNormal = normal;
-              entry = t;
-              inside = true;
-            } else {
-              lastNormal = normal;
-              thickness = max(t - entry, 0.001);
-              completeHit = true;
-              break;
-            }
-
-            t += 0.004;
-          } else {
-            t += max(advance, 0.0006);
-          }
-        }
-
-        if (!completeHit) {
-          outColor = original;
-          return;
-        }
-
-        float nDotR = max(dot(firstNormal, -rd), 0.0);
-        vec2 baseDisp = -(firstNormal.xy + lastNormal.xy) * 0.5 * DISP;
-        vec2 displacement = vec2(baseDisp.x, baseDisp.y / max(aspect, 0.001));
-        float scatter = pow(1.0 - nDotR, 2.0) * SCATTER;
-
-        vec3 accumulated = vec3(0.0);
-        vec3 weightSum = vec3(0.0);
-
-        for (int i = 0; i < DISP_STEPS; i++) {
-          float wavelength = float(i) / float(DISP_STEPS - 1);
-          vec2 jitter = hash22(uv * 840.0 + float(i) * 7.13 + time) * scatter;
-          vec3 weights = spectrum(wavelength);
-          accumulated += sampleSource(uv + displacement * wavelength + jitter).rgb * weights;
-          weightSum += weights;
-        }
-
-        vec3 colour = accumulated / max(weightSum, vec3(0.001));
-        float fresnel = pow(1.0 - nDotR, 4.0);
-        float rim = 1.0 - pow(nDotR, 2.4);
-
-        colour *= 1.0 + fresnel * 0.34;
-        colour *= mix(vec3(1.0), exp(-vec3(0.78, 1.08, 0.88) * thickness), rim);
-        colour += vec3(0.025, 0.085, 0.050) * fresnel;
-
-        vec3 keyLight = normalize(vec3(0.50, 0.88, -0.32));
-        float specular = pow(max(dot(reflect(-keyLight, firstNormal), -rd), 0.0), 165.0);
-        colour += specular * (5.5 + pulse * 1.2);
-
-        vec3 fillLight = normalize(vec3(-0.88, 0.38, -0.30));
-        float softSpecular = pow(max(dot(reflect(-fillLight, firstNormal), -rd), 0.0), 220.0);
-        colour += softSpecular * 1.45;
-
-        vec3 lowerLight = normalize(vec3(-0.12, -0.90, -0.18));
-        float broadSpecular = pow(max(dot(reflect(-lowerLight, firstNormal), -rd), 0.0), 34.0);
-        colour += broadSpecular * 0.20;
-
-        outColor = vec4(clamp(colour, 0.0, 1.0), original.a);
-      }
-    `;
-
-    function nowSeconds() {
-      return performance.now() / 1000;
-    }
-
-    function getHeroClip() {
-      const heroRect = HERO.getBoundingClientRect();
-      const imageRect = HERO_IMAGE.getBoundingClientRect();
-      const width = Math.max(imageRect.width, 1);
-      const height = Math.max(imageRect.height, 1);
-
-      const left = (heroRect.left - imageRect.left) / width;
-      const right = (heroRect.right - imageRect.left) / width;
-      const bottom = (imageRect.bottom - heroRect.bottom) / height;
-      const top = (imageRect.bottom - heroRect.top) / height;
-
-      return [
-        Math.max(0, Math.min(1, left)),
-        Math.max(0, Math.min(1, bottom)),
-        Math.max(0, Math.min(1, right)),
-        Math.max(0, Math.min(1, top))
-      ];
-    }
-
-    function getBubblePositions() {
-      const heroRect = HERO.getBoundingClientRect();
-      const imageRect = HERO_IMAGE.getBoundingClientRect();
-      const width = Math.max(heroRect.width, 1);
-      const height = Math.max(heroRect.height, 1);
-      const imageWidth = Math.max(imageRect.width, 1);
-      const imageHeight = Math.max(imageRect.height, 1);
-      const aspect = imageHeight / imageWidth;
-      const centerX = heroRect.left + width * 0.5;
-      const centerY = heroRect.top + height * 0.5;
-      const targetX = pointerActive ? pointer.x : centerX;
-      const targetY = pointerActive ? pointer.y : centerY;
-
-      easedPointer.x += (targetX - easedPointer.x) * 0.085;
-      easedPointer.y += (targetY - easedPointer.y) * 0.085;
-
-      const pointerX = pointerActive ? (easedPointer.x - centerX) / width : 0;
-      const pointerY = pointerActive ? (easedPointer.y - centerY) / height : 0;
-      const elapsed = nowSeconds() - STARTED_AT;
-
-      for (let i = 0; i < BUBBLE_COUNT; i++) {
-        const anchor = anchors[i];
-        const phase = i * 1.47;
-        const driftX = Math.sin(elapsed * 0.31 + phase) * 0.0045;
-        const driftY = Math.sin(elapsed * 0.27 + phase * 0.82) * 0.0065 +
-                       Math.cos(elapsed * 0.15 + phase) * 0.0025;
-        const screenX = heroRect.left + (anchor.x + driftX + pointerX * 0.018) * width;
-        const screenY = heroRect.top + (anchor.y + driftY + pointerY * 0.014) * height;
-        const imageU = (screenX - imageRect.left) / imageWidth;
-        const imageV = (imageRect.bottom - screenY) / imageHeight;
-        const j = i * 4;
-
-        bubbles[j] = imageU - 0.5;
-        bubbles[j + 1] = (imageV - 0.5) * aspect;
-        bubbles[j + 2] = anchor.z + Math.sin(elapsed * 0.22 + phase) * 0.004;
-        bubbles[j + 3] = anchor.radius * (0.985 + Math.sin(elapsed * 0.42 + phase) * 0.015);
-      }
-
-      return bubbles;
-    }
-
-    async function initHeroBubbles() {
-      if (!HERO.isConnected || !HERO_IMAGE.isConnected || HERO.dataset.vfxBubbles === "ready") return;
-
-      const originalInlineOpacity = HERO_IMAGE.style.opacity;
-      let vfx = null;
-
-      try {
-        if (HERO_IMAGE.decode) await HERO_IMAGE.decode();
-
-        const { VFX } = await import("https://esm.sh/@vfx-js/core@1.7.0");
-        const isSmallScreen = window.matchMedia("(max-width: 700px)").matches;
-        const qualityCap = isSmallScreen ? 0.58 : 0.76;
-        const pixelRatio = Math.min(window.devicePixelRatio || 1, qualityCap);
-
-        vfx = new VFX({
-          autoplay: false,
-          pixelRatio,
-          // Keep the canvas in VFX-JS's scroll-aware mode. The old false
-          // value forced a fixed viewport canvas and made scrolling visibly lag.
-          scrollPadding: 0.12,
-          zIndex: 1
-        });
-
-        await vfx.add(HERO_IMAGE, {
-          shader: HERO_SHADER,
-          wrap: "clamp",
-          uniforms: {
-            heroClip: getHeroClip,
-            clickTime: () => Math.max(0, nowSeconds() - lastClickAt),
-            bubbleData: getBubblePositions
-          }
-        });
-
-        // Render a complete hero frame before swapping away the CSS fallback.
-        vfx.render();
-        HERO.classList.remove("hero-vfx-fallback");
-        HERO.classList.add("hero-vfx-active");
-        HERO.dataset.vfxBubbles = "ready";
-        vfx.play();
-
-        HERO.addEventListener("pointermove", event => {
-          pointer.x = event.clientX;
-          pointer.y = event.clientY;
-          pointerActive = true;
-        }, { passive: true });
-
-        HERO.addEventListener("pointerleave", () => {
-          pointerActive = false;
-        }, { passive: true });
-
-        HERO.addEventListener("pointerdown", () => {
-          lastClickAt = nowSeconds();
-        }, { passive: true });
-
-        vfx.canvas?.addEventListener("webglcontextlost", () => {
-          vfx?.destroy();
-          HERO.classList.remove("hero-vfx-active");
-          HERO.classList.add("hero-vfx-fallback");
-          delete HERO.dataset.vfxBubbles;
-          HERO_IMAGE.style.opacity = originalInlineOpacity;
-        }, { once: true });
-
-        window.addEventListener("pagehide", () => {
-          vfx?.destroy();
-        }, { once: true });
-      } catch (error) {
-        vfx?.destroy();
-        HERO_IMAGE.style.opacity = originalInlineOpacity;
-        delete HERO.dataset.vfxBubbles;
-        HERO.classList.remove("hero-vfx-active");
-        HERO.classList.add("hero-vfx-fallback");
-        console.warn("[shawnpita] Liquid-glass bubbles fell back to CSS:", error);
-      }
-    }
-
-    // Start immediately after parsing rather than waiting for an idle window.
-    // The CSS fallback remains hidden until VFX has produced its first frame.
-    const start = () => {
-      requestAnimationFrame(() => {
-        initHeroBubbles().catch(error => {
-          HERO.classList.add("hero-vfx-fallback");
-          console.warn("[shawnpita] Liquid-glass initialization failed:", error);
-        });
-      });
-    };
-
-    if (document.readyState === "loading") {
-      document.addEventListener("DOMContentLoaded", start, { once: true });
-    } else {
-      start();
+    if (!immediate && !reducedMotion && !document.hidden && isVisible) {
+      frameId = window.requestAnimationFrame(draw);
     }
   }
-}
+
+  function start() {
+    if (frameId || reducedMotion || document.hidden || !isVisible) return;
+    frameId = window.requestAnimationFrame((now) => {
+      frameId = 0;
+      draw(now);
+    });
+  }
+
+  function stop() {
+    if (frameId) {
+      window.cancelAnimationFrame(frameId);
+      frameId = 0;
+    }
+  }
+
+  hero.addEventListener("pointermove", (event) => {
+    const rect = hero.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    pointerTargetX = ((event.clientX - rect.left) / rect.width - 0.5) * 2;
+    pointerTargetY = ((event.clientY - rect.top) / rect.height - 0.5) * 2;
+  }, { passive: true });
+
+  hero.addEventListener("pointerleave", () => {
+    pointerTargetX = 0;
+    pointerTargetY = 0;
+  }, { passive: true });
+
+  hero.addEventListener("pointerdown", () => {
+    lastPulse = performance.now();
+  }, { passive: true });
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) stop();
+    else start();
+  });
+
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver((entries) => {
+      isVisible = entries.some((entry) => entry.isIntersecting);
+      if (isVisible) start();
+      else stop();
+    }, { rootMargin: "140px 0px" });
+    observer.observe(hero);
+  }
+
+  if ("ResizeObserver" in window) {
+    const observer = new ResizeObserver(resizeCanvas);
+    observer.observe(hero);
+  } else {
+    window.addEventListener("resize", resizeCanvas, { passive: true });
+  }
+
+  try {
+    resizeCanvas();
+    hero.classList.remove("hero-bubble-fallback");
+    hero.classList.add("hero-bubble-canvas-ready");
+    if (!reducedMotion) start();
+  } catch (error) {
+    stop();
+    canvas.remove();
+    hero.classList.add("hero-bubble-fallback");
+    console.warn("[shawnpita] Floating glass bubbles fell back to CSS:", error);
+  }
+})();
