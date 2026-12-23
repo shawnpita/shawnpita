@@ -1249,3 +1249,52 @@ body:not(.sp-page-body) .contact-btn .icon-3{display:none}
       linear-gradient(0deg,#090d0a 0%,transparent 45%,rgba(9,13,10,.26) 100%);
   }
 }
+
+
+/* ==========================================================
+   HOME ABOUT — soft body-to-sage transition into the archive
+========================================================== */
+.sp-home-about,
+.sp-home-about.is-visible {
+  position: relative;
+  isolation: isolate;
+  color: #1b241b;
+  background:
+    radial-gradient(ellipse 92% 74% at 78% 84%,rgba(197,223,139,.48) 0%,rgba(157,183,119,.25) 37%,transparent 75%),
+    radial-gradient(ellipse 68% 60% at 8% 78%,rgba(197,223,139,.22),transparent 74%),
+    linear-gradient(
+      180deg,
+      #fff 0%,
+      #fbfcf8 19%,
+      #f0f4e9 43%,
+      #e5ecd9 66%,
+      #dcdad3 100%
+    );
+}
+.sp-home-about .sp-eyebrow {
+  color: #57743f;
+}
+.sp-home-about .sp-eyebrow > span:last-child {
+  color: rgba(43,61,37,.54);
+}
+.sp-home-about h2 {
+  color: #1d271c;
+}
+.sp-home-about h2 em {
+  color: #56763d;
+}
+.sp-home-about p:not(.sp-eyebrow) {
+  color: rgba(29,39,28,.72);
+}
+.sp-home-about-mark {
+  color: rgba(29,39,28,.54);
+}
+.sp-home-about-mark span {
+  color: #587940;
+}
+.sp-home-about .sp-text-link {
+  color: #4f7137;
+}
+.sp-archive-footer-shell {
+  background: #dcdad3;
+}

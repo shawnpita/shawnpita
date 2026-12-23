@@ -5644,3 +5644,303 @@ a.magnetic-btn.big-btn {
 @media(prefers-reduced-motion:reduce) {
   .sp-visual-card,.sp-visual-card-image > img,.sp-visual-card-link b { transition:none !important; }
 }
+
+
+/* ==========================================================
+   SP VISUAL HUB — body-matched surface + glass folder cards
+========================================================== */
+body#top[data-page="home"] {
+  background-color: #fff;
+}
+.sp-visual-hub,
+.sp-visual-hub.fade-section,
+.sp-visual-hub.fade-section.visible {
+  background-color: #fff;
+  background-image:
+    radial-gradient(ellipse 72% 55% at 76% 100%,rgba(197,223,139,.23),transparent 72%),
+    radial-gradient(ellipse 55% 38% at 8% 88%,rgba(197,223,139,.10),transparent 78%);
+  color: #182019;
+}
+.sp-visual-hub-heading h2 { color: #1c251d; }
+.sp-visual-hub-heading h2 em { color: #57783f; }
+.sp-visual-hub-heading > p { color: rgba(27,37,28,.66); }
+.sp-visual-kicker { color: #58763f; }
+
+/* Compact desktop tiles: the artwork fills the card while the details
+   sit on a raised frosted-glass folder face. */
+.sp-visual-hub-grid {
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: clamp(12px,1.7vw,20px);
+}
+.sp-visual-card {
+  position: relative;
+  display: block;
+  height: clamp(232px,24vw,292px);
+  min-height: 0;
+  border: 1px solid rgba(40,58,38,.16);
+  border-radius: 22px;
+  background: #dfe5d9;
+  box-shadow:
+    0 18px 42px rgba(31,45,29,.12),
+    0 3px 8px rgba(31,45,29,.06),
+    inset 0 1px 0 rgba(255,255,255,.8);
+  isolation: isolate;
+}
+.sp-visual-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(88,118,63,.42);
+  box-shadow:
+    0 25px 52px rgba(31,45,29,.16),
+    0 0 0 1px rgba(197,223,139,.14),
+    inset 0 1px 0 rgba(255,255,255,.9);
+}
+.sp-visual-card-image {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  border-radius: inherit;
+  overflow: hidden;
+  background: #cdd8c7;
+}
+.sp-visual-card-image::after {
+  background:
+    linear-gradient(180deg,rgba(9,15,10,.06) 0%,transparent 30%,rgba(8,13,9,.08) 52%,rgba(8,13,9,.34) 100%);
+}
+.sp-visual-card-copy {
+  position: absolute;
+  z-index: 3;
+  left: 10px;
+  right: 10px;
+  bottom: 10px;
+  min-height: 126px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 19px 17px 14px;
+  border: 1px solid rgba(255,255,255,.76);
+  border-radius: 17px;
+  color: #172018;
+  background:
+    linear-gradient(145deg,rgba(255,255,255,.80),rgba(247,250,245,.56));
+  -webkit-backdrop-filter: blur(22px) saturate(1.25);
+  backdrop-filter: blur(22px) saturate(1.25);
+  box-shadow:
+    0 12px 28px rgba(9,18,10,.16),
+    inset 0 1px 0 rgba(255,255,255,.92);
+}
+.sp-visual-card-copy::before {
+  content: "";
+  position: absolute;
+  left: 17px;
+  top: -13px;
+  width: 42%;
+  height: 18px;
+  border: 1px solid rgba(255,255,255,.74);
+  border-bottom: 0;
+  border-radius: 10px 10px 0 0;
+  background: rgba(249,251,247,.60);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  pointer-events: none;
+}
+.sp-visual-card-type {
+  color: #607b49;
+  font-size: 7px;
+  letter-spacing: .15em;
+}
+.sp-visual-card-copy h3 {
+  margin: 8px 0 5px;
+  color: #172018;
+  font-size: clamp(16px,1.55vw,20px);
+  line-height: 1.05;
+}
+.sp-visual-card-copy p {
+  max-width: 100%;
+  margin: 0 0 9px;
+  color: rgba(23,32,24,.68);
+  font-size: 9px;
+  line-height: 1.45;
+}
+.sp-visual-card-link {
+  gap: 9px;
+  margin-top: auto;
+  color: #4d6b36;
+  font-size: 7px;
+  letter-spacing: .13em;
+}
+.sp-visual-card-link b { font-size: 13px; }
+.sp-visual-image-label {
+  top: 12px;
+  left: 12px;
+  border-color: rgba(255,255,255,.48);
+  color: #fff;
+  background: rgba(11,18,12,.34);
+  box-shadow: 0 4px 16px rgba(0,0,0,.12);
+}
+.sp-visual-image-symbol {
+  top: 11px;
+  right: 11px;
+  bottom: auto;
+  width: 32px;
+  height: 32px;
+  color: #f8fbf5;
+  border-color: rgba(255,255,255,.38);
+  background: rgba(12,19,13,.30);
+}
+.sp-visual-play {
+  top: 42%;
+  left: 50%;
+  right: auto;
+  bottom: auto;
+  width: 52px;
+  height: 52px;
+  padding-left: 3px;
+  transform: translate(-50%,-50%);
+  color: #fff;
+  background: rgba(13,20,14,.48);
+  border-color: rgba(255,255,255,.64);
+  box-shadow: 0 8px 24px rgba(0,0,0,.2),0 0 26px rgba(255,255,255,.16);
+}
+.sp-visual-card--flow .sp-visual-card-image {
+  background:
+    radial-gradient(circle at 50% 42%,rgba(197,223,139,.4),transparent 48%),
+    linear-gradient(145deg,#e7eee1,#b9c8ad);
+}
+.sp-visual-card--flow .sp-visual-card-image > img {
+  width: min(42%,150px);
+  height: min(58%,160px);
+  border-radius: 22px;
+  box-shadow: 0 15px 34px rgba(34,50,31,.2),0 0 26px rgba(197,223,139,.28);
+}
+
+@media(max-width:900px) {
+  .sp-visual-hub-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+}
+@media(max-width:620px) {
+  .sp-visual-hub {
+    padding: 58px 13px 62px;
+  }
+  .sp-visual-hub-heading {
+    gap: 10px;
+    margin-bottom: 22px;
+  }
+  .sp-visual-hub-heading h2 {
+    font-size: clamp(2.15rem,9.7vw,3.4rem);
+  }
+  .sp-visual-hub-heading > p {
+    max-width: 34rem;
+    font-size: 10px;
+    line-height: 1.65;
+  }
+  .sp-visual-kicker {
+    margin-bottom: 10px;
+    font-size: 7px;
+    letter-spacing: .17em;
+  }
+  .sp-visual-hub-grid {
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 7px;
+  }
+  .sp-visual-card {
+    height: clamp(150px,46vw,188px);
+    border-radius: 15px;
+    box-shadow: 0 9px 22px rgba(31,45,29,.12),inset 0 1px 0 rgba(255,255,255,.8);
+  }
+  .sp-visual-card:hover { transform: translateY(-2px); }
+  .sp-visual-card-image { border-radius: 15px; }
+  .sp-visual-image-label {
+    top: 7px;
+    left: 6px;
+    right: 6px;
+    width: max-content;
+    max-width: calc(100% - 12px);
+    overflow: hidden;
+    padding: 5px 6px;
+    font-size: 5px;
+    letter-spacing: .06em;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  .sp-visual-image-symbol {
+    top: 6px;
+    right: 6px;
+    width: 24px;
+    height: 24px;
+    font-size: 9px;
+  }
+  .sp-visual-play {
+    top: 38%;
+    left: 50%;
+    right: auto;
+    width: 31px;
+    height: 31px;
+    padding-left: 2px;
+    font-size: 10px;
+    transform: translate(-50%,-50%);
+  }
+  .sp-visual-card-copy {
+    left: 5px;
+    right: 5px;
+    bottom: 5px;
+    min-height: 75px;
+    padding: 10px 7px 7px;
+    border-radius: 11px;
+    background: linear-gradient(145deg,rgba(255,255,255,.86),rgba(244,249,241,.66));
+    -webkit-backdrop-filter: blur(16px) saturate(1.2);
+    backdrop-filter: blur(16px) saturate(1.2);
+    box-shadow: 0 7px 16px rgba(7,15,8,.15),inset 0 1px 0 rgba(255,255,255,.94);
+  }
+  .sp-visual-card-copy::before {
+    left: 9px;
+    top: -8px;
+    width: 43%;
+    height: 12px;
+    border-radius: 7px 7px 0 0;
+  }
+  .sp-visual-card-type { display: none; }
+  .sp-visual-card-copy h3 {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    min-height: 2.1em;
+    margin: 0 0 4px;
+    color: #172018;
+    font-size: clamp(9px,2.8vw,12px);
+    line-height: 1.04;
+    letter-spacing: -.035em;
+  }
+  .sp-visual-card-copy p { display: none; }
+  .sp-visual-card-link {
+    gap: 3px;
+    font-size: clamp(5px,1.55vw,6.5px);
+    line-height: 1.25;
+    letter-spacing: .045em;
+    white-space: nowrap;
+  }
+  .sp-visual-card-link b { font-size: 10px; }
+  .sp-visual-card--flow .sp-visual-card-image > img {
+    width: 54%;
+    height: 55%;
+    border-radius: 13px;
+  }
+}
+@media(max-width:360px) {
+  .sp-visual-hub { padding-right: 10px; padding-left: 10px; }
+  .sp-visual-hub-grid { gap: 5px; }
+  .sp-visual-card { height: 154px; border-radius: 13px; }
+  .sp-visual-card-image { border-radius: 13px; }
+  .sp-visual-card-copy {
+    left: 4px;
+    right: 4px;
+    bottom: 4px;
+    min-height: 70px;
+    padding: 9px 5px 6px;
+    border-radius: 9px;
+  }
+  .sp-visual-card-copy h3 { font-size: 9px; }
+  .sp-visual-card-link { font-size: 5px; letter-spacing: .02em; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .sp-visual-card,.sp-visual-card-image > img,.sp-visual-card-link b { transition:none !important; }
+}
