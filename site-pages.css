@@ -3080,3 +3080,61 @@ body#top[data-page="home"] .hero.hero-bubble-fallback .floating-shape {
     opacity: .18; animation-play-state: paused;
   }
 }
+
+/* Final carousel polish: no icon glow; stagger bubbles across the image. */
+#carouselWrapper-MDDR .service-float-MDDR,
+#carouselWrapper-MDDR .service-float-MDDR:hover {
+  filter: none !important;
+  box-shadow: 0 4px 12px rgba(12,22,13,.14), inset 0 1px 0 rgba(255,255,255,.9) !important;
+}
+#carouselWrapper-MDDR .service-float-MDDR > i {
+  filter: none !important;
+  text-shadow: none !important;
+}
+#carouselWrapper-MDDR > main > article {
+  border-bottom-right-radius: 30px !important;
+}
+#carouselWrapper-MDDR .article-nav-section-MDDR {
+  border-bottom-right-radius: 30px !important;
+}
+@media (max-width: 900px) {
+  #carouselWrapper-MDDR > main > article,
+  #carouselWrapper-MDDR .article-nav-section-MDDR {
+    border-bottom-right-radius: 22px !important;
+  }
+  #carouselWrapper-MDDR > main > article > .article-icons-MDDR {
+    overflow: visible !important;
+  }
+  #carouselWrapper-MDDR .service-float-MDDR {
+    left: clamp(21px, var(--mobile-x), calc(100% - 21px)) !important;
+    top: clamp(21px, var(--mobile-y), calc(100% - 21px)) !important;
+  }
+  #carouselWrapper-MDDR article[data-index="0"] .service-float-MDDR:nth-child(1) { --mobile-x: 12%; --mobile-y: 26%; }
+  #carouselWrapper-MDDR article[data-index="0"] .service-float-MDDR:nth-child(2) { --mobile-x: 79%; --mobile-y: 19%; }
+  #carouselWrapper-MDDR article[data-index="0"] .service-float-MDDR:nth-child(3) { --mobile-x: 28%; --mobile-y: 73%; }
+  #carouselWrapper-MDDR article[data-index="0"] .service-float-MDDR:nth-child(4) { --mobile-x: 65%; --mobile-y: 79%; }
+  #carouselWrapper-MDDR article[data-index="0"] .service-float-MDDR:nth-child(5) { --mobile-x: 46%; --mobile-y: 28%; }
+  #carouselWrapper-MDDR article[data-index="0"] .service-float-MDDR:nth-child(6) { --mobile-x: 88%; --mobile-y: 52%; }
+  #carouselWrapper-MDDR article[data-index="1"] .service-float-MDDR:nth-child(1) { --mobile-x: 17%; --mobile-y: 68%; }
+  #carouselWrapper-MDDR article[data-index="1"] .service-float-MDDR:nth-child(2) { --mobile-x: 73%; --mobile-y: 20%; }
+  #carouselWrapper-MDDR article[data-index="1"] .service-float-MDDR:nth-child(3) { --mobile-x: 39%; --mobile-y: 26%; }
+  #carouselWrapper-MDDR article[data-index="1"] .service-float-MDDR:nth-child(4) { --mobile-x: 58%; --mobile-y: 78%; }
+  #carouselWrapper-MDDR article[data-index="1"] .service-float-MDDR:nth-child(5) { --mobile-x: 88%; --mobile-y: 55%; }
+  #carouselWrapper-MDDR article[data-index="1"] .service-float-MDDR:nth-child(6) { --mobile-x: 12%; --mobile-y: 20%; }
+  #carouselWrapper-MDDR article[data-index="2"] .service-float-MDDR:nth-child(1) { --mobile-x: 12%; --mobile-y: 24%; }
+  #carouselWrapper-MDDR article[data-index="2"] .service-float-MDDR:nth-child(2) { --mobile-x: 76%; --mobile-y: 22%; }
+  #carouselWrapper-MDDR article[data-index="2"] .service-float-MDDR:nth-child(3) { --mobile-x: 34%; --mobile-y: 70%; }
+  #carouselWrapper-MDDR article[data-index="2"] .service-float-MDDR:nth-child(4) { --mobile-x: 70%; --mobile-y: 77%; }
+  #carouselWrapper-MDDR article[data-index="2"] .service-float-MDDR:nth-child(5) { --mobile-x: 48%; --mobile-y: 29%; }
+  #carouselWrapper-MDDR article[data-index="2"] .service-float-MDDR:nth-child(6) { --mobile-x: 89%; --mobile-y: 51%; }
+  #carouselWrapper-MDDR article[data-index="3"] .service-float-MDDR:nth-child(1) { --mobile-x: 15%; --mobile-y: 28%; }
+  #carouselWrapper-MDDR article[data-index="3"] .service-float-MDDR:nth-child(2) { --mobile-x: 75%; --mobile-y: 21%; }
+  #carouselWrapper-MDDR article[data-index="3"] .service-float-MDDR:nth-child(3) { --mobile-x: 27%; --mobile-y: 75%; }
+  #carouselWrapper-MDDR article[data-index="3"] .service-float-MDDR:nth-child(4) { --mobile-x: 62%; --mobile-y: 78%; }
+  #carouselWrapper-MDDR article[data-index="3"] .service-float-MDDR:nth-child(5) { --mobile-x: 46%; --mobile-y: 30%; }
+  #carouselWrapper-MDDR article[data-index="3"] .service-float-MDDR:nth-child(6) { --mobile-x: 88%; --mobile-y: 53%; }
+}
+@media (max-width: 480px) {
+  #carouselWrapper-MDDR > main > article,
+  #carouselWrapper-MDDR .article-nav-section-MDDR { border-bottom-right-radius: 19px !important; }
+}
