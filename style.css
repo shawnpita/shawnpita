@@ -5513,3 +5513,12 @@ main>article>.article-description-section-MDDR>p {
     color: #506d36;
     font-size: 43px;
 }
+
+
+/* The hero action is a link now, but keeps the original button silhouette. */
+a.magnetic-btn.big-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+}
