@@ -815,7 +815,10 @@ document.addEventListener("DOMContentLoaded", () => {
           // one-time self-opening preview. It then rests closed for the visitor.
           if (isBooklet) {
             const book = item.querySelector(".book");
-            window.setTimeout(() => book?.startPreview?.(), 2520);
+            // Desktop: let the phone's staggered message cards finish first.
+            // Stacked layouts keep the booklet preview attached to its own reveal.
+            const bookPreviewDelay = window.matchMedia("(max-width: 900px)").matches ? 2520 : 4100;
+            window.setTimeout(() => book?.startPreview?.(), bookPreviewDelay);
           }
 
           observer.unobserve(item);
