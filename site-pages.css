@@ -1,3 +1,14 @@
+/* ==========================================================
+   SHAWNPITA PORTFOLIO — PAGE AND COMPONENT STYLES
+   Contents: shared page tokens and shell; interior-page layouts;
+   home navigation, footer and signature; creator/social sections;
+   archive/footer transitions; booklet and phone showcase;
+   hero, desktop service carousel, mobile carousel and viewport guards.
+
+   Source order is the CSS cascade order. Later feature refinements and
+   responsive rules intentionally follow their base component styles.
+========================================================== */
+
 :root{
   --sp-bg:#090b0a;
   --sp-surface:#101311;
@@ -59,7 +70,7 @@ body.sp-page-body::before{
   letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;transition:background .25s ease,transform .25s ease;
 }
 .sp-nav-cta:hover{background:rgba(197,223,139,.11);transform:translateY(-2px)}
-.sp-page-main{padding-top:94px}
+
 .sp-page-hero{
   --sp-hero-image:url("assets/lukas-zischke-v3BUn75rY8Y-unsplash.jpg");
   position:relative;min-height:min(880px,calc(100svh - 16px));display:flex;align-items:flex-end;
@@ -113,9 +124,9 @@ body.sp-page-body::before{
   font-weight:400;line-height:.91;letter-spacing:-.045em;text-wrap:balance;
 }
 .sp-section-lead{max-width:610px;color:var(--sp-muted);font-size:14px;line-height:1.9}
-.sp-discipline-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.sp-discipline-grid{display:grid;}
 .sp-discipline-card{
-  min-height:285px;padding:22px 20px 21px;border:1px solid var(--sp-line);border-radius:19px;
+  padding:22px 20px 21px;border:1px solid var(--sp-line);border-radius:19px;
   background:linear-gradient(145deg,rgba(255,255,255,.065),rgba(255,255,255,.018));
   transition:transform .3s ease,border-color .3s ease,background .3s ease;
 }
@@ -123,7 +134,7 @@ body.sp-page-body::before{
 .sp-card-index,.sp-card-tags{color:rgba(240,239,232,.46);font-size:8px;font-weight:800;letter-spacing:.16em}
 .sp-discipline-symbol{margin:35px 0 17px;color:var(--sp-accent);font-size:28px}
 .sp-discipline-card h3{margin:0 0 12px;font-size:17px;font-weight:600;line-height:1.3}
-.sp-discipline-card p{min-height:90px;margin:0 0 20px;color:var(--sp-muted);font-size:12px;line-height:1.8}
+.sp-discipline-card p{margin:0 0 20px;color:var(--sp-muted);font-size:12px;line-height:1.8}
 .sp-about-statement{
   padding:clamp(70px,10vw,130px) 24px;text-align:center;border-top:1px solid var(--sp-line);border-bottom:1px solid var(--sp-line);
   background:radial-gradient(ellipse at center,rgba(197,223,139,.08),transparent 60%),#0c0f0d;
@@ -244,10 +255,10 @@ body.sp-page-body::before{
 .sp-footer-note p em{color:var(--sp-accent)}
 .sp-footer-bottom{display:flex;justify-content:space-between;gap:15px;padding-top:17px;border-top:1px solid rgba(255,255,255,.12);color:rgba(240,239,232,.4);font-size:7px;font-weight:800;letter-spacing:.14em}
 .sp-footer-bottom a{color:var(--sp-accent);text-decoration:none;white-space:nowrap}
-.sp-site-footer--home{background:var(--sp-home-footer-bg,#dcdad3);color:var(--sp-home-footer-ink,#17171a);border-top:1px solid rgba(23,23,26,.22)}
+
 .sp-site-footer--home .sp-footer-brand p,.sp-site-footer--home .sp-footer-column a,.sp-site-footer--home .sp-footer-note p{color:rgba(23,23,26,.72)}
 .sp-site-footer--home .sp-footer-overline,.sp-site-footer--home .sp-footer-bottom{color:rgba(23,23,26,.5)}
-.sp-site-footer--home .sp-footer-bottom{border-color:rgba(23,23,26,.2)}
+
 .sp-site-footer--home .sp-footer-bottom a,.sp-site-footer--home .sp-footer-note p em{color:#506d36}
 .sp-home-about{
   display:flex;align-items:flex-end;justify-content:space-between;gap:40px;
@@ -256,12 +267,12 @@ body.sp-page-body::before{
 }
 .sp-home-about-copy{max-width:740px}
 .sp-home-about h2{margin:17px 0 15px;font-family:"Lilita One",var(--sp-sans);font-size:clamp(3rem,7vw,6.5rem);font-weight:400;line-height:.94;letter-spacing:-.045em}
-.sp-home-about h2 em{color:var(--sp-accent);font-family:var(--sp-serif);font-weight:400}
-.sp-home-about p:not(.sp-eyebrow){max-width:610px;color:var(--sp-muted);font-size:13px;line-height:1.9}
-.sp-home-about-mark{align-self:center;min-width:210px;display:flex;flex-direction:column;gap:13px;align-items:flex-end;color:rgba(240,239,232,.4);font-size:9px;font-weight:800;letter-spacing:.17em}
-.sp-home-about-mark span{color:var(--sp-accent);font-family:var(--sp-serif);font-size:70px;font-weight:400}
+.sp-home-about h2 em{font-family:var(--sp-serif);font-weight:400}
+.sp-home-about p:not(.sp-eyebrow){max-width:610px;font-size:13px;line-height:1.9}
+.sp-home-about-mark{align-self:center;min-width:210px;display:flex;flex-direction:column;gap:13px;align-items:flex-end;font-size:9px;font-weight:800;letter-spacing:.17em}
+.sp-home-about-mark span{font-family:var(--sp-serif);font-size:70px;font-weight:400}
 .sp-text-link{display:inline-flex;margin-top:23px;color:var(--sp-accent);text-decoration:none;font-size:9px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
-.sp-archive-footer-shell{--sp-home-footer-bg:#dcdad3;--sp-home-footer-ink:#17171a;background:var(--sp-home-footer-bg);color:var(--sp-home-footer-ink)}
+.sp-archive-footer-shell{--sp-home-footer-bg:#dcdad3;--sp-home-footer-ink:#17171a;color:var(--sp-home-footer-ink)}
 .sp-archive-footer-shell .sp-site-footer--home{background:var(--sp-home-footer-bg);color:var(--sp-home-footer-ink)}
 @media(prefers-color-scheme:dark){
   .sp-archive-footer-shell{--sp-home-footer-bg:#1a1a1c;--sp-home-footer-ink:#ecebe6}
@@ -288,7 +299,7 @@ body.sp-page-body::before{
   .sp-nav-links{gap:clamp(8px,2vw,13px)}
   .sp-nav-links a{font-size:8px;letter-spacing:.08em}
   .sp-nav-cta{padding:10px 10px;gap:5px;font-size:8px}
-  .sp-page-main{padding-top:74px}
+  
   .sp-page-hero{min-height:780px;min-height:calc(100svh - 8px);padding:130px 24px 45px}
   .sp-page-hero h1{font-size:clamp(3.45rem,15vw,6.2rem)}
   .sp-hero-copy{max-width:440px;font-size:13px}
@@ -318,10 +329,10 @@ body.sp-page-body::before{
   .sp-footer-bottom{flex-direction:column;gap:10px;line-height:1.7}
   .sp-home-about{align-items:flex-start;flex-direction:column;gap:20px;padding:72px 24px}
   .sp-home-about-mark{align-items:flex-start}
-  body:not(.sp-page-body) .navbar{top:8px;width:calc(100% - 18px);padding:6px 9px;gap:8px}
+  
   body:not(.sp-page-body) .logo img{width:34px;height:34px;border-radius:10px}
-  body:not(.sp-page-body) .nav-links{gap:9px;margin:0 0 0 auto}
-  body:not(.sp-page-body) .nav-links a{font-size:8px;letter-spacing:.08em}
+  
+  
   body:not(.sp-page-body) .contact-btn{display:none}
   body:not(.sp-page-body) .navbar .logo{flex:0 0 auto}
 }
@@ -400,7 +411,7 @@ body:not(.sp-page-body) .contact-btn:hover{
 body:not(.sp-page-body) .contact-btn .icon-1,
 body:not(.sp-page-body) .contact-btn .icon-2,
 body:not(.sp-page-body) .contact-btn .icon-3{display:none}
-.sp-site-footer--home .sp-footer-mark{color:var(--sp-home-footer-ink,#17171a)}
+
 @media(max-width:720px){
   body:not(.sp-page-body) .navbar{
     left:50%;
@@ -447,27 +458,16 @@ body:not(.sp-page-body) .contact-btn .icon-3{display:none}
    HOME FOOTER — a considered closing frame for the portfolio
 ========================================================== */
 .sp-site-footer--home {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
+  
+  
+  
   padding: clamp(54px,7vw,86px) max(24px,calc((100% - 1180px)/2)) 22px;
   color: #f0efe8;
-  background:
-    radial-gradient(ellipse at 88% 0%, rgba(197,223,139,.13), transparent 32%),
-    radial-gradient(ellipse at 8% 88%, rgba(143,164,110,.09), transparent 30%),
-    linear-gradient(135deg, #121a13 0%, #090d0a 58%, #131a12 100%);
+  
   border-top: 1px solid rgba(197,223,139,.24);
-  border-radius: 30px 30px 0 0;
+  
 }
-.sp-site-footer--home::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: 12px;
-  border: 1px solid rgba(240,239,232,.055);
-  border-radius: 23px 23px 0 0;
-  pointer-events: none;
-}
+
 .sp-footer-cta {
   display: flex;
   align-items: flex-end;
@@ -570,7 +570,7 @@ body:not(.sp-page-body) .contact-btn .icon-3{display:none}
 }
 .sp-site-footer--home .sp-footer-note p em { color: #c5df8b; }
 .sp-site-footer--home .sp-footer-bottom {
-  padding-top: 19px;
+  
   border-color: rgba(240,239,232,.13);
   color: rgba(240,239,232,.42);
   font-size: 7px;
@@ -617,42 +617,21 @@ body:not(.sp-page-body) .contact-btn .icon-3{display:none}
   padding-bottom: 20px;
 }
 .sp-site-footer--home .sp-footer-signature {
-  position: relative;
-  isolation: isolate;
+  
+  
   display: flex;
-  min-height: clamp(190px, 25vw, 330px);
+  
   flex-direction: column;
   justify-content: flex-end;
   gap: 15px;
-  margin: 8px 0 30px;
-  padding: 30px 0 22px;
-  overflow: hidden;
+  
+  
+  
   border-top: 1px solid rgba(240,239,232,.12);
   border-bottom: 1px solid rgba(240,239,232,.12);
 }
-.sp-site-footer--home .sp-footer-signature-image {
-  position: absolute;
-  z-index: -2;
-  top: 0;
-  right: -1%;
-  width: 67%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 44%;
-  opacity: .43;
-  filter: saturate(.72) contrast(1.08);
-  -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,.36) 18%, #000 48%);
-  mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,.36) 18%, #000 48%);
-}
-.sp-site-footer--home .sp-footer-signature-shade {
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  background:
-    linear-gradient(90deg, #0b100c 0%, rgba(11,16,12,.86) 25%, rgba(11,16,12,.26) 72%, rgba(11,16,12,.58) 100%),
-    linear-gradient(0deg, rgba(8,12,9,.72), transparent 68%);
-  pointer-events: none;
-}
+
+
 .sp-site-footer--home .sp-footer-signature-overline {
   position: relative;
   z-index: 1;
@@ -664,10 +643,10 @@ body:not(.sp-page-body) .contact-btn .icon-3{display:none}
 .sp-site-footer--home .sp-footer-signature-word {
   position: relative;
   z-index: 1;
-  width: 100%;
+  
   color: #f4f2e9;
   font: 900 clamp(3.8rem, 14.6vw, 12.4rem)/.76 "Inter Tight",sans-serif;
-  letter-spacing: -.105em;
+  
   white-space: nowrap;
   text-shadow: 0 8px 36px rgba(0,0,0,.16);
 }
@@ -678,8 +657,8 @@ body:not(.sp-page-body) .contact-btn .icon-3{display:none}
   position: relative;
   z-index: 1;
   display: flex;
-  justify-content: space-between;
-  gap: 16px;
+  
+  
   color: rgba(240,239,232,.55);
   font: 700 8px/1.5 "Inter Tight",sans-serif;
   letter-spacing: .16em;
@@ -689,25 +668,16 @@ body:not(.sp-page-body) .contact-btn .icon-3{display:none}
 }
 @media(max-width:720px) {
   .sp-site-footer--home .sp-footer-signature {
-    min-height: 176px;
-    margin: 2px 0 24px;
-    padding: 24px 0 18px;
+    
+    
+    
     gap: 13px;
   }
-  .sp-site-footer--home .sp-footer-signature-image {
-    width: 100%;
-    right: -14%;
-    opacity: .31;
-    -webkit-mask-image: linear-gradient(90deg, rgba(0,0,0,.18), #000 45%);
-    mask-image: linear-gradient(90deg, rgba(0,0,0,.18), #000 45%);
-  }
-  .sp-site-footer--home .sp-footer-signature-word {
-    font-size: clamp(3.15rem, 13.5vw, 6rem);
-    letter-spacing: -.1em;
-  }
+  
+  
   .sp-site-footer--home .sp-footer-signature-bottom {
-    flex-direction: column;
-    gap: 5px;
+    
+    
     font-size: 7px;
     letter-spacing: .13em;
   }
@@ -1094,97 +1064,13 @@ body:not(.sp-page-body) .contact-btn .icon-3{display:none}
    HOME FOOTER SIGNATURE — image fades in from both sides
    No rectangular image boundary; the footer background remains visible at the edges.
 ========================================================== */
-.sp-site-footer--home .sp-footer-signature {
-  min-height: clamp(280px,34vw,430px);
-  margin: 18px 0 34px;
-  padding: clamp(34px,5vw,62px) 0 28px;
-  border: 0;
-}
-.sp-site-footer--home .sp-footer-signature-image {
-  top: 0;
-  right: 0;
-  width: 100%;
-  height: 100%;
-  opacity: .62;
-  object-position: center 48%;
-  filter: saturate(.78) contrast(1.04);
-  -webkit-mask-image: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(0,0,0,.18) 9%,
-    rgba(0,0,0,.72) 25%,
-    #000 42%,
-    #000 58%,
-    rgba(0,0,0,.72) 75%,
-    rgba(0,0,0,.18) 91%,
-    transparent 100%
-  );
-  mask-image: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(0,0,0,.18) 9%,
-    rgba(0,0,0,.72) 25%,
-    #000 42%,
-    #000 58%,
-    rgba(0,0,0,.72) 75%,
-    rgba(0,0,0,.18) 91%,
-    transparent 100%
-  );
-}
-.sp-site-footer--home .sp-footer-signature-shade {
-  inset: -5%;
-  background:
-    linear-gradient(
-      0deg,
-      rgba(9,13,10,.68) 0%,
-      rgba(9,13,10,.12) 27%,
-      transparent 54%,
-      rgba(9,13,10,.36) 100%
-    );
-}
+
+
+
 @media(max-width:720px) {
-  .sp-site-footer--home .sp-footer-signature {
-    min-height: 235px;
-    margin: 5px 0 25px;
-    padding: 26px 0 20px;
-  }
-  .sp-site-footer--home .sp-footer-signature-image {
-    right: 0;
-    width: 100%;
-    opacity: .52;
-    -webkit-mask-image: linear-gradient(
-      90deg,
-      transparent 0%,
-      rgba(0,0,0,.16) 4%,
-      rgba(0,0,0,.76) 19%,
-      #000 36%,
-      #000 64%,
-      rgba(0,0,0,.76) 81%,
-      rgba(0,0,0,.16) 96%,
-      transparent 100%
-    );
-    mask-image: linear-gradient(
-      90deg,
-      transparent 0%,
-      rgba(0,0,0,.16) 4%,
-      rgba(0,0,0,.76) 19%,
-      #000 36%,
-      #000 64%,
-      rgba(0,0,0,.76) 81%,
-      rgba(0,0,0,.16) 96%,
-      transparent 100%
-    );
-  }
-  .sp-site-footer--home .sp-footer-signature-shade {
-    background:
-      linear-gradient(
-        0deg,
-        rgba(9,13,10,.62) 0%,
-        transparent 36%,
-        transparent 72%,
-        rgba(9,13,10,.38) 100%
-      );
-  }
+  
+  
+  
 }
 
 /* Align the first pixel of every interior-page hero with the fixed navigation. */
@@ -1204,42 +1090,23 @@ body:not(.sp-page-body) .contact-btn .icon-3{display:none}
 /* ==========================================================
    FULL-BLEED FOOTER SIGNATURE — flower photograph
 ========================================================== */
-.sp-site-footer--home .sp-footer-signature {
-  width:100vw;
-  max-width:100vw;
-  margin:18px 0 34px calc(50% - 50vw);
-  padding-left:max(24px,calc((100vw - 1180px)/2));
-  padding-right:max(24px,calc((100vw - 1180px)/2));
-  min-height:clamp(280px,34vw,430px);
-  border:0;
-}
+
 .sp-site-footer--home .sp-footer-signature-image {
   inset:0;
-  width:100%;
-  height:100%;
-  opacity:.68;
-  object-fit:cover;
-  object-position:center 48%;
-  filter:saturate(.82) contrast(1.02);
-  -webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.04) 5%,rgba(0,0,0,.20) 16%,rgba(0,0,0,.58) 31%,#000 43%,#000 57%,rgba(0,0,0,.58) 69%,rgba(0,0,0,.20) 84%,rgba(0,0,0,.04) 95%,transparent 100%);
-  mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.04) 5%,rgba(0,0,0,.20) 16%,rgba(0,0,0,.58) 31%,#000 43%,#000 57%,rgba(0,0,0,.58) 69%,rgba(0,0,0,.20) 84%,rgba(0,0,0,.04) 95%,transparent 100%);
+  
+  
+  
+  
+  
+  
+  
+  
 }
-.sp-site-footer--home .sp-footer-signature-shade {
-  inset:-3% 0;
-  background:
-    linear-gradient(90deg,#090d0a 0%,rgba(9,13,10,.72) 13%,transparent 42%,transparent 58%,rgba(9,13,10,.72) 87%,#090d0a 100%),
-    linear-gradient(0deg,#090d0a 0%,rgba(9,13,10,.22) 23%,transparent 56%,rgba(9,13,10,.30) 100%);
-}
+
 @media(max-width:720px) {
-  .sp-site-footer--home .sp-footer-signature {
-    width:100vw;
-    max-width:100vw;
-    margin:5px 0 25px calc(50% - 50vw);
-    min-height:235px;
-    padding:26px 22px 20px;
-  }
+  
   .sp-site-footer--home .sp-footer-signature-image {
-    right:0; width:100%; opacity:.56;
+      
     -webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.10) 7%,rgba(0,0,0,.68) 27%,#000 46%,#000 54%,rgba(0,0,0,.68) 73%,rgba(0,0,0,.10) 93%,transparent 100%);
     mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.10) 7%,rgba(0,0,0,.68) 27%,#000 46%,#000 54%,rgba(0,0,0,.68) 73%,rgba(0,0,0,.10) 93%,transparent 100%);
   }
@@ -1295,9 +1162,7 @@ body:not(.sp-page-body) .contact-btn .icon-3{display:none}
 .sp-home-about .sp-text-link {
   color: #4f7137;
 }
-.sp-archive-footer-shell {
-  background: #dcdad3;
-}
+
 
 
 /* ==========================================================
@@ -1308,9 +1173,9 @@ body:not(.sp-page-body) .contact-btn .icon-3{display:none}
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  border: 0 !important;
-  border-radius: 0;
-  background: #090d0a;
+  
+  
+  
 }
 .sp-site-footer--home::before {
   content: "";
@@ -1376,17 +1241,12 @@ body:not(.sp-page-body) .contact-btn .icon-3{display:none}
       rgba(9,13,10,.40) 100%
     );
 }
-.sp-site-footer--home .sp-footer-signature {
-  border: 0 !important;
-  background: transparent;
-}
+
 .sp-site-footer--home .sp-footer-signature-image,
 .sp-site-footer--home .sp-footer-signature-shade {
   display: none !important;
 }
-.sp-site-footer--home .sp-footer-bottom {
-  border-top: 0 !important;
-}
+
 @media(max-width:720px) {
   .sp-site-footer--home::before {
     opacity: .38;
@@ -1429,7 +1289,7 @@ body:not(.sp-page-body) .contact-btn .icon-3{display:none}
   isolation: isolate;
   overflow: visible;
   min-height: clamp(280px,34vw,430px);
-  margin: 18px 0 0;
+  
   padding: clamp(34px,5vw,62px) 0 28px;
   border: 0 !important;
   background: transparent;
@@ -1438,14 +1298,14 @@ body:not(.sp-page-body) .contact-btn .icon-3{display:none}
   display: block !important;
   position: absolute;
   z-index: -2;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: auto;
-  width: 100%;
-  height: calc(100% + 96px);
-  object-fit: cover;
-  object-position: center 48%;
+  
+  
+  
+  
+  
+  
+  
+  
   opacity: .62;
   filter: saturate(.78) contrast(1.04);
   -webkit-mask-image: linear-gradient(
@@ -1479,7 +1339,7 @@ body:not(.sp-page-body) .contact-btn .icon-3{display:none}
   display: block !important;
   position: absolute;
   z-index: -1;
-  inset: 0 0 -96px;
+  
   background:
     linear-gradient(
       90deg,
@@ -1515,15 +1375,7 @@ body:not(.sp-page-body) .contact-btn .icon-3{display:none}
 }
 
 /* A short, intentional bridge from the cassette to the restored footer colour. */
-.sp-archive-footer-shell {
-  background: linear-gradient(
-    180deg,
-    #20261f 0%,
-    #171e17 36%,
-    #121a13 68%,
-    #090d0a 100%
-  ) !important;
-}
+
 .sp-archive-footer-shell > #cassette-archive {
   margin-bottom: 16px;
 }
@@ -1534,17 +1386,15 @@ body:not(.sp-page-body) .contact-btn .icon-3{display:none}
 @media(max-width:720px) {
   .sp-site-footer--home .sp-footer-signature {
     min-height: 235px;
-    margin: 8px 0 0;
-    padding: 26px 0 20px;
+    
+    
   }
   .sp-site-footer--home .sp-footer-signature-image {
-    height: calc(100% + 82px);
+    
     opacity: .52;
-    object-position: 53% center;
+    
   }
-  .sp-site-footer--home .sp-footer-signature-shade {
-    inset: 0 0 -82px;
-  }
+  
   .sp-site-footer--home .sp-footer-bottom {
     padding-top: 13px;
   }
@@ -1596,9 +1446,9 @@ body:not(.sp-page-body) .contact-btn .icon-3{display:none}
   left: 0;
   right: 0;
   width: 100%;
-  height: auto;
+  
   top: 0;
-  bottom: -72px;
+  
   object-fit: cover;
   object-position: center 48%;
 }
@@ -1628,7 +1478,7 @@ body:not(.sp-page-body) .contact-btn .icon-3{display:none}
 .ca-archive-widget::after {
   content: "";
   position: absolute;
-  z-index: 6;
+  
   left: 0;
   right: 0;
   bottom: 0;
@@ -1671,7 +1521,7 @@ body:not(.sp-page-body) .contact-btn .icon-3{display:none}
     left: 0;
     right: 0;
     width: 100%;
-    bottom: -88px;
+    
     object-position: 53% center;
   }
   .sp-site-footer--home .sp-footer-signature-shade {
@@ -2215,23 +2065,12 @@ body#top[data-page="home"] .book:not(.book-is-open):not(.book-auto-open):hover .
 ========================================================== */
 body#top[data-page="home"] .book .glow-btn,
 body#top[data-page="home"] .phone-overlay .glow-btn {
-  color: #fff;
-  background: linear-gradient(135deg, rgba(153, 38, 46, .96), rgba(94, 19, 29, .94));
+  
+  
   border-color: rgba(255, 225, 222, .58);
-  box-shadow:
-    0 0 16px rgba(164, 44, 48, .34),
-    0 8px 22px rgba(35, 4, 10, .34),
-    inset 0 1px 0 rgba(255, 255, 255, .2);
+  
 }
-body#top[data-page="home"] .book .glow-btn:hover,
-body#top[data-page="home"] .phone-overlay .glow-btn:hover {
-  background: linear-gradient(135deg, rgba(188, 47, 55, .98), rgba(119, 24, 35, .96));
-  border-color: rgba(255, 235, 231, .86);
-  box-shadow:
-    0 0 24px rgba(191, 49, 57, .46),
-    0 12px 28px rgba(35, 4, 10, .4),
-    inset 0 1px 0 rgba(255, 255, 255, .25);
-}
+
 
 /* Restrained backdrop blur stays only behind the bottom copy area. */
 body#top[data-page="home"] .book-inside .overlay-content,
@@ -2310,7 +2149,7 @@ body#top[data-page="home"] .phone-overlay .glow-btn {
     0 0 18px rgba(255, 35, 76, .48),
     0 8px 22px rgba(115, 5, 30, .34),
     inset 0 1px 0 rgba(255, 255, 255, .44);
-  text-shadow: 0 1px 3px rgba(76, 0, 16, .48);
+  
   transition: background .3s ease, box-shadow .3s ease, border-color .3s ease, transform .3s ease;
 }
 body#top[data-page="home"] .book .glow-btn:hover,
@@ -2580,13 +2419,11 @@ body#top[data-page="home"] .hero.hero-bubble-fallback .floating-shape {
     min-height: 450px;
     overflow: visible;
     isolation: isolate;
-    border: 0 !important;
+    
     outline: 0 !important;
     border-radius: 30px;
-    background: rgba(27, 39, 28, .12);
-    box-shadow:
-      0 26px 72px rgba(11, 20, 12, .16),
-      0 1px 0 rgba(255,255,255,.28) inset;
+    
+    
     transition:
       transform 650ms cubic-bezier(.22,1,.36,1),
       box-shadow 420ms ease;
@@ -2622,14 +2459,10 @@ body#top[data-page="home"] .hero.hero-bubble-fallback .floating-shape {
     overflow: hidden;
     border: 0 !important;
     border-radius: 0 30px 0 0;
-    background:
-      radial-gradient(ellipse at 88% 8%, rgba(255,255,255,.48), transparent 46%),
-      linear-gradient(138deg, rgba(233,239,224,.88), rgba(207,222,199,.70) 58%, rgba(222,231,214,.78));
-    -webkit-backdrop-filter: blur(26px) saturate(155%);
-    backdrop-filter: blur(26px) saturate(155%);
-    box-shadow:
-      inset 0 1px 0 rgba(255,255,255,.55),
-      inset 1px 0 0 rgba(255,255,255,.22);
+    
+    
+    
+    
   }
 
   #carouselWrapper-MDDR .article-description-section-MDDR::before {
@@ -2637,10 +2470,8 @@ body#top[data-page="home"] .hero.hero-bubble-fallback .floating-shape {
     position: absolute;
     inset: 0;
     pointer-events: none;
-    background:
-      linear-gradient(118deg, rgba(255,255,255,.20), transparent 38%),
-      radial-gradient(ellipse at 92% 100%, rgba(83,128,82,.12), transparent 55%);
-    opacity: .9;
+    
+    
   }
 
   #carouselWrapper-MDDR .article-description-section-MDDR > * {
@@ -2674,18 +2505,13 @@ body#top[data-page="home"] .hero.hero-bubble-fallback .floating-shape {
   }
 
   #carouselWrapper-MDDR .article-nav-section-MDDR .article-nav-button-MDDR {
-    color: rgba(239,245,232,.86);
+    
     transition: color .22s ease, background .22s ease, transform .22s ease;
   }
 
-  #carouselWrapper-MDDR .article-nav-section-MDDR .article-nav-button-MDDR:hover {
-    color: #fff;
-    background: rgba(255,255,255,.09);
-  }
+  
 
-  #carouselWrapper-MDDR .article-nav-section-MDDR .article-nav-button-MDDR + .article-nav-button-MDDR {
-    border-left: 1px solid rgba(255,255,255,.10);
-  }
+  
 
   /* The detached icon layer extends beyond the card and is not clipped by
      the slideshow viewport. Icons remain inside the browser's screen edges. */
@@ -2887,7 +2713,7 @@ body#top[data-page="home"] .hero.hero-bubble-fallback .floating-shape {
     position: absolute;
     z-index: 24;
     inset: 0;
-    display: block;
+    
     width: 100%;
     height: 100%;
     overflow: visible;
@@ -2899,13 +2725,10 @@ body#top[data-page="home"] .hero.hero-bubble-fallback .floating-shape {
     stroke: var(--service-glow);
     stroke-linecap: round;
   }
-  #carouselWrapper-MDDR .service-corner-track-MDDR {
-    stroke-width: 1.6;
-    opacity: .16;
-  }
+  
   #carouselWrapper-MDDR .service-corner-beam-MDDR {
-    stroke-width: 2.6;
-    stroke-dasharray: 20 80;
+    
+    
     stroke-dashoffset: 100;
     opacity: .98;
     filter: drop-shadow(0 0 4px var(--service-glow)) drop-shadow(0 0 2px rgba(255,255,255,.78));
@@ -2928,81 +2751,60 @@ body#top[data-page="home"] .hero.hero-bubble-fallback .floating-shape {
    separation before the following homepage section.
 ========================================================== */
 @media (max-width: 900px) {
-  #carouselWrapper-MDDR {
-    margin-bottom: clamp(124px, 32vw, 156px) !important;
-  }
+  
 
-  #carouselWrapper-MDDR > main {
-    overflow: visible !important;
-  }
+  
 
-  #carouselWrapper-MDDR > main > article {
-    overflow: visible !important;
-  }
+  
 
   #carouselWrapper-MDDR > main > article > .article-icons-MDDR {
-    position: absolute !important;
-    z-index: 22 !important;
-    top: 12px !important;
-    left: 50% !important;
-    right: auto !important;
-    bottom: auto !important;
-    display: grid !important;
+    
+    
+    
+    
+    
+    
+    
     grid-template-columns: repeat(6, minmax(0, 1fr));
     align-items: center;
     justify-items: center;
     gap: 6px;
-    width: min(360px, calc(100% - 28px));
-    height: 42px;
+    
+    
     padding: 0;
-    overflow: visible !important;
+    
     visibility: visible !important;
     opacity: 1 !important;
-    transform: translateX(-50%) !important;
-    pointer-events: none;
+    
+    
     container-type: normal;
   }
 
   #carouselWrapper-MDDR .service-float-MDDR {
-    position: relative !important;
+    
     inset: auto !important;
-    display: grid !important;
-    place-items: center;
-    width: clamp(30px, 8.2vw, 36px) !important;
-    height: clamp(30px, 8.2vw, 36px) !important;
+    
+    
+    
+    
     margin: 0;
-    border: 1px solid rgba(255,255,255,.96);
-    border-radius: 50%;
-    background:
-      radial-gradient(circle at 29% 22%, rgba(255,255,255,1) 0 13%, transparent 40%),
-      linear-gradient(145deg, rgba(255,255,255,.98), rgba(233,241,231,.94));
-    box-shadow:
-      0 5px 14px rgba(13,22,15,.16),
-      0 0 9px rgba(255,255,255,.28),
-      inset 0 1px 0 rgba(255,255,255,1);
-    -webkit-backdrop-filter: blur(9px) saturate(140%);
-    backdrop-filter: blur(9px) saturate(140%);
-    opacity: 1 !important;
-    visibility: visible !important;
+    
+    
+    
+    
+    
+    
+    
+    
     transform: none !important;
-    animation: serviceIconBob 4.6s ease-in-out infinite !important;
-    animation-delay: calc(var(--float-index) * -340ms) !important;
+    
+    
     transition: box-shadow .25s ease;
   }
 
-  #carouselWrapper-MDDR .service-float-MDDR > i {
-    display: block;
-    font-size: clamp(16px, 4.1vw, 19px) !important;
-    line-height: 1;
-    opacity: 1 !important;
-    visibility: visible !important;
-    filter: drop-shadow(0 0 3px currentColor);
-    text-shadow: 0 0 2px currentColor;
-  }
+  
 
-  #carouselWrapper-MDDR .service-corner-trace-MDDR {
-    display: none;
-  }
+  
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -3017,21 +2819,12 @@ body#top[data-page="home"] .hero.hero-bubble-fallback .floating-shape {
 }
 
 /* Service carousel: clean icon bubbles and a precisely traced card corner. */
-#carouselWrapper-MDDR .service-float-MDDR,
-#carouselWrapper-MDDR .service-float-MDDR:hover {
-  box-shadow: 0 5px 14px rgba(12,22,13,.13), inset 0 1px 0 rgba(255,255,255,.9) !important;
-  filter: none !important;
-}
-#carouselWrapper-MDDR .service-float-MDDR > i {
-  filter: none !important;
-  text-shadow: none !important;
-}
+
+
 #carouselWrapper-MDDR > main > article {
   border-radius: 30px !important;
 }
-#carouselWrapper-MDDR .article-nav-section-MDDR {
-  border-bottom-right-radius: 30px !important;
-}
+
 #carouselWrapper-MDDR .service-corner-trace-MDDR {
   display: block !important;
   overflow: visible;
@@ -3099,9 +2892,7 @@ body#top[data-page="home"] .hero.hero-bubble-fallback .floating-shape {
   #carouselWrapper-MDDR .article-nav-section-MDDR {
     border-bottom-right-radius: 22px !important;
   }
-  #carouselWrapper-MDDR > main > article > .article-icons-MDDR {
-    overflow: visible !important;
-  }
+  
   #carouselWrapper-MDDR .service-float-MDDR {
     left: clamp(21px, var(--mobile-x), calc(100% - 21px)) !important;
     top: clamp(21px, var(--mobile-y), calc(100% - 21px)) !important;
@@ -3138,33 +2929,26 @@ body#top[data-page="home"] .hero.hero-bubble-fallback .floating-shape {
 
 /* Mobile: distribute service icons around the entire card, not over its photo. */
 @media (max-width: 900px) {
-  #carouselWrapper-MDDR > main > article > .article-icons-MDDR {
-    inset: 0 !important;
-    width: 100% !important;
-    height: 100% !important;
-    transform: none !important;
-    overflow: visible !important;
-    pointer-events: none;
-  }
+  
   #carouselWrapper-MDDR > main > article .service-float-MDDR {
     --edge: clamp(12px, 3.5vw, 28px);
-    width: 32px !important;
-    height: 32px !important;
-    left: auto !important;
-    right: auto !important;
-    top: auto !important;
-    bottom: auto !important;
-    transform: none !important;
-    animation: none !important;
-    -webkit-backdrop-filter: none !important;
-    backdrop-filter: none !important;
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
   }
-  #carouselWrapper-MDDR > main > article .service-float-MDDR:nth-child(1) { left: var(--edge) !important; top: -17px !important; }
-  #carouselWrapper-MDDR > main > article .service-float-MDDR:nth-child(2) { right: var(--edge) !important; top: -17px !important; }
-  #carouselWrapper-MDDR > main > article .service-float-MDDR:nth-child(3) { left: -16px !important; top: 38% !important; }
-  #carouselWrapper-MDDR > main > article .service-float-MDDR:nth-child(4) { right: -16px !important; top: 48% !important; }
-  #carouselWrapper-MDDR > main > article .service-float-MDDR:nth-child(5) { left: 18% !important; bottom: -17px !important; }
-  #carouselWrapper-MDDR > main > article .service-float-MDDR:nth-child(6) { right: 18% !important; bottom: -17px !important; }
+  
+  
+  
+  
+  #carouselWrapper-MDDR > main > article .service-float-MDDR:nth-child(5) {  bottom: -17px !important; }
+  #carouselWrapper-MDDR > main > article .service-float-MDDR:nth-child(6) {  bottom: -17px !important; }
   #carouselWrapper-MDDR { margin-bottom: clamp(110px, 28vw, 150px) !important; }
 }
 /* Keep the mockup action labels sharp: glass belongs behind, not on, the text. */
@@ -3355,26 +3139,26 @@ body#top[data-page="home"] .phone-overlay .glow-btn::after {
   /* Six small badges form a tidy perimeter around the content rows;
      none are placed over the photo or outside the viewport clipping box. */
   #carouselWrapper-MDDR > main > article > .article-icons-MDDR {
-    position: absolute !important;
-    inset: 0 !important;
+    
+    
     top: 0 !important;
     right: 0 !important;
     bottom: 0 !important;
     left: 0 !important;
-    width: 100% !important;
-    height: 100% !important;
-    display: block !important;
-    transform: none !important;
-    overflow: visible !important;
-    z-index: 24 !important;
-    pointer-events: none !important;
+    
+    
+    
+    
+    
+    
+    
   }
 
   #carouselWrapper-MDDR > main > article .service-float-MDDR {
-    position: absolute !important;
+    
     inset: auto !important;
-    width: 27px !important;
-    height: 27px !important;
+    
+    
     margin: 0 !important;
     display: grid !important;
     place-items: center !important;
@@ -3385,13 +3169,13 @@ body#top[data-page="home"] .phone-overlay .glow-btn::after {
     -webkit-backdrop-filter: none !important;
     backdrop-filter: none !important;
     filter: none !important;
-    animation: none !important;
+    
     opacity: 1 !important;
     visibility: visible !important;
   }
   #carouselWrapper-MDDR > main > article .service-float-MDDR > i {
     display: block !important;
-    font-size: 15px !important;
+    
     line-height: 1 !important;
     filter: none !important;
     text-shadow: none !important;
@@ -3478,17 +3262,7 @@ body#top[data-page="home"] .phone-overlay .glow-btn::after {
 /* Mobile-only icon treatment. The card geometry and all four content
    sections above remain exactly as in the previous mobile layout. */
 @media (max-width: 900px) {
-  #carouselWrapper-MDDR > main > article > .article-icons-MDDR {
-    position: absolute !important;
-    inset: -1.5% 0 !important;
-    width: 100% !important;
-    height: auto !important;
-    display: block !important;
-    overflow: visible !important;
-    transform: none !important;
-    z-index: 24 !important;
-    pointer-events: none !important;
-  }
+  
 
   #carouselWrapper-MDDR .service-float-MDDR {
     position: absolute !important;
