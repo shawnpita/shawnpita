@@ -201,7 +201,51 @@
         <stop offset="66%" stop-color="#85976b" stop-opacity=".36" />
         <stop offset="100%" stop-color="#dce5d5" stop-opacity="0" />
       </linearGradient>
+
+      <!-- Broad, translucent water sheets give the fine ribbons a more
+           natural ocean swell instead of making the transition only line-based. -->
+      <linearGradient id="sp-home-water-deep" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#1b3022" stop-opacity=".52" />
+        <stop offset="38%" stop-color="#344b31" stop-opacity=".35" />
+        <stop offset="72%" stop-color="#70835a" stop-opacity=".14" />
+        <stop offset="100%" stop-color="#a9bb98" stop-opacity="0" />
+      </linearGradient>
+      <linearGradient id="sp-home-water-mid" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#3c5536" stop-opacity=".36" />
+        <stop offset="42%" stop-color="#657b4f" stop-opacity=".25" />
+        <stop offset="78%" stop-color="#a1b28d" stop-opacity=".10" />
+        <stop offset="100%" stop-color="#d2ddc8" stop-opacity="0" />
+      </linearGradient>
+      <linearGradient id="sp-home-water-front" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#9aaa7d" stop-opacity=".25" />
+        <stop offset="48%" stop-color="#c2d0b4" stop-opacity=".15" />
+        <stop offset="100%" stop-color="#eef3e9" stop-opacity="0" />
+      </linearGradient>
+      <linearGradient id="sp-home-water-highlight" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#e5f0d9" stop-opacity="0" />
+        <stop offset="24%" stop-color="#e5f0d9" stop-opacity=".18" />
+        <stop offset="52%" stop-color="#f5f7e8" stop-opacity=".38" />
+        <stop offset="76%" stop-color="#d8e7c8" stop-opacity=".16" />
+        <stop offset="100%" stop-color="#e5f0d9" stop-opacity="0" />
+      </linearGradient>
     </defs>
+
+    <!-- Slow, broad ocean-like swells sit below the sharper seven-ribbon structure. -->
+    <g class="sp-home-water-wave-layer sp-home-water-wave-layer--deep">
+      <path class="sp-home-water-sheet" fill="url(#sp-home-water-deep)" d="M-180 142 C10 91 165 120 350 162 C520 200 632 112 820 136 C1000 160 1105 218 1290 181 C1450 149 1580 130 1780 170 L1780 320 L-180 320 Z" />
+      <path class="sp-home-water-ridge-glow" d="M-180 142 C10 91 165 120 350 162 C520 200 632 112 820 136 C1000 160 1105 218 1290 181 C1450 149 1580 130 1780 170" />
+      <path class="sp-home-water-ridge" d="M-180 142 C10 91 165 120 350 162 C520 200 632 112 820 136 C1000 160 1105 218 1290 181 C1450 149 1580 130 1780 170" />
+    </g>
+    <g class="sp-home-water-wave-layer sp-home-water-wave-layer--mid">
+      <path class="sp-home-water-sheet" fill="url(#sp-home-water-mid)" d="M-180 197 C10 158 155 191 335 220 C510 248 640 172 820 184 C1000 195 1102 254 1280 228 C1460 202 1600 187 1780 224 L1780 320 L-180 320 Z" />
+      <path class="sp-home-water-ridge-glow" d="M-180 197 C10 158 155 191 335 220 C510 248 640 172 820 184 C1000 195 1102 254 1280 228 C1460 202 1600 187 1780 224" />
+      <path class="sp-home-water-ridge" d="M-180 197 C10 158 155 191 335 220 C510 248 640 172 820 184 C1000 195 1102 254 1280 228 C1460 202 1600 187 1780 224" />
+    </g>
+    <g class="sp-home-water-wave-layer sp-home-water-wave-layer--front">
+      <path class="sp-home-water-sheet" fill="url(#sp-home-water-front)" d="M-180 252 C20 220 160 246 340 263 C520 280 660 236 840 239 C1030 242 1120 286 1320 272 C1510 259 1620 239 1780 264 L1780 320 L-180 320 Z" />
+      <path class="sp-home-water-ridge-glow" d="M-180 252 C20 220 160 246 340 263 C520 280 660 236 840 239 C1030 242 1120 286 1320 272 C1510 259 1620 239 1780 264" />
+      <path class="sp-home-water-ridge" d="M-180 252 C20 220 160 246 340 263 C520 280 660 236 840 239 C1030 242 1120 286 1320 272 C1510 259 1620 239 1780 264" />
+    </g>
 
     <g class="sp-home-wave-layer sp-home-wave-layer--jade" fill="none" stroke="url(#sp-home-wave-jade)" stroke-linecap="round">
       <path class="sp-home-wave-glow" d="M-180 122 C30 20 170 38 350 112 S650 208 830 116 S1130 30 1310 104 S1540 200 1780 88" />
@@ -246,7 +290,7 @@
 
         <!-- TOP -->
         <section class="label-top">
-            <div class="label-top-text">PARENTAL</div>
+            <div class="label-top-text">DEVELOPER</div>
         </section>
 
         <!-- MIDDLE – marquee now works! -->

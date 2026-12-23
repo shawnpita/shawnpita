@@ -2065,3 +2065,258 @@ body#top[data-page="home"] .parental-label {
     animation: none !important;
   }
 }
+
+
+/* ==========================================================
+   HOME HERO WATER SWELLS + REFINED MOCKUP TYPE
+   The broad water shapes move independently beneath the
+   original seven thin ribbons for a deeper, more liquid read.
+========================================================== */
+body#top[data-page="home"] .hero {
+  background: linear-gradient(
+    180deg,
+    #101710 0%,
+    rgba(16, 23, 16, .96) 72%,
+    rgba(16, 23, 16, 0) 100%
+  );
+}
+body#top[data-page="home"] .hero .hero-image {
+  -webkit-mask-image: linear-gradient(
+    180deg,
+    #000 0%,
+    #000 77%,
+    rgba(0, 0, 0, .78) 88%,
+    rgba(0, 0, 0, .24) 97%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    180deg,
+    #000 0%,
+    #000 77%,
+    rgba(0, 0, 0, .78) 88%,
+    rgba(0, 0, 0, .24) 97%,
+    transparent 100%
+  );
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+body#top[data-page="home"] .sp-home-water-wave-layer {
+  transform-box: fill-box;
+  transform-origin: center;
+  will-change: transform;
+}
+body#top[data-page="home"] .sp-home-water-wave-layer--deep {
+  animation: sp-home-water-drift-a 25s ease-in-out infinite alternate;
+}
+body#top[data-page="home"] .sp-home-water-wave-layer--mid {
+  animation: sp-home-water-drift-b 31s ease-in-out infinite alternate-reverse;
+}
+body#top[data-page="home"] .sp-home-water-wave-layer--front {
+  animation: sp-home-water-drift-c 38s ease-in-out infinite alternate;
+}
+body#top[data-page="home"] .sp-home-water-ridge-glow {
+  fill: none;
+  stroke: url(#sp-home-water-highlight);
+  stroke-width: 11;
+  stroke-linecap: round;
+  opacity: .18;
+  filter: blur(5px);
+}
+body#top[data-page="home"] .sp-home-water-ridge {
+  fill: none;
+  stroke: url(#sp-home-water-highlight);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  opacity: .42;
+  filter: drop-shadow(0 1px 5px rgba(225, 239, 205, .16));
+}
+@keyframes sp-home-water-drift-a {
+  from { transform: translate3d(-1.5%, 2px, 0); }
+  to { transform: translate3d(1.5%, -2px, 0); }
+}
+@keyframes sp-home-water-drift-b {
+  from { transform: translate3d(1.8%, -1px, 0); }
+  to { transform: translate3d(-1.8%, 2px, 0); }
+}
+@keyframes sp-home-water-drift-c {
+  from { transform: translate3d(-1.2%, -1px, 0); }
+  to { transform: translate3d(1.2%, 1px, 0); }
+}
+
+/* Keep the replacement word in the same bold, widely tracked label style,
+   but tighten its spacing so all nine letters sit comfortably in the frame. */
+body#top[data-page="home"] .parental-label .label-top-text {
+  font-family: "Inter Tight", "Arial Narrow", sans-serif;
+  font-size: clamp(35px, 3.15vw, 44px);
+  font-weight: 700;
+  letter-spacing: .18em;
+  line-height: 1;
+  transform: translateX(.09em);
+}
+
+/* Editorial headings pair with compact, highly legible supporting copy. */
+body#top[data-page="home"] .book .book-cover h1,
+body#top[data-page="home"] .book .overlay-content h1,
+body#top[data-page="home"] .book .overlay-content h2,
+body#top[data-page="home"] .phone-overlay h2 {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-weight: 400;
+  line-height: 1.04;
+  letter-spacing: -.018em;
+  text-wrap: balance;
+}
+body#top[data-page="home"] .book .overlay-content h1,
+body#top[data-page="home"] .book .overlay-content h2 {
+  font-size: clamp(1.32rem, 1.58vw, 1.58rem);
+  margin: 0 0 .34rem;
+}
+body#top[data-page="home"] .phone-overlay h2 {
+  font-size: clamp(1.28rem, 1.5vw, 1.5rem);
+  margin: 0 0 .34rem;
+}
+body#top[data-page="home"] .book .book-cover h1 {
+  font-size: clamp(1.72rem, 2vw, 1.98rem);
+  margin: 0 0 .32rem;
+}
+body#top[data-page="home"] .book .overlay-content p,
+body#top[data-page="home"] .phone-overlay p {
+  font-family: "Inter Tight", Inter, sans-serif;
+  font-size: clamp(.76rem, .86vw, .86rem);
+  font-weight: 400;
+  line-height: 1.42;
+  letter-spacing: .005em;
+  margin: 0 0 .75rem;
+  text-wrap: pretty;
+}
+body#top[data-page="home"] .book .book-cover p {
+  font-family: "Inter Tight", Inter, sans-serif;
+  font-size: .88rem;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: .035em;
+}
+body#top[data-page="home"] .book .glow-btn,
+body#top[data-page="home"] .phone-overlay .glow-btn {
+  font-family: "Inter Tight", Inter, sans-serif;
+  font-size: .74rem;
+  font-weight: 600;
+  letter-spacing: .025em;
+  line-height: 1.16;
+  padding: 8px 16px;
+}
+
+/* The medium layout keeps the two pieces readable without crowding the
+   image overlays as their available width decreases. */
+@media (max-width: 900px) {
+  body#top[data-page="home"] .book .overlay-content {
+    padding: 22px 18px 18px;
+  }
+  body#top[data-page="home"] .book .overlay-content h1,
+  body#top[data-page="home"] .book .overlay-content h2 {
+    font-size: clamp(1.18rem, 2.5vw, 1.42rem);
+  }
+  body#top[data-page="home"] .phone-overlay {
+    padding: 20px 16px 22px;
+  }
+  body#top[data-page="home"] .phone-overlay h2 {
+    font-size: clamp(1.18rem, 2.4vw, 1.42rem);
+  }
+  body#top[data-page="home"] .parental-label .label-top-text {
+    font-size: clamp(32px, 4vw, 40px);
+    letter-spacing: .16em;
+  }
+}
+@media (max-width: 600px) {
+  body#top[data-page="home"] .sp-home-water-wave-layer--deep {
+    animation-duration: 34s;
+  }
+  body#top[data-page="home"] .sp-home-water-wave-layer--mid {
+    animation-duration: 39s;
+  }
+  body#top[data-page="home"] .sp-home-water-wave-layer--front {
+    animation-duration: 45s;
+  }
+  body#top[data-page="home"] .sp-home-water-ridge-glow {
+    stroke-width: 8;
+    opacity: .13;
+  }
+  body#top[data-page="home"] .sp-home-water-ridge {
+    stroke-width: 1.55;
+    opacity: .32;
+  }
+  body#top[data-page="home"] .parental-label .label-top-text {
+    font-size: clamp(14px, 4.35vw, 17px);
+    letter-spacing: .2em;
+    transform: translateX(.1em);
+  }
+  body#top[data-page="home"] .book .overlay-content {
+    padding: 16px 14px 15px;
+  }
+  body#top[data-page="home"] .book .overlay-content h1,
+  body#top[data-page="home"] .book .overlay-content h2 {
+    font-size: clamp(1.08rem, 4.65vw, 1.28rem);
+    line-height: 1.04;
+    margin-bottom: .28rem;
+  }
+  body#top[data-page="home"] .book .overlay-content p {
+    font-size: clamp(.7rem, 3.05vw, .78rem);
+    line-height: 1.34;
+    margin-bottom: .58rem;
+  }
+  body#top[data-page="home"] .book .book-cover h1 {
+    font-size: 1.48rem;
+  }
+  body#top[data-page="home"] .book .book-cover p {
+    font-size: .78rem;
+  }
+  body#top[data-page="home"] .phone-overlay {
+    padding: 17px 14px 19px;
+  }
+  body#top[data-page="home"] .phone-overlay h2 {
+    font-size: clamp(1.08rem, 4.55vw, 1.28rem);
+    line-height: 1.04;
+    margin-bottom: .28rem;
+  }
+  body#top[data-page="home"] .phone-overlay p {
+    font-size: clamp(.7rem, 3.05vw, .78rem);
+    line-height: 1.34;
+    margin-bottom: .58rem;
+  }
+  body#top[data-page="home"] .book .glow-btn,
+  body#top[data-page="home"] .phone-overlay .glow-btn {
+    font-size: .68rem;
+    padding: 7px 12px;
+  }
+}
+@media (max-width: 400px) {
+  body#top[data-page="home"] .book .overlay-content {
+    padding: 13px 12px 12px;
+  }
+  body#top[data-page="home"] .book .overlay-content h1,
+  body#top[data-page="home"] .book .overlay-content h2,
+  body#top[data-page="home"] .phone-overlay h2 {
+    font-size: 1.04rem;
+  }
+  body#top[data-page="home"] .book .overlay-content p,
+  body#top[data-page="home"] .phone-overlay p {
+    font-size: .68rem;
+    line-height: 1.3;
+  }
+  body#top[data-page="home"] .book .book-cover h1 {
+    font-size: 1.34rem;
+  }
+  body#top[data-page="home"] .book .book-cover p {
+    font-size: .72rem;
+  }
+  body#top[data-page="home"] .parental-label .label-top-text {
+    font-size: 14px;
+    letter-spacing: .18em;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  body#top[data-page="home"] .sp-home-water-wave-layer {
+    animation: none !important;
+  }
+}
