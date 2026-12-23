@@ -156,28 +156,52 @@
 <div class="sp-home-hero-waves" aria-hidden="true">
   <svg class="sp-home-wave-svg" viewBox="0 0 1600 240" preserveAspectRatio="none" focusable="false">
     <defs>
-      <linearGradient id="sp-home-wave-gradient" x1="0" y1="0" x2="1" y2="0">
-        <stop offset="0" stop-color="#b8e9a1" stop-opacity="0.06" />
-        <stop offset="0.18" stop-color="#91e0b2" stop-opacity="0.5" />
-        <stop offset="0.48" stop-color="#c5df8b" stop-opacity="0.72" />
-        <stop offset="0.78" stop-color="#83d8bf" stop-opacity="0.48" />
-        <stop offset="1" stop-color="#b8e9a1" stop-opacity="0.06" />
+      <linearGradient id="sp-home-wave-jade" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#b8e9a1" stop-opacity=".30" />
+        <stop offset="24%" stop-color="#78dca8" stop-opacity=".88" />
+        <stop offset="55%" stop-color="#c5df8b" stop-opacity=".96" />
+        <stop offset="82%" stop-color="#74d8c2" stop-opacity=".82" />
+        <stop offset="100%" stop-color="#b8e9a1" stop-opacity=".26" />
       </linearGradient>
-      <linearGradient id="sp-home-wave-fine" x1="0" y1="0" x2="1" y2="0">
-        <stop offset="0" stop-color="#d8efbd" stop-opacity="0.02" />
-        <stop offset="0.5" stop-color="#a9e8c0" stop-opacity="0.65" />
-        <stop offset="1" stop-color="#d8efbd" stop-opacity="0.02" />
+      <linearGradient id="sp-home-wave-mint" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#a8e5bd" stop-opacity=".20" />
+        <stop offset="28%" stop-color="#8edfc0" stop-opacity=".86" />
+        <stop offset="62%" stop-color="#b5e9a4" stop-opacity=".92" />
+        <stop offset="100%" stop-color="#79d5b7" stop-opacity=".22" />
+      </linearGradient>
+      <linearGradient id="sp-home-wave-sage" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#c5df8b" stop-opacity=".16" />
+        <stop offset="42%" stop-color="#c5df8b" stop-opacity=".78" />
+        <stop offset="76%" stop-color="#8ad9aa" stop-opacity=".88" />
+        <stop offset="100%" stop-color="#c5df8b" stop-opacity=".16" />
+      </linearGradient>
+      <linearGradient id="sp-home-wave-ice" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#b9f0d0" stop-opacity=".16" />
+        <stop offset="50%" stop-color="#91e9cf" stop-opacity=".82" />
+        <stop offset="100%" stop-color="#b9f0d0" stop-opacity=".18" />
       </linearGradient>
     </defs>
 
-    <g class="sp-home-wave-flow">
-      <g id="sp-home-wave-period" fill="none" stroke-linecap="round">
-        <path class="sp-home-wave-halo" stroke="url(#sp-home-wave-gradient)" d="M0 132 C0 92 44 58 100 58 C156 58 200 92 200 132 C200 172 244 206 300 206 C356 206 400 172 400 132 C400 92 444 58 500 58 C556 58 600 92 600 132 C600 172 644 206 700 206 C756 206 800 172 800 132" />
-        <path class="sp-home-wave-line" stroke="url(#sp-home-wave-gradient)" d="M0 132 C0 92 44 58 100 58 C156 58 200 92 200 132 C200 172 244 206 300 206 C356 206 400 172 400 132 C400 92 444 58 500 58 C556 58 600 92 600 132 C600 172 644 206 700 206 C756 206 800 172 800 132" />
-        <path class="sp-home-wave-line sp-home-wave-line--lower" stroke="url(#sp-home-wave-gradient)" d="M0 158 C0 124 48 96 104 96 C160 96 202 124 202 158 C202 192 248 220 304 220 C360 220 402 192 402 158 C402 124 448 96 504 96 C560 96 602 124 602 158 C602 192 648 220 704 220 C760 220 802 192 802 158" />
-        <path class="sp-home-wave-line sp-home-wave-line--fine" stroke="url(#sp-home-wave-fine)" d="M0 108 C0 80 42 42 98 42 C154 42 198 80 198 108 C198 136 242 174 298 174 C354 174 398 136 398 108 C398 80 442 42 498 42 C554 42 598 80 598 108 C598 136 642 174 698 174 C754 174 798 136 798 108" />
-      </g>
-      <use href="#sp-home-wave-period" x="800" />
+    <g class="sp-home-wave-layer sp-home-wave-layer--jade" fill="none" stroke="url(#sp-home-wave-jade)" stroke-linecap="round">
+      <path class="sp-home-wave-glow" d="M-180 126 C20 34 170 44 350 112 S650 202 830 120 S1130 38 1310 116 S1540 192 1780 92" />
+      <path class="sp-home-wave-line" d="M-180 126 C20 34 170 44 350 112 S650 202 830 120 S1130 38 1310 116 S1540 192 1780 92" />
+      <path class="sp-home-wave-line sp-home-wave-line--echo" d="M-180 140 C20 48 170 58 350 126 S650 216 830 134 S1130 52 1310 130 S1540 206 1780 106" />
+    </g>
+
+    <g class="sp-home-wave-layer sp-home-wave-layer--mint" fill="none" stroke="url(#sp-home-wave-mint)" stroke-linecap="round">
+      <path class="sp-home-wave-glow" d="M-180 184 C20 122 170 112 350 164 S650 232 830 174 S1130 100 1310 156 S1540 218 1780 148" />
+      <path class="sp-home-wave-line" d="M-180 184 C20 122 170 112 350 164 S650 232 830 174 S1130 100 1310 156 S1540 218 1780 148" />
+      <path class="sp-home-wave-line sp-home-wave-line--echo" d="M-180 198 C20 136 170 126 350 178 S650 246 830 188 S1130 114 1310 170 S1540 232 1780 162" />
+    </g>
+
+    <g class="sp-home-wave-layer sp-home-wave-layer--sage" fill="none" stroke="url(#sp-home-wave-sage)" stroke-linecap="round">
+      <path class="sp-home-wave-glow" d="M-180 70 C20 124 170 154 350 94 S650 18 830 84 S1130 160 1310 96 S1540 38 1780 112" />
+      <path class="sp-home-wave-line" d="M-180 70 C20 124 170 154 350 94 S650 18 830 84 S1130 160 1310 96 S1540 38 1780 112" />
+    </g>
+
+    <g class="sp-home-wave-layer sp-home-wave-layer--ice" fill="none" stroke="url(#sp-home-wave-ice)" stroke-linecap="round">
+      <path class="sp-home-wave-glow" d="M-180 218 C20 174 170 174 350 206 S650 238 830 208 S1130 168 1310 202 S1540 234 1780 196" />
+      <path class="sp-home-wave-line sp-home-wave-line--fine" d="M-180 218 C20 174 170 174 350 206 S650 238 830 208 S1130 168 1310 202 S1540 234 1780 196" />
     </g>
   </svg>
 </div>
@@ -238,7 +262,7 @@
     <!-- RIGHT SIDE - SHOWCASE -->
     <div class="showcase">
       <!-- BOOK CARD -->
-      <div class="reveal">
+      <div class="reveal reveal--booklet">
         <div class="book-float">
           <div class="object-shadow"></div>
           <div class="book">
@@ -269,7 +293,7 @@
       </div>
 
       <!-- PHONE CARD -->
-      <div class="reveal">
+      <div class="reveal reveal--phone">
         <div class="phone-float">
           <div class="object-shadow"></div>
           <div class="phone">

@@ -738,11 +738,11 @@ document.addEventListener("DOMContentLoaded", () => {
               if (obj) {
                 obj.classList.add("start");
               }
-            }, 1400);
+            }, 1520);
             observer.unobserve(entry.target);
           }
         });
-      }, { threshold: 0.3 });
+      }, { threshold: 0.22, rootMargin: "0px 0px -8% 0px" });
 
       items.forEach(i => observer.observe(i));
     })();

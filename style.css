@@ -5989,3 +5989,99 @@ body#top[data-page="home"] .sp-visual-hub.fade-section.visible {
     padding-bottom: 36px;
   }
 }
+
+
+/* ==========================================================
+   BOOKLET + PHONE — coordinated entrance
+   Keep motion on the outer reveal wrappers so the interactive
+   3D book and the phone's idle float do not fight each other.
+========================================================== */
+.showcase > .reveal {
+  opacity: 0;
+  visibility: hidden;
+  transform: none;
+  filter: none;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  will-change: transform, opacity;
+}
+.showcase > .reveal.show {
+  visibility: visible;
+  filter: none;
+  animation-fill-mode: both;
+  animation-timing-function: cubic-bezier(.19, 1, .22, 1);
+}
+.showcase > .reveal--booklet.show {
+  animation: sp-booklet-arrive 1.36s cubic-bezier(.19, 1, .22, 1) both;
+}
+.showcase > .reveal--phone.show {
+  animation: sp-phone-arrive 1.36s cubic-bezier(.19, 1, .22, 1) .12s both;
+}
+@keyframes sp-booklet-arrive {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 172px, 0) scale(.94) rotateX(7deg);
+  }
+  72% {
+    opacity: 1;
+    transform: translate3d(0, -5px, 0) scale(1.006) rotateX(0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1) rotateX(0);
+  }
+}
+@keyframes sp-phone-arrive {
+  0% {
+    opacity: 0;
+    transform: translate3d(188px, 0, 0) scale(.94) rotateZ(15deg);
+  }
+  72% {
+    opacity: 1;
+    transform: translate3d(-5px, 0, 0) scale(1.006) rotateZ(6deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1) rotateZ(8deg);
+  }
+}
+.showcase .phone-float {
+  transform: translateY(0) rotate(8deg);
+}
+@media (max-width: 600px) {
+  .showcase > .reveal--booklet.show {
+    animation-duration: 1.2s;
+  }
+  .showcase > .reveal--phone.show {
+    animation-duration: 1.2s;
+    animation-delay: .08s;
+  }
+  @keyframes sp-phone-arrive {
+    0% {
+      opacity: 0;
+      transform: translate3d(92px, 0, 0) scale(.94) rotateZ(15deg);
+    }
+    72% {
+      opacity: 1;
+      transform: translate3d(-3px, 0, 0) scale(1.006) rotateZ(6deg);
+    }
+    100% {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1) rotateZ(8deg);
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .showcase > .reveal,
+  .showcase > .reveal.show {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    animation: none !important;
+    will-change: auto;
+  }
+  .book-float.start,
+  .phone-float.start {
+    animation: none !important;
+  }
+}
