@@ -1884,3 +1884,136 @@ body#top[data-page="home"] .sp-home-about::after {
       rgba(29, 51, 29, .12) 100%
     );
 }
+
+
+/* ==========================================================
+   HOME HERO → PAGE TRANSITION
+   Slow, translucent wave ribbons sit behind the hero and the
+   parental-advisory mark, fading cleanly into the white page.
+========================================================== */
+body#top[data-page="home"] .hero {
+  z-index: 3;
+  background: #101710;
+}
+body#top[data-page="home"] .hero .hero-image {
+  display: block;
+  object-fit: cover;
+  object-position: center;
+  background: #101710;
+  opacity: 1;
+  visibility: visible;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+body#top[data-page="home"] .sp-home-hero-waves {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: clamp(170px, 21vh, 230px);
+  margin-top: -122px;
+  margin-bottom: -138px;
+  overflow: hidden;
+  isolation: isolate;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 82% 48% at 48% 16%, rgba(113, 204, 145, .10), transparent 72%),
+    linear-gradient(
+      180deg,
+      rgba(255,255,255,0) 0%,
+      rgba(255,255,255,0) 45%,
+      rgba(255,255,255,.12) 63%,
+      rgba(255,255,255,.62) 84%,
+      #fff 100%
+    );
+}
+body#top[data-page="home"] .sp-home-hero-waves::before {
+  content: "";
+  position: absolute;
+  inset: 14% -8% 0;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse at 34% 44%, rgba(117, 225, 159, .19), transparent 48%),
+    radial-gradient(ellipse at 72% 57%, rgba(197, 223, 139, .16), transparent 44%);
+  filter: blur(24px);
+  opacity: .9;
+}
+body#top[data-page="home"] .sp-home-wave-svg {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 0;
+  width: 200%;
+  height: 100%;
+  overflow: visible;
+  opacity: .84;
+  filter: drop-shadow(0 0 9px rgba(125, 221, 164, .32));
+  animation: sp-home-wave-flow 48s linear infinite;
+  will-change: transform;
+}
+body#top[data-page="home"] .sp-home-wave-halo {
+  stroke: url("#sp-home-wave-gradient");
+  stroke-width: 13;
+  opacity: .13;
+  filter: blur(5px);
+}
+body#top[data-page="home"] .sp-home-wave-line {
+  stroke: url("#sp-home-wave-gradient");
+  stroke-width: 1.8;
+  opacity: .66;
+}
+body#top[data-page="home"] .sp-home-wave-line--lower {
+  stroke-width: 1.2;
+  opacity: .35;
+}
+body#top[data-page="home"] .sp-home-wave-line--fine {
+  stroke: url("#sp-home-wave-fine");
+  stroke-width: 1;
+  stroke-dasharray: 3 17;
+  opacity: .65;
+  animation: sp-home-wave-shimmer 32s linear infinite;
+}
+body#top[data-page="home"] .parental-label {
+  position: relative;
+  z-index: 20;
+}
+@keyframes sp-home-wave-flow {
+  from { transform: translate3d(-50%, 0, 0); }
+  to { transform: translate3d(0, 0, 0); }
+}
+@keyframes sp-home-wave-shimmer {
+  to { stroke-dashoffset: -260; }
+}
+@media (max-width: 600px) {
+  body#top[data-page="home"] .sp-home-hero-waves {
+    height: clamp(120px, 16vh, 150px);
+    margin-top: -82px;
+    margin-bottom: -92px;
+    background:
+      radial-gradient(ellipse 100% 54% at 50% 8%, rgba(113, 204, 145, .09), transparent 74%),
+      linear-gradient(
+        180deg,
+        rgba(255,255,255,0) 0%,
+        rgba(255,255,255,0) 43%,
+        rgba(255,255,255,.16) 66%,
+        rgba(255,255,255,.7) 86%,
+        #fff 100%
+      );
+  }
+  body#top[data-page="home"] .sp-home-wave-svg {
+    opacity: .66;
+    animation-duration: 58s;
+  }
+  body#top[data-page="home"] .sp-home-wave-line {
+    stroke-width: 1.35;
+  }
+  body#top[data-page="home"] .sp-home-wave-halo {
+    stroke-width: 10;
+    opacity: .10;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  body#top[data-page="home"] .sp-home-wave-svg,
+  body#top[data-page="home"] .sp-home-wave-line--fine {
+    animation: none !important;
+  }
+}

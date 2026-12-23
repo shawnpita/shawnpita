@@ -116,6 +116,57 @@
 
   initSitePageFeatures(document);
 
+  // Carry scroll position across native page loads (inner pages) and let the
+  // persistent Home router keep per-page positions while swapping page roots.
+  const scrollContinuityKey = "sp-scroll-continuity-v1";
+
+  function queueNativeScrollPosition(event) {
+    if (event.defaultPrevented || event.button !== 0 ||
+        event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const anchor = event.target.closest && event.target.closest("a[href]");
+    if (!anchor || anchor.hasAttribute("download") ||
+        (anchor.target && anchor.target.toLowerCase() !== "_self")) return;
+
+    const destination = new URL(anchor.href, location.href);
+    if (destination.origin !== location.origin ||
+        destination.pathname === location.pathname ||
+        destination.hash) return;
+
+    try {
+      sessionStorage.setItem(scrollContinuityKey, JSON.stringify({
+        to: destination.pathname,
+        y: window.scrollY
+      }));
+    } catch (_) {}
+  }
+
+  document.addEventListener("click", queueNativeScrollPosition, true);
+
+  function restoreQueuedNativeScrollPosition() {
+    let pending = null;
+    try {
+      pending = JSON.parse(sessionStorage.getItem(scrollContinuityKey) || "null");
+    } catch (_) {}
+    if (!pending) return;
+
+    try { sessionStorage.removeItem(scrollContinuityKey); } catch (_) {}
+    if (pending.to !== location.pathname || location.hash ||
+        !Number.isFinite(pending.y)) return;
+
+    history.scrollRestoration = "manual";
+    const restore = () => {
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+        window.scrollTo({ top: Math.min(pending.y, maxScroll), left: 0, behavior: "auto" });
+      }));
+    };
+
+    if (document.readyState === "complete") restore();
+    else window.addEventListener("load", restore, { once: true });
+  }
+
+  restoreQueuedNativeScrollPosition();
+
   // Full document navigation destroys browser audio. Keep the homepage DOM
   // and its cassette runtime alive, replacing only the visible page content.
   const initialRoot = document.querySelector("[data-sp-route-view]");
@@ -140,7 +191,8 @@
     bodyId: document.body.id,
     page: document.body.dataset.page || "home",
     title: document.title,
-    description: document.querySelector('meta[name="description"]')?.content || ""
+    description: document.querySelector('meta[name="description"]')?.content || "",
+    scrollY: window.scrollY
   };
   let navigationSequence = 0;
   let activeKey;
@@ -154,7 +206,11 @@
   activeKey = routeKey(new URL(location.href));
   pageCache.set(activeKey, activeEntry);
 
-  function scrollToLocation(url) {
+  window.addEventListener("scroll", () => {
+    if (activeEntry) activeEntry.scrollY = window.scrollY;
+  }, { passive: true });
+
+  function scrollToLocation(url, fallbackY = 0) {
     if (url.hash) {
       let id = url.hash.slice(1);
       try { id = decodeURIComponent(id); } catch (_) {}
@@ -164,7 +220,11 @@
         return;
       }
     }
-    window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+    window.scrollTo({
+      top: Number.isFinite(fallbackY) ? fallbackY : 0,
+      left: 0,
+      behavior: "auto"
+    });
   }
 
   function applyPageMetadata(entry) {
@@ -211,13 +271,15 @@
 
     const key = routeKey(url);
     const oldKey = activeKey;
+    const outgoingScrollY = window.scrollY;
+    if (activeEntry) activeEntry.scrollY = outgoingScrollY;
 
     // Same-page links can scroll without destroying the current DOM.
     if (key === oldKey) {
       if (addHistory && url.href !== location.href) {
         history.pushState({ spPage: true }, "", url.href);
       }
-      scrollToLocation(url);
+      scrollToLocation(url, activeEntry?.scrollY ?? outgoingScrollY);
       return true;
     }
 
@@ -226,6 +288,11 @@
     try {
       const nextEntry = await loadEntry(url, key, sequence);
       if (sequence !== navigationSequence) return true;
+
+      const destinationScrollY = Number.isFinite(nextEntry.scrollY)
+        ? nextEntry.scrollY
+        : outgoingScrollY;
+      nextEntry.scrollY = destinationScrollY;
 
       pageCache.set(oldKey, activeEntry);
       window.dispatchEvent(new CustomEvent("sp:before-page-swap", {
@@ -242,7 +309,8 @@
       if (addHistory) {
         history.pushState({ spPage: true }, "", url.href);
       }
-      requestAnimationFrame(() => scrollToLocation(url));
+      try { sessionStorage.removeItem(scrollContinuityKey); } catch (_) {}
+      requestAnimationFrame(() => scrollToLocation(url, destinationScrollY));
       window.dispatchEvent(new CustomEvent("sp:after-page-swap", {
         detail: { page: activeEntry.page, url: url.href }
       }));

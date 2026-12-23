@@ -107,7 +107,15 @@
 
 <!-- HERO SECTION -->
 <section class="hero">
-    <div class="hero-image" style="background-image: url('assets/lukas-zischke-v3BUn75rY8Y-unsplash.jpg');"></div>
+    <img
+      class="hero-image"
+      src="assets/lukas-zischke-v3BUn75rY8Y-unsplash.jpg"
+      alt=""
+      aria-hidden="true"
+      fetchpriority="high"
+      loading="eager"
+      decoding="sync"
+    />
 
     <!-- Extra Parallax Layers -->
     <div class="parallax-layer layer1"></div>
@@ -144,12 +152,35 @@
     </div>
 </section>
 
+<!-- Soft, slow-moving light waves emerging from the hero into the page. -->
+<div class="sp-home-hero-waves" aria-hidden="true">
+  <svg class="sp-home-wave-svg" viewBox="0 0 1600 240" preserveAspectRatio="none" focusable="false">
+    <defs>
+      <linearGradient id="sp-home-wave-gradient" x1="0" y1="0" x2="800" y2="0" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#b8e9a1" stop-opacity="0.06" />
+        <stop offset="0.18" stop-color="#91e0b2" stop-opacity="0.5" />
+        <stop offset="0.48" stop-color="#c5df8b" stop-opacity="0.72" />
+        <stop offset="0.78" stop-color="#83d8bf" stop-opacity="0.48" />
+        <stop offset="1" stop-color="#b8e9a1" stop-opacity="0.06" />
+      </linearGradient>
+      <linearGradient id="sp-home-wave-fine" x1="0" y1="0" x2="800" y2="0" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#d8efbd" stop-opacity="0.02" />
+        <stop offset="0.5" stop-color="#a9e8c0" stop-opacity="0.65" />
+        <stop offset="1" stop-color="#d8efbd" stop-opacity="0.02" />
+      </linearGradient>
+    </defs>
 
-
-
-
-
-
+    <g class="sp-home-wave-flow">
+      <g id="sp-home-wave-period" fill="none" stroke-linecap="round">
+        <path class="sp-home-wave-halo" d="M0 132 C0 92 44 58 100 58 C156 58 200 92 200 132 C200 172 244 206 300 206 C356 206 400 172 400 132 C400 92 444 58 500 58 C556 58 600 92 600 132 C600 172 644 206 700 206 C756 206 800 172 800 132" />
+        <path class="sp-home-wave-line" d="M0 132 C0 92 44 58 100 58 C156 58 200 92 200 132 C200 172 244 206 300 206 C356 206 400 172 400 132 C400 92 444 58 500 58 C556 58 600 92 600 132 C600 172 644 206 700 206 C756 206 800 172 800 132" />
+        <path class="sp-home-wave-line sp-home-wave-line--lower" d="M0 158 C0 124 48 96 104 96 C160 96 202 124 202 158 C202 192 248 220 304 220 C360 220 402 192 402 158 C402 124 448 96 504 96 C560 96 602 124 602 158 C602 192 648 220 704 220 C760 220 802 192 802 158" />
+        <path class="sp-home-wave-line sp-home-wave-line--fine" d="M0 108 C0 80 42 42 98 42 C154 42 198 80 198 108 C198 136 242 174 298 174 C354 174 398 136 398 108 C398 80 442 42 498 42 C554 42 598 80 598 108 C598 136 642 174 698 174 C754 174 798 136 798 108" />
+      </g>
+      <use href="#sp-home-wave-period" x="800" />
+    </g>
+  </svg>
+</div>
 
 <div class="parental-label">
 

@@ -121,6 +121,21 @@ if ("IntersectionObserver" in window) {
 ------------------------------------------*/
 const hero = document.querySelector(".hero");
 const heroImg = hero?.querySelector(".hero-image");
+
+// The hero is the first visual priority. Eager-load and prime its decoded
+// bitmap so scrolling back to it does not wait for a background repaint.
+if (heroImg instanceof HTMLImageElement) {
+    heroImg.loading = "eager";
+    heroImg.fetchPriority = "high";
+    const primeHeroImage = () => {
+        if (heroImg.naturalWidth && typeof heroImg.decode === "function") {
+            heroImg.decode().catch(() => {});
+        }
+    };
+    if (heroImg.complete) primeHeroImage();
+    else heroImg.addEventListener("load", primeHeroImage, { once: true });
+}
+
 const heroReduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const heroFinePointer = window.matchMedia("(pointer: fine)").matches;
 
