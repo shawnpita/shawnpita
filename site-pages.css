@@ -2797,3 +2797,142 @@ body#top[data-page="home"] .hero.hero-bubble-fallback .floating-shape {
   #carouselWrapper-MDDR .service-float-MDDR:nth-child(6) { right: 39%; top: -8%; }
 }
 
+/* ==========================================================
+   SERVICE CARDS — frosted upper panels, colour-blocked footers
+   and a restrained animated corner cue for slide navigation.
+   Desktop-only: preserve the existing mobile card treatment.
+========================================================== */
+@media (min-width: 901px) {
+  #carouselWrapper-MDDR > main > article {
+    --service-panel: #243c30;
+    --service-accent: #b7e69a;
+    --service-glow: #b7e69a;
+    --service-glass: rgba(231, 240, 229, .78);
+    border: 1px solid rgba(255,255,255,.62) !important;
+    background: rgba(255,255,255,.12);
+    box-shadow:
+      0 30px 76px rgba(15,22,16,.22),
+      0 1px 0 rgba(255,255,255,.72) inset;
+  }
+
+  #carouselWrapper-MDDR > main > article[data-index="0"] {
+    --service-panel: #243c30;
+    --service-accent: #b7e69a;
+    --service-glow: #a9e88b;
+    --service-glass: rgba(230, 240, 226, .80);
+  }
+  #carouselWrapper-MDDR > main > article[data-index="1"] {
+    --service-panel: #302849;
+    --service-accent: #b9a8ff;
+    --service-glow: #b9a8ff;
+    --service-glass: rgba(239, 235, 248, .82);
+  }
+  #carouselWrapper-MDDR > main > article[data-index="2"] {
+    --service-panel: #3b293f;
+    --service-accent: #f1a6d0;
+    --service-glow: #f1a6d0;
+    --service-glass: rgba(244, 235, 245, .82);
+  }
+  #carouselWrapper-MDDR > main > article[data-index="3"] {
+    --service-panel: #493027;
+    --service-accent: #f4b18e;
+    --service-glow: #f4a27f;
+    --service-glass: rgba(248, 237, 229, .84);
+  }
+
+  /* Frosted-glass information surface, with each card's own tint. */
+  #carouselWrapper-MDDR .article-description-section-MDDR {
+    background: var(--service-glass) !important;
+    -webkit-backdrop-filter: blur(24px) saturate(155%);
+    backdrop-filter: blur(24px) saturate(155%);
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,.68),
+      inset 1px 0 0 rgba(255,255,255,.3);
+  }
+  #carouselWrapper-MDDR .article-description-section-MDDR::before {
+    background:
+      linear-gradient(125deg, rgba(255,255,255,.42), transparent 42%),
+      radial-gradient(ellipse at 92% 100%, rgba(255,255,255,.18), transparent 52%);
+    opacity: .82;
+  }
+
+  /* Solid, individual colour panels anchor the lower title/navigation band. */
+  #carouselWrapper-MDDR .article-title-section-MDDR,
+  #carouselWrapper-MDDR .article-nav-section-MDDR {
+    background: var(--service-panel) !important;
+    box-shadow: inset 0 3px 0 var(--service-accent);
+    border-top: 0 !important;
+  }
+  #carouselWrapper-MDDR .article-title-section-MDDR h2 {
+    color: #fff !important;
+  }
+  #carouselWrapper-MDDR .article-title-section-MDDR h2::before {
+    color: var(--service-accent) !important;
+  }
+  #carouselWrapper-MDDR .article-nav-section-MDDR .article-nav-button-MDDR {
+    color: rgba(255,255,255,.84);
+  }
+  #carouselWrapper-MDDR .article-nav-section-MDDR .article-nav-button-MDDR:hover {
+    color: #fff;
+    background: rgba(255,255,255,.10);
+  }
+  #carouselWrapper-MDDR .article-nav-section-MDDR .article-nav-button-MDDR + .article-nav-button-MDDR {
+    border-left: 1px solid rgba(255,255,255,.16);
+  }
+
+  /* One moving light stays on the lower-right corner only. It turns up
+     the right edge, then sweeps left along the bottom edge of the card. */
+  #carouselWrapper-MDDR > main > article::after {
+    content: "";
+    position: absolute;
+    z-index: 24;
+    right: 1px;
+    bottom: 1px;
+    width: 70px;
+    height: 3px;
+    border-radius: 999px;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      var(--service-glow) 28%,
+      #fff 52%,
+      var(--service-glow) 74%,
+      transparent 100%
+    );
+    box-shadow:
+      0 0 6px var(--service-glow),
+      0 0 12px color-mix(in srgb, var(--service-glow) 48%, transparent);
+    transform-origin: calc(100% - 1px) 50%;
+    opacity: .3;
+    pointer-events: none;
+    animation: serviceCardCornerFlow 3.2s cubic-bezier(.45,0,.55,1) infinite;
+  }
+  #carouselWrapper-MDDR > main > article:not([data-status="active"])::after {
+    opacity: .16;
+    animation-play-state: paused;
+  }
+
+  @keyframes serviceCardCornerFlow {
+    0%, 12% {
+      transform: rotate(0deg) translateX(0);
+      opacity: .25;
+    }
+    31% {
+      transform: rotate(0deg) translateX(0);
+      opacity: .95;
+    }
+    49% {
+      transform: rotate(90deg) translateX(0);
+      opacity: 1;
+    }
+    73% {
+      transform: rotate(0deg) translateX(-68px);
+      opacity: .9;
+    }
+    100% {
+      transform: rotate(0deg) translateX(-68px);
+      opacity: .22;
+    }
+  }
+}
+
