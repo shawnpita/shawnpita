@@ -2783,12 +2783,12 @@ document.addEventListener("keydown", (e) => {
       // then bring the camera slightly closer and enlarge the tapes. Mobile
       // keeps its original 35-degree camera and unscaled cassette geometry.
       const Dd = desktopView ? 30.5 : (wide ? 32.5 : Math.max(19.5, 12.5 / (.63 * as)));
-      desktopCassetteScale = desktopView ? 1.12 : 1;
+      desktopCassetteScale = desktopView ? 1.24 : 1;
       R.setSize(w, h, false);
-      cam.fov = desktopView ? 38 : 35;
+      cam.fov = desktopView ? 40 : 35;
       cam.aspect = as;
       cam.position.set(0, .8, Dd);
-      cam.lookAt(0, desktopView ? .34 : 0, 0);
+      cam.lookAt(0, desktopView ? 1.0 : 0, 0);
       cam.updateProjectionMatrix();
       root.position.set(wide ? (w > 1100 ? 2.4 : 1.6) : 0, 0, 0);
       S.fog.near = Dd + 1; S.fog.far = Dd + 10;
