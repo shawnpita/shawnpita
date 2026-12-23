@@ -1091,7 +1091,8 @@ body:not(.sp-page-body) .contact-btn .icon-3{display:none}
 }
 
 /* ==========================================================
-   HOME FOOTER SIGNATURE — edge-faded image, no framed panel
+   HOME FOOTER SIGNATURE — image fades in from both sides
+   No rectangular image boundary; the footer background remains visible at the edges.
 ========================================================== */
 .sp-site-footer--home .sp-footer-signature {
   min-height: clamp(280px,34vw,430px);
@@ -1104,17 +1105,42 @@ body:not(.sp-page-body) .contact-btn .icon-3{display:none}
   right: 0;
   width: 100%;
   height: 100%;
-  opacity: .58;
+  opacity: .62;
   object-position: center 48%;
-  filter: saturate(.78) contrast(1.06);
-  -webkit-mask-image: radial-gradient(ellipse 77% 91% at 53% 51%, #000 34%, rgba(0,0,0,.9) 57%, transparent 100%);
-  mask-image: radial-gradient(ellipse 77% 91% at 53% 51%, #000 34%, rgba(0,0,0,.9) 57%, transparent 100%);
+  filter: saturate(.78) contrast(1.04);
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(0,0,0,.18) 9%,
+    rgba(0,0,0,.72) 25%,
+    #000 42%,
+    #000 58%,
+    rgba(0,0,0,.72) 75%,
+    rgba(0,0,0,.18) 91%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(0,0,0,.18) 9%,
+    rgba(0,0,0,.72) 25%,
+    #000 42%,
+    #000 58%,
+    rgba(0,0,0,.72) 75%,
+    rgba(0,0,0,.18) 91%,
+    transparent 100%
+  );
 }
 .sp-site-footer--home .sp-footer-signature-shade {
   inset: -5%;
   background:
-    radial-gradient(ellipse 78% 90% at 53% 51%, transparent 26%, rgba(9,13,10,.22) 67%, #090d0a 100%),
-    linear-gradient(0deg, #090d0a 0%, rgba(9,13,10,.58) 14%, transparent 48%, rgba(9,13,10,.64) 100%);
+    linear-gradient(
+      0deg,
+      rgba(9,13,10,.68) 0%,
+      rgba(9,13,10,.12) 27%,
+      transparent 54%,
+      rgba(9,13,10,.36) 100%
+    );
 }
 @media(max-width:720px) {
   .sp-site-footer--home .sp-footer-signature {
@@ -1125,13 +1151,51 @@ body:not(.sp-page-body) .contact-btn .icon-3{display:none}
   .sp-site-footer--home .sp-footer-signature-image {
     right: 0;
     width: 100%;
-    opacity: .48;
-    -webkit-mask-image: radial-gradient(ellipse 94% 88% at 54% 49%, #000 27%, rgba(0,0,0,.86) 60%, transparent 100%);
-    mask-image: radial-gradient(ellipse 94% 88% at 54% 49%, #000 27%, rgba(0,0,0,.86) 60%, transparent 100%);
+    opacity: .52;
+    -webkit-mask-image: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(0,0,0,.16) 4%,
+      rgba(0,0,0,.76) 19%,
+      #000 36%,
+      #000 64%,
+      rgba(0,0,0,.76) 81%,
+      rgba(0,0,0,.16) 96%,
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(0,0,0,.16) 4%,
+      rgba(0,0,0,.76) 19%,
+      #000 36%,
+      #000 64%,
+      rgba(0,0,0,.76) 81%,
+      rgba(0,0,0,.16) 96%,
+      transparent 100%
+    );
   }
   .sp-site-footer--home .sp-footer-signature-shade {
     background:
-      radial-gradient(ellipse 92% 88% at 54% 49%, transparent 25%, rgba(9,13,10,.18) 67%, #090d0a 100%),
-      linear-gradient(0deg, #090d0a 0%, transparent 42%, rgba(9,13,10,.7) 100%);
+      linear-gradient(
+        0deg,
+        rgba(9,13,10,.62) 0%,
+        transparent 36%,
+        transparent 72%,
+        rgba(9,13,10,.38) 100%
+      );
   }
+}
+
+/* Align the first pixel of every interior-page hero with the fixed navigation. */
+.sp-page-main { padding-top: 82px; }
+@media(max-width:720px) {
+  .sp-page-main { padding-top: 66px; }
+}
+
+/* Slower, smaller hero-image drift on inner pages. */
+.sp-page-hero::before { animation-duration: 32s; }
+@keyframes sp-hero-drift {
+  from { transform: scale(1.015) translate3d(0,0,0); }
+  to { transform: scale(1.04) translate3d(-.4%,.25%,0); }
 }
