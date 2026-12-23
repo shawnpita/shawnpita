@@ -2830,10 +2830,11 @@ body#top[data-page="home"] .hero.hero-bubble-fallback .floating-shape {
     --service-glass: rgba(244, 235, 245, .82);
   }
   #carouselWrapper-MDDR > main > article[data-index="3"] {
-    --service-panel: #493027;
-    --service-accent: #f4b18e;
-    --service-glow: #f4a27f;
-    --service-glass: rgba(248, 237, 229, .84);
+    /* Warm red-orange palette picked up from the NOVA panel below. */
+    --service-panel: #a83220;
+    --service-accent: #ff9a58;
+    --service-glow: #ff7048;
+    --service-glass: rgba(250, 235, 224, .86);
   }
 
   /* Frosted-glass information surface, with each card's own tint. */
