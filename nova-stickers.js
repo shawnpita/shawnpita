@@ -62,16 +62,21 @@
     const maxX = viewportWidth - stageRect.left - size * .5 - 10;
     const safeMinX = Math.min(minX, maxX);
     const safeMaxX = Math.max(minX, maxX);
+    const elementRightSafeX = Math.max(
+      safeMinX,
+      Math.min(safeMaxX, stageRect.width - size * .56 - 12)
+    );
     const key = sticker.dataset.anchor;
     let x = 0;
     let y = 0;
 
     if (key === "bottom-right") {
       const xRatio = Number(mobile ? sticker.dataset.mobileX : sticker.dataset.desktopX) ||
-        (mobile ? .91 : .94);
+        (mobile ? .98 : .96);
       const yRatio = Number(mobile ? sticker.dataset.mobileY : sticker.dataset.desktopY) ||
         (mobile ? .94 : .92);
-      x = stageRect.width * xRatio;
+      // Keep the sticker in the empty lower-right area without clipping the screen.
+      x = Math.min(stageRect.width * xRatio, safeMaxX);
       y = stageRect.height * yRatio;
     } else {
       const target = targets[key];
@@ -79,23 +84,15 @@
       const rect = getLocalRect(target, stageRect);
 
       if (key === "wife") {
-        x = rect.right + size * .46;
+        // Nudge the larger purple VS sticker further right, but keep its full body
+        // inside the Nova element's right boundary.
+        x = Math.min(rect.right + size * .72, elementRightSafeX);
         y = rect.top + rect.height * .56;
-        if (x + size * .5 > safeMaxX + stageRect.left) {
-          x = rect.left - size * .46;
-          if (x < safeMinX) {
-            x = rect.right - size * .12;
-            y = rect.bottom + size * .52;
-          }
-        }
       } else if (key === "gemini") {
-        // Land just beyond the right edge of the social / music / sound card.
-        x = rect.right + size * .48;
+        // Always choose the card's right side. If there is little room, clamp to
+        // the screen's right safe edge instead of flipping the icon to the left.
+        x = Math.min(Math.max(rect.right + size * .48, safeMinX), safeMaxX);
         y = rect.top + rect.height * .43;
-        if (x + size * .5 > safeMaxX + stageRect.left) {
-          x = rect.left - size * .48;
-          y = rect.top + rect.height * .43;
-        }
       } else {
         x = rect.right + size * .38;
         y = rect.top + rect.height * .5;
@@ -278,7 +275,10 @@
   };
 
   const boot = () => {
-    document.querySelectorAll(ROOT_SELECTOR).forEach(initBlock);
+    document.querySelectorAll(ROOT_SELECTOR).forEach((block) => {
+      initBlock(block);
+      initNovaTitle(block);
+    });
   };
 
   if (document.readyState === "loading") {
@@ -288,4 +288,130 @@
   }
 
   window.addEventListener("sp:after-page-swap", boot);
-})();
+})()
+
+  // View-triggered typewriter for the Nova headline. The existing elements retain
+  // their original typography classes, gradient and line-break structure.
+  const initNovaTitle = (block) => {
+    const title = block.querySelector(".nova-title");
+    if (!title || title.dataset.typingInitialized === "true") return;
+
+    const intro = title.querySelector("[data-nova-typed='intro']");
+    const code = title.querySelector("[data-nova-typed='code']");
+    const bridge = title.querySelector("[data-nova-typed='bridge']");
+    const word = title.querySelector("[data-nova-typed='word']");
+    if (!intro || !code || !bridge || !word) return;
+
+    title.dataset.typingInitialized = "true";
+    if (reducedMotion.matches) return;
+
+    let started = false;
+    let cancelled = false;
+    let observer = null;
+    const timers = new Map();
+
+    const pause = (duration) => new Promise((resolve) => {
+      const id = window.setTimeout(() => {
+        timers.delete(id);
+        resolve();
+      }, duration);
+      timers.set(id, resolve);
+    });
+
+    const typeText = async (element, text, speed) => {
+      element.textContent = "";
+      for (let index = 0; index < text.length; index += 1) {
+        if (cancelled) return;
+        element.textContent += text[index];
+        await pause(speed + (index % 3 === 1 ? 12 : 0));
+      }
+    };
+
+    const eraseText = async (element, speed) => {
+      while (element.textContent.length && !cancelled) {
+        element.textContent = element.textContent.slice(0, -1);
+        await pause(speed);
+      }
+    };
+
+    const run = async () => {
+      if (started || cancelled) return;
+      started = true;
+      title.classList.add("nova-type-running");
+      title.setAttribute("aria-label", "I don't just write code, it's my wife.");
+
+      await typeText(intro, "I don't just write", 31);
+      if (cancelled) return;
+      intro.classList.remove("nova-type-caret");
+      await pause(115);
+
+      await typeText(code, "code,", 72);
+      if (cancelled) return;
+      code.classList.remove("nova-type-caret");
+      await pause(90);
+
+      await typeText(bridge, " it's my ", 43);
+      if (cancelled) return;
+      bridge.classList.add("nova-type-caret");
+
+      // A small, deliberate hesitation before the final word.
+      title.classList.add("nova-type-hesitate");
+      await pause(560);
+      if (cancelled) return;
+      title.classList.remove("nova-type-hesitate");
+
+      await typeText(word, "wife.", 128);
+      if (cancelled) return;
+      word.classList.remove("nova-type-caret");
+      title.classList.add("nova-type-complete");
+
+      await pause(4300);
+      if (cancelled) return;
+
+      word.classList.add("nova-type-caret");
+      await eraseText(word, 78);
+      if (cancelled) return;
+      await typeText(word, "everything.", 88);
+      if (cancelled) return;
+
+      word.classList.remove("nova-type-caret");
+      title.classList.remove("nova-type-running");
+      title.classList.add("nova-type-complete");
+      title.setAttribute("aria-label", "I don't just write code, it's my everything.");
+    };
+
+    // Keep the headline readable until the animation is actually in view.
+    [intro, code, bridge, word].forEach((element) => { element.textContent = ""; });
+    title.classList.add("nova-type-pending");
+
+    const start = () => {
+      if (started || cancelled) return;
+      title.classList.remove("nova-type-pending");
+      run();
+    };
+
+    if ("IntersectionObserver" in window) {
+      observer = new IntersectionObserver((entries) => {
+        if (entries.some(entry => entry.isIntersecting)) {
+          observer.disconnect();
+          start();
+        }
+      }, { threshold: 0.24, rootMargin: "0px 0px -8% 0px" });
+      observer.observe(title);
+    } else {
+      start();
+    }
+
+    const onPageSwap = () => {
+      cancelled = true;
+      observer?.disconnect();
+      timers.forEach((resolve, id) => {
+        window.clearTimeout(id);
+        resolve();
+      });
+      timers.clear();
+      window.removeEventListener("sp:before-page-swap", onPageSwap);
+    };
+    window.addEventListener("sp:before-page-swap", onPageSwap);
+  };
+;
