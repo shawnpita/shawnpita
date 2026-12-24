@@ -5,6 +5,85 @@
   const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
   const lerp = (start, end, amount) => start + (end - start) * amount;
 
+  const cubicBezier = (a, b, c, d, t) => {
+    const inverse = 1 - t;
+    return {
+      x: inverse * inverse * inverse * a.x +
+        3 * inverse * inverse * t * b.x +
+        3 * inverse * t * t * c.x +
+        t * t * t * d.x,
+      y: inverse * inverse * inverse * a.y +
+        3 * inverse * inverse * t * b.y +
+        3 * inverse * t * t * c.y +
+        t * t * t * d.y
+    };
+  };
+
+  const MOTION = {
+    visualStudio: {
+      startY: -0.13, controlOneX: -0.12, controlOneY: -0.08,
+      controlTwoX: 0.72, controlTwoY: -0.28,
+      loops: 1.35, orbitX: 0.17, orbitY: 0.105, direction: 1,
+      startRotation: 36, phase: 0.35
+    },
+    gemini: {
+      startY: 0.08, controlOneX: -0.72, controlOneY: 0.30,
+      controlTwoX: -0.58, controlTwoY: -0.32,
+      loops: 2.55, orbitX: 0.29, orbitY: 0.18, direction: -1,
+      startRotation: -30, phase: 1.65
+    },
+    vscode: {
+      startY: 0.47, controlOneX: -0.16, controlOneY: -0.40,
+      controlTwoX: 0.82, controlTwoY: 0.42,
+      loops: 1.85, orbitX: 0.22, orbitY: 0.135, direction: 1,
+      startRotation: 42, phase: 3.2
+    },
+    terminal: {
+      startY: 0.86, controlOneX: -0.54, controlOneY: -0.27,
+      controlTwoX: 0.75, controlTwoY: -0.45,
+      loops: 1.7, orbitX: 0.2, orbitY: 0.15, direction: -1,
+      startRotation: -42, phase: 4.75
+    }
+  };
+
+  const getPosition = (target, sticker, stageRect, viewportWidth) => {
+    const size = sticker.offsetWidth || sticker.getBoundingClientRect().width || 1;
+    const rect = target.getBoundingClientRect();
+    const name = sticker.dataset.anchor;
+    let worldX;
+    let worldY;
+
+    if (name === "wife") {
+      worldX = rect.right + size * 0.5;
+      worldY = rect.top + rect.height * 0.56;
+      if (worldX + size * 0.5 > viewportWidth - 12) {
+        worldX = rect.left - size * 0.52;
+      }
+    } else if (name === "web-card") {
+      worldX = rect.right + size * 0.38;
+      worldY = rect.top + Math.min(rect.height * 0.25, size * 0.56);
+      if (worldX + size * 0.5 > viewportWidth - 12) {
+        worldX = rect.right - size * 0.38;
+      }
+    } else if (name === "explore") {
+      worldX = rect.right + size * 0.38;
+      worldY = rect.top + rect.height * 0.5;
+      if (worldX + size * 0.5 > viewportWidth - 12) {
+        worldX = rect.left - size * 0.38;
+      }
+    } else {
+      return null;
+    }
+
+    worldX = clamp(worldX, size * 0.5 + 10, viewportWidth - size * 0.5 - 10);
+    worldY = clamp(worldY, 12, window.innerHeight - 12);
+    return {
+      x: worldX - stageRect.left - size * 0.5,
+      y: worldY - stageRect.top - size * 0.5,
+      size
+    };
+  };
+
   const boot = () => {
     document.querySelectorAll(ROOT_SELECTOR).forEach((block) => {
       const stage = block.querySelector(".nova-sticker-stage");
@@ -12,6 +91,12 @@
 
       const stickers = Array.from(stage.querySelectorAll(".nova-sticker"));
       if (!stickers.length) return;
+
+      const wifeWord = block.querySelector(".nova-wife-word");
+      const webCard = block.querySelector(".nova-grid .nova-card:not(.nova-card--featured)") ||
+        block.querySelector(".nova-grid .nova-card");
+      const exploreButton = block.querySelector(".nova-cta");
+      if (!wifeWord || !webCard || !exploreButton) return;
 
       stage.dataset.motionInitialized = "true";
       stage.classList.add("is-scroll-driven");
@@ -21,14 +106,70 @@
       let reducedMotion = reducedMotionQuery.matches;
       let settled = false;
       let frame = 0;
+      let lastScrollY = window.scrollY || document.documentElement.scrollTop || 0;
       let stageWidth = 1;
       let stageHeight = 1;
+      let stageRect = stage.getBoundingClientRect();
 
       const measure = () => {
-        const rect = stage.getBoundingClientRect();
-        stageWidth = rect.width || stage.clientWidth || 1;
-        stageHeight = rect.height || stage.clientHeight || 1;
+        stageRect = stage.getBoundingClientRect();
+        stageWidth = stageRect.width || stage.clientWidth || 1;
+        stageHeight = stageRect.height || stage.clientHeight || 1;
       };
+
+      const getAnchor = (sticker) => {
+        if (sticker.dataset.anchor === "gemini") {
+          const mobile = mobileQuery.matches;
+          const xRatio = mobile
+            ? Number(sticker.dataset.mobileX ?? 0.90)
+            : Number(sticker.dataset.desktopX ?? 0.37);
+          const yRatio = mobile
+            ? Number(sticker.dataset.mobileY ?? 0.46)
+            : Number(sticker.dataset.desktopY ?? 0.48);
+          const size = sticker.offsetWidth || 1;
+          return {
+            x: stageWidth * xRatio - size * 0.5,
+            y: stageHeight * yRatio - size * 0.5,
+            size
+          };
+        }
+
+        const target = sticker.dataset.anchor === "wife" ? wifeWord
+          : sticker.dataset.anchor === "web-card" ? webCard
+          : sticker.dataset.anchor === "explore" ? exploreButton
+          : null;
+
+        return target ? getPosition(target, sticker, stageRect, window.innerWidth || 1) : null;
+      };
+
+      const triggerScrollWiggle = (sticker) => {
+        if (sticker.classList.contains("is-scroll-wiggling")) return;
+        sticker.classList.add("is-scroll-wiggling");
+      };
+
+      stickers.forEach((sticker) => {
+        sticker.addEventListener("animationend", (event) => {
+          if (event.animationName === "novaScrollWiggle") {
+            sticker.classList.remove("is-scroll-wiggling");
+          }
+        });
+
+        sticker.addEventListener("pointerdown", () => {
+          sticker.classList.add("is-interacting");
+          if (sticker._novaPressTimer) window.clearTimeout(sticker._novaPressTimer);
+        }, { passive: true });
+
+        const release = () => {
+          if (sticker._novaPressTimer) window.clearTimeout(sticker._novaPressTimer);
+          sticker._novaPressTimer = window.setTimeout(() => {
+            sticker.classList.remove("is-interacting");
+            sticker._novaPressTimer = null;
+          }, 820);
+        };
+        sticker.addEventListener("pointerup", release, { passive: true });
+        sticker.addEventListener("pointercancel", release, { passive: true });
+        sticker.addEventListener("pointerleave", release, { passive: true });
+      });
 
       const paint = () => {
         frame = 0;
@@ -38,33 +179,37 @@
         const viewportWidth = window.innerWidth || document.documentElement.clientWidth || 1;
         const blockRect = block.getBoundingClientRect();
 
-        // Start just as NOVA enters the viewport; complete while its lower half is still visible.
         const startLine = viewportHeight * 0.9;
         const settleDistance = startLine + blockRect.height * 0.34;
-        const progress = clamp((startLine - blockRect.top) / Math.max(1, settleDistance), 0, 1);
+        const progress = clamp(
+          (startLine - blockRect.top) / Math.max(1, settleDistance),
+          0,
+          1
+        );
 
-        // Latch the final coordinates once reached, so reverse scrolling never replays the entrance.
         if (progress >= 0.995) settled = true;
 
-        const mobile = mobileQuery.matches;
+        const currentScrollY = window.scrollY || document.documentElement.scrollTop || 0;
+        const scrollDelta = currentScrollY - lastScrollY;
+        lastScrollY = currentScrollY;
 
         stickers.forEach((sticker, index) => {
-          const size = sticker.getBoundingClientRect().width || 1;
-          const desktopX = Number(sticker.dataset.desktopX);
-          const desktopY = Number(sticker.dataset.desktopY);
-          const mobileX = Number(sticker.dataset.mobileX);
-          const mobileY = Number(sticker.dataset.mobileY);
-          const anchorXRatio = mobile && Number.isFinite(mobileX) ? mobileX : desktopX;
-          const anchorYRatio = mobile && Number.isFinite(mobileY) ? mobileY : desktopY;
-          const anchorX = stageWidth * clamp(anchorXRatio, 0.04, 0.96) - size / 2;
-          const anchorY = stageHeight * clamp(anchorYRatio, 0.04, 0.97) - size / 2;
+          const anchor = getAnchor(sticker);
+          if (!anchor) return;
 
+          const profile = sticker.dataset.anchor === "wife" ? MOTION.visualStudio
+            : sticker.dataset.anchor === "gemini" ? MOTION.gemini
+            : sticker.dataset.anchor === "web-card" ? MOTION.vscode
+            : MOTION.terminal;
+
+          const size = anchor.size;
           if (reducedMotion) {
-            sticker.style.setProperty("--sticker-x", anchorX.toFixed(2) + "px");
-            sticker.style.setProperty("--sticker-y", anchorY.toFixed(2) + "px");
+            sticker.style.setProperty("--sticker-x", anchor.x.toFixed(2) + "px");
+            sticker.style.setProperty("--sticker-y", anchor.y.toFixed(2) + "px");
             sticker.style.setProperty("--sticker-rotation", "0deg");
             sticker.style.setProperty("--sticker-scale", "1");
             sticker.style.setProperty("--sticker-opacity", "1");
+            sticker.classList.remove("is-scroll-wiggling");
             return;
           }
 
@@ -73,30 +218,42 @@
             ? 1
             : clamp((progress - delay) / (1 - delay * 0.72), 0, 1);
           const eased = rawProgress * rawProgress * (3 - 2 * rawProgress);
-          const orbitFade = Math.pow(1 - eased, 1.15);
-          const phase = Number(sticker.dataset.phase) || index * 1.35;
-          const direction = index % 2 === 0 ? 1 : -1;
-          const angle = eased * Math.PI * 3.25 * direction + phase;
 
-          const startX = stageWidth + Math.max(110, viewportWidth * 0.16) + index * 18;
-          const startY = -viewportHeight * 0.16 - index * 20;
-          const radiusX = Math.min(stageWidth * 0.28, mobile ? 92 : 176);
-          const radiusY = Math.min(viewportHeight * (mobile ? 0.09 : 0.14), mobile ? 74 : 128);
-          const descent = mobile ? 84 : 42;
+          const start = {
+            x: stageWidth + Math.max(110, viewportWidth * 0.13) + index * 22,
+            y: viewportHeight * profile.startY
+          };
+          const controlOne = {
+            x: start.x + stageWidth * profile.controlOneX,
+            y: start.y + viewportHeight * profile.controlOneY
+          };
+          const controlTwo = {
+            x: anchor.x + stageWidth * profile.controlTwoX,
+            y: anchor.y + viewportHeight * profile.controlTwoY
+          };
+          const path = cubicBezier(start, controlOne, controlTwo, anchor, eased);
+          const orbitFade = Math.pow(1 - eased, 1.22);
+          const angle = eased * Math.PI * 2 * profile.loops * profile.direction + profile.phase;
 
-          const x = lerp(startX, anchorX, eased) + Math.cos(angle) * radiusX * orbitFade;
-          const y = lerp(startY, anchorY, eased) +
-            Math.sin(angle) * radiusY * orbitFade +
-            Math.sin(eased * Math.PI) * descent * orbitFade;
-          const rotation = lerp(24 + index * 8, 0, eased) + Math.sin(angle) * 13 * orbitFade;
-          const scale = lerp(0.72, 1, eased) + Math.sin(angle + phase) * 0.045 * orbitFade;
-          const opacity = clamp(rawProgress * 5.5, 0, 1);
+          const x = path.x + Math.cos(angle) * stageWidth * profile.orbitX * orbitFade;
+          const y = path.y + Math.sin(angle) * viewportHeight * profile.orbitY * orbitFade;
+          const rotation = lerp(profile.startRotation, 0, eased) +
+            Math.sin(angle) * 15 * orbitFade;
+          const scale = lerp(0.68, 1, eased) +
+            Math.sin(angle + profile.phase) * 0.055 * orbitFade;
+          const opacity = clamp(rawProgress * 4.8, 0, 1);
 
           sticker.style.setProperty("--sticker-x", x.toFixed(2) + "px");
           sticker.style.setProperty("--sticker-y", y.toFixed(2) + "px");
           sticker.style.setProperty("--sticker-rotation", rotation.toFixed(2) + "deg");
           sticker.style.setProperty("--sticker-scale", scale.toFixed(3));
           sticker.style.setProperty("--sticker-opacity", opacity.toFixed(3));
+
+          const screenY = stageRect.top + y + size * 0.5;
+          const inSectionSector = screenY > -size && screenY < viewportHeight + size;
+          if (settled && Math.abs(scrollDelta) > 1 && inSectionSector) {
+            triggerScrollWiggle(sticker);
+          }
         });
       };
 

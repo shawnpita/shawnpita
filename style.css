@@ -5804,7 +5804,7 @@ body#top[data-page="home"] .sp-visual-hub.fade-section.visible {
 
 /* ==========================================================
    NOVA — SCROLL-SETTLED FLOATING TOOL STICKERS
-   Decorative only: no pointer interception and no content reflow.
+   Anchors are resolved from the live NOVA elements by nova-stickers.js.
 ========================================================== */
 .nova-block {
   position: relative;
@@ -5831,8 +5831,14 @@ body#top[data-page="home"] .sp-visual-hub.fade-section.visible {
   aspect-ratio: 1;
   opacity: .98;
   transform: translate(-50%, -50%);
-  filter: drop-shadow(0 12px 18px rgba(27, 18, 44, .16));
   transform-origin: center;
+  filter: drop-shadow(0 12px 18px rgba(27, 18, 44, .16));
+  pointer-events: auto;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .nova-sticker::before {
@@ -5845,6 +5851,7 @@ body#top[data-page="home"] .sp-visual-hub.fade-section.visible {
   background-size: 200% 200%;
   animation: novaStickerHover 5.8s ease-in-out infinite;
   transform-origin: center;
+  will-change: transform;
 }
 
 .nova-sticker--gemini::before { background-position: 0 0; }
@@ -5872,9 +5879,42 @@ body#top[data-page="home"] .sp-visual-hub.fade-section.visible {
   will-change: transform, opacity;
 }
 
+/* Every logo gets its own motion tempo as the section moves past. */
+.nova-sticker--visual-studio { --nova-wiggle-time: .74s; }
+.nova-sticker--gemini { --nova-wiggle-time: .92s; }
+.nova-sticker--vscode { --nova-wiggle-time: .68s; }
+.nova-sticker--terminal { --nova-wiggle-time: .82s; }
+
+.nova-sticker.is-scroll-wiggling::before {
+  animation: novaScrollWiggle var(--nova-wiggle-time, .8s) cubic-bezier(.2,.8,.25,1) both;
+}
+
+.nova-sticker:hover::before,
+.nova-sticker:active::before,
+.nova-sticker.is-interacting::before {
+  animation: novaStickerPlay .78s cubic-bezier(.2,.8,.25,1) infinite;
+}
+
 @keyframes novaStickerHover {
   0%, 100% { transform: translate3d(0, 0, 0) rotate(-2deg); }
   50% { transform: translate3d(0, -8px, 0) rotate(2.5deg); }
+}
+
+@keyframes novaScrollWiggle {
+  0% { transform: translate3d(0, 0, 0) rotate(0) scale(1); }
+  16% { transform: translate3d(-3px, -5px, 0) rotate(-8deg) scale(1.035); }
+  34% { transform: translate3d(4px, 2px, 0) rotate(7deg) scale(1.045); }
+  52% { transform: translate3d(-3px, -2px, 0) rotate(-5deg) scale(1.025); }
+  72% { transform: translate3d(2px, 1px, 0) rotate(3deg) scale(1.012); }
+  100% { transform: translate3d(0, 0, 0) rotate(0) scale(1); }
+}
+
+@keyframes novaStickerPlay {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0) scale(1); }
+  18% { transform: translate3d(-4px, -5px, 0) rotate(-10deg) scale(1.06); }
+  38% { transform: translate3d(4px, 1px, 0) rotate(9deg) scale(1.1); }
+  58% { transform: translate3d(-3px, -2px, 0) rotate(-6deg) scale(1.065); }
+  78% { transform: translate3d(2px, 1px, 0) rotate(4deg) scale(1.025); }
 }
 
 @media (max-width: 1200px) and (min-width: 901px) {
@@ -5905,6 +5945,13 @@ body#top[data-page="home"] .sp-visual-hub.fade-section.visible {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .nova-sticker::before { animation: none !important; }
+  .nova-sticker::before,
+  .nova-sticker.is-scroll-wiggling::before,
+  .nova-sticker:hover::before,
+  .nova-sticker:active::before,
+  .nova-sticker.is-interacting::before {
+    animation: none !important;
+    transform: none !important;
+  }
   .nova-sticker-stage.is-scroll-driven .nova-sticker { will-change: auto; }
 }
