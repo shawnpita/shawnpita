@@ -25,18 +25,29 @@
     { x: 0.905, y: 0.685, radius: 38, dx: 33, dy: 36, phase: 0.9, speed: 0.26, spill: 0 }
   ];
 
-  const canvas = document.createElement("canvas");
-  canvas.className = "hero-bubble-canvas";
-  canvas.setAttribute("aria-hidden", "true");
-  canvas.setAttribute("role", "presentation");
+  // Keep the wave and overflow bubbles on separate layers. The wave stays
+  // behind the next section; only glass bubbles are allowed to float over it.
+  const waveCanvas = document.createElement("canvas");
+  waveCanvas.className = "hero-wave-canvas";
+  waveCanvas.setAttribute("aria-hidden", "true");
+  waveCanvas.setAttribute("role", "presentation");
+
+  const bubbleCanvas = document.createElement("canvas");
+  bubbleCanvas.className = "hero-bubble-canvas";
+  bubbleCanvas.setAttribute("aria-hidden", "true");
+  bubbleCanvas.setAttribute("role", "presentation");
 
   const heroContent = hero.querySelector(".hero-content");
-  hero.insertBefore(canvas, heroContent || null);
+  hero.insertBefore(waveCanvas, heroContent || null);
+  hero.insertBefore(bubbleCanvas, heroContent || null);
 
-  const ctx = canvas.getContext("2d", { alpha: true, desynchronized: true });
-  if (!ctx) {
+  const waveCtx = waveCanvas.getContext("2d", { alpha: true, desynchronized: true });
+  const bubbleCtx = bubbleCanvas.getContext("2d", { alpha: true, desynchronized: true });
+  let ctx = waveCtx;
+  if (!waveCtx || !bubbleCtx) {
     hero.classList.add("hero-bubble-fallback");
-    canvas.remove();
+    waveCanvas.remove();
+    bubbleCanvas.remove();
     return;
   }
 
@@ -59,11 +70,14 @@
     height = Math.max(1, hero.offsetHeight);
     dpr = Math.min(window.devicePixelRatio || 1, 1.6);
 
-    canvas.style.width = "100%";
-    canvas.style.height = (height + spill) + "px";
-    canvas.width = Math.round(width * dpr);
-    canvas.height = Math.round((height + spill) * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    [waveCanvas, bubbleCanvas].forEach((layer) => {
+      layer.style.width = "100%";
+      layer.style.height = (height + spill) + "px";
+      layer.width = Math.round(width * dpr);
+      layer.height = Math.round((height + spill) * dpr);
+    });
+    waveCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    bubbleCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
     draw(performance.now(), true);
   }
 
@@ -180,13 +194,8 @@
   function drawHeroWave(time) {
     const lineCount = 13;
     const waveSpeed = 0.24;
-    const heroRect = hero.getBoundingClientRect();
-    const nextSection = hero.nextElementSibling;
-    const nextSectionTop = nextSection
-      ? nextSection.getBoundingClientRect().top - heroRect.top
-      : height;
-    const waveBottom = Math.max(0, Math.min(height, nextSectionTop));
-    const topY = waveBottom - 56;
+    // Anchor the transition to the hero itself, never to the next section.
+    const topY = height - 56;
     const sampleStep = Math.max(8, Math.min(16, width / 90));
 
     const waveY = (x, index) => {
@@ -201,21 +210,17 @@
     };
 
     ctx.save();
-    // Do not paint the wave over a following section that overlaps the hero
-    // (the mobile advisory label intentionally sits 70px higher).
-    ctx.beginPath();
-    ctx.rect(0, 0, width, waveBottom);
-    ctx.clip();
 
-    // Replace only the lower edge of the photograph with the real page color.
+    // Restore the original wave fill depth; the separate wave canvas sits
+    // below the following section, so this cannot cover its content.
     ctx.beginPath();
     ctx.moveTo(0, waveY(0, 0));
     for (let x = sampleStep; x < width; x += sampleStep) {
       ctx.lineTo(x, waveY(x, 0));
     }
     ctx.lineTo(width, waveY(width, 0));
-    ctx.lineTo(width, waveBottom);
-    ctx.lineTo(0, waveBottom);
+    ctx.lineTo(width, height + spill);
+    ctx.lineTo(0, height + spill);
     ctx.closePath();
     ctx.fillStyle = waveBodyColor;
     ctx.fill();
@@ -246,14 +251,16 @@
     const time = (now - startedAt) / 1000;
     const pulse = Math.max(0, 1 - (now - lastPulse) / 680);
 
-    ctx.clearRect(0, 0, width, height + spill);
+    // Each visual gets its own transparent layer and stacking order.
+    waveCtx.clearRect(0, 0, width, height + spill);
+    bubbleCtx.clearRect(0, 0, width, height + spill);
+    ctx = waveCtx;
+    drawHeroWave(time);
+
     pointerX += (pointerTargetX - pointerX) * 0.045;
     pointerY += (pointerTargetY - pointerY) * 0.045;
 
-    // Paint the white wave first and the glass bubbles afterwards, so
-    // bubbles remain visible when they drift across the hero boundary.
-    drawHeroWave(time);
-
+    ctx = bubbleCtx;
     bubbles.forEach((bubble) => {
       const phaseTime = time * bubble.speed + bubble.phase;
       const floatX = Math.sin(phaseTime) * bubble.dx +
@@ -268,6 +275,7 @@
       const y = bubble.y * height + floatY + lowerDrift + pointerY * 10;
       drawGlassBubble(bubble, x, y, bubble.radius, time, pulse);
     });
+    ctx = waveCtx;
 
     if (!immediate && !reducedMotion && !document.hidden && isVisible) {
       frameId = window.requestAnimationFrame(draw);
@@ -333,7 +341,8 @@
     if (!reducedMotion) start();
   } catch (error) {
     stop();
-    canvas.remove();
+    waveCanvas.remove();
+    bubbleCanvas.remove();
     hero.classList.add("hero-bubble-fallback");
     console.warn("[shawnpita] Floating glass bubbles fell back to CSS:", error);
   }
