@@ -5980,3 +5980,133 @@ body#top[data-page="home"] .sp-visual-hub.fade-section.visible {
 @media (prefers-reduced-motion: reduce) {
   .nova-block > .nova-sticker-stage .nova-sticker { will-change: auto; }
 }
+
+/* ==========================================================
+   HOMEPAGE EDITORIAL TYPE SYSTEM
+   Keep the sections around and below Nova on one consistent
+   Inter-based family, with natural sentence case for headings.
+   Scoped to the homepage so other pages retain their own art direction.
+========================================================== */
+body#top[data-page="home"] .main-container,
+body#top[data-page="home"] .services-intro-MDDR,
+body#top[data-page="home"] #carouselWrapper-MDDR,
+body#top[data-page="home"] .pset,
+body#top[data-page="home"] .reveal-section.fade-section,
+body#top[data-page="home"] .sp-visual-hub,
+body#top[data-page="home"] .sp-home-about {
+  font-family: var(--sp-sans, "Inter", Arial, sans-serif);
+}
+
+body#top[data-page="home"] .main-container :is(h1,h2,h3,p,a,span,b,strong,em,.label,.tag),
+body#top[data-page="home"] .services-intro-MDDR :is(h1,h2,h3,p,a,span,b,strong,em),
+body#top[data-page="home"] #carouselWrapper-MDDR :is(h1,h2,h3,p,a,span,b,strong,em),
+body#top[data-page="home"] .pset :is(h1,h2,h3,p,a,span,b,strong,em),
+body#top[data-page="home"] .reveal-section.fade-section :is(h1,h2,h3,p,a,span,b,strong,em),
+body#top[data-page="home"] .sp-visual-hub :is(h1,h2,h3,p,a,span,b,strong,em),
+body#top[data-page="home"] .sp-home-about :is(h1,h2,h3,p,a,span,b,strong,em) {
+  font-family: var(--sp-sans, "Inter", Arial, sans-serif) !important;
+}
+
+/* Keep editorial labels readable and human instead of shouting in all caps. */
+body#top[data-page="home"] .wat-we-do .label,
+body#top[data-page="home"] .services-intro-copy-MDDR > span,
+body#top[data-page="home"] #carouselWrapper-MDDR .service-kicker-MDDR,
+body#top[data-page="home"] .sp-home-about .sp-eyebrow,
+body#top[data-page="home"] .sp-visual-kicker,
+body#top[data-page="home"] .sp-visual-image-label,
+body#top[data-page="home"] .sp-visual-card-type,
+body#top[data-page="home"] .sp-visual-card-link,
+body#top[data-page="home"] .sp-home-about-mark b {
+  text-transform: none !important;
+  letter-spacing: .055em;
+}
+
+/* A calm, page-matched treatment for the section divider heading. */
+body#top[data-page="home"] .reveal-section.fade-section .reveal-text {
+  display: inline-block;
+  max-width: 100%;
+  margin: 0;
+  padding: 0 0 .08em;
+  color: #1c251d !important;
+  background: none !important;
+  background-image: none !important;
+  -webkit-background-clip: initial !important;
+  background-clip: initial !important;
+  -webkit-text-fill-color: #1c251d !important;
+  -webkit-text-stroke: 0 !important;
+  text-shadow: none !important;
+  transform: none !important;
+  animation: none !important;
+  font-family: var(--sp-sans, "Inter", Arial, sans-serif) !important;
+  font-size: clamp(2.65rem, 6.3vw, 5.6rem);
+  font-weight: 600;
+  line-height: .98;
+  letter-spacing: -.065em;
+  text-align: center;
+  text-transform: none !important;
+  text-wrap: balance;
+}
+
+body#top[data-page="home"] .wat-we-do .label {
+  padding-left: 40px;
+  font-size: .82rem;
+  letter-spacing: .07em;
+}
+
+body#top[data-page="home"] .services-intro-copy-MDDR > span,
+body#top[data-page="home"] .sp-visual-kicker {
+  font-size: .72rem;
+  line-height: 1.45;
+  letter-spacing: .07em;
+}
+
+body#top[data-page="home"] #carouselWrapper-MDDR .service-kicker-MDDR {
+  font-size: .72rem;
+  line-height: 1.45;
+  letter-spacing: .06em;
+}
+
+body#top[data-page="home"] .sp-visual-image-label,
+body#top[data-page="home"] .sp-visual-card-type,
+body#top[data-page="home"] .sp-visual-card-link {
+  letter-spacing: .045em;
+}
+
+body#top[data-page="home"] .sp-home-about .sp-eyebrow {
+  font-size: .72rem;
+  line-height: 1.5;
+  letter-spacing: .075em;
+}
+
+body#top[data-page="home"] .sp-home-about-mark b {
+  font-size: .68rem;
+  line-height: 1.55;
+  font-weight: 600;
+  letter-spacing: .06em;
+}
+
+body#top[data-page="home"] .sp-visual-hub-heading h2,
+body#top[data-page="home"] .sp-home-about h2 {
+  font-family: var(--sp-sans, "Inter", Arial, sans-serif) !important;
+  font-weight: 600;
+  letter-spacing: -.06em;
+}
+
+body#top[data-page="home"] .sp-visual-hub-heading h2 em,
+body#top[data-page="home"] .sp-home-about h2 em {
+  font-family: var(--sp-sans, "Inter", Arial, sans-serif) !important;
+  font-style: italic;
+  font-weight: 500;
+}
+
+@media (max-width: 620px) {
+  body#top[data-page="home"] .reveal-section.fade-section .reveal-text {
+    font-size: clamp(2.1rem, 9vw, 3.1rem);
+    line-height: 1;
+    letter-spacing: -.055em;
+  }
+
+  body#top[data-page="home"] .wat-we-do .label {
+    padding-left: 0;
+  }
+}
