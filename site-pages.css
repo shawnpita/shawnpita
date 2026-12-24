@@ -2337,6 +2337,22 @@ body#top[data-page="home"] .hero .hero-media-clip .hero-image {
   display: block;
 }
 
+body#top[data-page="home"] .hero .hero-media-clip .hero-entrance-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 1;
+  transition: opacity 360ms cubic-bezier(.22, 1, .36, 1);
+  pointer-events: none;
+}
+
+body#top[data-page="home"] .hero.hero-entrance-running .hero-media-clip .hero-image {
+  visibility: hidden !important;
+}
+
 body#top[data-page="home"] .hero .hero-media-clip .parallax-layer {
   z-index: 1;
 }
