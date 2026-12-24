@@ -320,11 +320,13 @@
 
     const typeText = async (element, text, speed) => {
       element.textContent = "";
+      element.classList.add("nova-type-caret");
       for (let index = 0; index < text.length; index += 1) {
         if (cancelled) return;
         element.textContent += text[index];
         await pause(speed + (index % 3 === 1 ? 12 : 0));
       }
+      element.classList.remove("nova-type-caret");
     };
 
     const eraseText = async (element, speed) => {
@@ -410,6 +412,16 @@
         resolve();
       });
       timers.clear();
+      title.classList.remove("nova-type-pending", "nova-type-running", "nova-type-hesitate", "nova-type-complete");
+      [intro, code, bridge, word].forEach((element) => {
+        element.classList.remove("nova-type-caret");
+      });
+      intro.textContent = "I don't just write";
+      code.textContent = "code,";
+      bridge.textContent = " it's my ";
+      word.textContent = "wife.";
+      title.setAttribute("aria-label", "I don't just write code, it's my wife.");
+      delete title.dataset.typingInitialized;
       window.removeEventListener("sp:before-page-swap", onPageSwap);
     };
     window.addEventListener("sp:before-page-swap", onPageSwap);
