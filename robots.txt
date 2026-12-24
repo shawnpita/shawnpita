@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://shawnpita.github.io/shawnpita/sitemap.xml
