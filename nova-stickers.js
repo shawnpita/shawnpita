@@ -145,9 +145,12 @@
 
       // Reveal only while the section is in/near view. Once entered, stickers settle
       // at their own anchors and remain constrained to this section's coordinate system.
+      const visibleHeight = Math.max(
+        0,
+        Math.min(blockRect.bottom, viewportHeight) - Math.max(blockRect.top, 0)
+      );
       const intersection = clamp(
-        (viewportHeight * .94 - blockRect.top) /
-        Math.max(1, viewportHeight * .94 + blockRect.height * .22),
+        visibleHeight / Math.max(1, Math.min(blockRect.height, viewportHeight)),
         0, 1
       );
       const elapsed = entranceElapsed + (entranceStartedAt ? now - entranceStartedAt : 0);
