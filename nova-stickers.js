@@ -187,11 +187,12 @@
         };
         const path = cubicBezier(start, controlOne, controlTwo, anchor, eased);
         const fade = Math.pow(1 - eased, 1.28);
-        const angle = eased * Math.PI * 2 * profile.loops * profile.direction + profile.phase;
+        const phase = Number(sticker.dataset.phase ?? profile.phase);
+        const angle = eased * Math.PI * 2 * profile.loops * profile.direction + phase;
         const x = lerp(path.x + Math.cos(angle) * width * profile.orbitX * fade, anchor.x, eased);
         const y = lerp(path.y + Math.sin(angle) * height * profile.orbitY * fade, anchor.y, eased);
         const rotation = lerp(profile.rotation + Math.sin(angle) * 13 * fade, 0, eased);
-        const scale = lerp(.72 + Math.sin(angle + profile.phase) * .045 * fade, 1, eased);
+        const scale = lerp(.72 + Math.sin(angle + phase) * .045 * fade, 1, eased);
         const opacity = prefersReducedMotion.matches ? 1 : clamp(progress * 4.2, 0, 1);
 
         sticker.style.setProperty("--sticker-x", x.toFixed(2) + "px");
