@@ -59,44 +59,23 @@
   flowSvg.setAttribute("aria-hidden", "true");
   flowSvg.setAttribute("focusable", "false");
   flowSvg.innerHTML = `
-    <defs>
-      <linearGradient id="spHeroFlowStrokeA" x1="0%" y1="0%" x2="100%" y2="0%">
-        <stop offset="0%" stop-color="#9db783" stop-opacity="0.04"/>
-        <stop offset="22%" stop-color="#9db783" stop-opacity="0.36"/>
-        <stop offset="72%" stop-color="#b9cda0" stop-opacity="0.28"/>
-        <stop offset="100%" stop-color="#9db783" stop-opacity="0.04"/>
-      </linearGradient>
-      <linearGradient id="spHeroFlowStrokeB" x1="0%" y1="0%" x2="100%" y2="0%">
-        <stop offset="0%" stop-color="#aab99a" stop-opacity="0.02"/>
-        <stop offset="30%" stop-color="#aab99a" stop-opacity="0.30"/>
-        <stop offset="78%" stop-color="#c5d5b1" stop-opacity="0.22"/>
-        <stop offset="100%" stop-color="#aab99a" stop-opacity="0.02"/>
-      </linearGradient>
-      <linearGradient id="spHeroFlowStrokeC" x1="0%" y1="0%" x2="100%" y2="0%">
-        <stop offset="0%" stop-color="#879b78" stop-opacity="0.02"/>
-        <stop offset="36%" stop-color="#879b78" stop-opacity="0.23"/>
-        <stop offset="76%" stop-color="#b9cda0" stop-opacity="0.16"/>
-        <stop offset="100%" stop-color="#879b78" stop-opacity="0.02"/>
-      </linearGradient>
-    </defs>
     <g fill="none" stroke-linecap="round" stroke-linejoin="round">
       <path d="M0 30 C180 30 180 8 360 8 C540 8 540 48 720 48 C900 48 900 20 1080 20 C1260 20 1260 30 1440 30"
-        stroke="url(#spHeroFlowStrokeA)" stroke-width="1.6" opacity="0.94"/>
+        stroke="#a3b98d" stroke-width="1.5" opacity="0.28"/>
       <path d="M0 30 C180 30 180 8 360 8 C540 8 540 48 720 48 C900 48 900 20 1080 20 C1260 20 1260 30 1440 30"
-        transform="translate(1440 0)" stroke="url(#spHeroFlowStrokeA)" stroke-width="1.6" opacity="0.94"/>
+        transform="translate(1440 0)" stroke="#a3b98d" stroke-width="1.5" opacity="0.28"/>
 
       <path d="M0 60 C180 60 180 43 360 43 C540 43 540 77 720 77 C900 77 900 52 1080 52 C1260 52 1260 60 1440 60"
-        stroke="url(#spHeroFlowStrokeB)" stroke-width="1.2" opacity="0.82"/>
+        stroke="#bac7aa" stroke-width="1.15" opacity="0.21"/>
       <path d="M0 60 C180 60 180 43 360 43 C540 43 540 77 720 77 C900 77 900 52 1080 52 C1260 52 1260 60 1440 60"
-        transform="translate(1440 0)" stroke="url(#spHeroFlowStrokeB)" stroke-width="1.2" opacity="0.82"/>
+        transform="translate(1440 0)" stroke="#bac7aa" stroke-width="1.15" opacity="0.21"/>
 
       <path d="M0 91 C180 91 180 76 360 76 C540 76 540 105 720 105 C900 105 900 84 1080 84 C1260 84 1260 91 1440 91"
-        stroke="url(#spHeroFlowStrokeC)" stroke-width="1" opacity="0.72"/>
+        stroke="#90a37f" stroke-width="0.9" opacity="0.14"/>
       <path d="M0 91 C180 91 180 76 360 76 C540 76 540 105 720 105 C900 105 900 84 1080 84 C1260 84 1260 91 1440 91"
-        transform="translate(1440 0)" stroke="url(#spHeroFlowStrokeC)" stroke-width="1" opacity="0.72"/>
+        transform="translate(1440 0)" stroke="#90a37f" stroke-width="0.9" opacity="0.14"/>
     </g>
   `;
-  hero.insertBefore(flowSvg, bubbleCanvas);
 
   let width = 0;
   let height = 0;
