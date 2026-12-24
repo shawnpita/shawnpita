@@ -5858,7 +5858,7 @@ body#top[data-page="home"] .sp-visual-hub.fade-section.visible {
 .nova-sticker--visual-studio::before { background-position: 0 100%; }
 .nova-sticker--vscode::before { background-position: 100% 100%; }
 
-.nova-sticker--visual-studio { width: clamp(112px, 11vw, 146px); }
+.nova-sticker--visual-studio { width: clamp(128px, 12.5vw, 166px); }
 .nova-sticker--gemini { width: clamp(90px, 9vw, 120px); }
 .nova-sticker--vscode { width: clamp(76px, 7.5vw, 102px); }
 .nova-sticker--terminal { width: clamp(62px, 6vw, 84px); }
@@ -5917,14 +5917,14 @@ body#top[data-page="home"] .sp-visual-hub.fade-section.visible {
 }
 
 @media (max-width: 1200px) and (min-width: 901px) {
-  .nova-sticker--visual-studio { width: clamp(104px, 11vw, 128px); }
+  .nova-sticker--visual-studio { width: clamp(118px, 12vw, 146px); }
   .nova-sticker--gemini { width: clamp(84px, 9vw, 108px); }
   .nova-sticker--vscode { width: clamp(70px, 7.5vw, 90px); }
   .nova-sticker--terminal { width: clamp(58px, 6vw, 74px); }
 }
 
 @media (max-width: 900px) {
-  .nova-sticker--visual-studio { width: clamp(72px, 19vw, 94px); }
+  .nova-sticker--visual-studio { width: clamp(86px, 22vw, 110px); }
   .nova-sticker--gemini { width: clamp(62px, 16vw, 80px); }
   .nova-sticker--vscode { width: clamp(54px, 13.5vw, 68px); }
   .nova-sticker--terminal { width: clamp(42px, 11vw, 56px); }
@@ -5979,4 +5979,41 @@ body#top[data-page="home"] .sp-visual-hub.fade-section.visible {
 }
 @media (prefers-reduced-motion: reduce) {
   .nova-block > .nova-sticker-stage .nova-sticker { will-change: auto; }
+}
+
+
+/* NOVA HEADLINE — in-view typewriter, restrained caret and hesitation. */
+.nova-title .nova-type-intro {
+  color: #320d0d;
+}
+.nova-title .nova-type-copy {
+  color: rgba(255, 255, 255, .434);
+}
+.nova-title .nova-type-caret::after {
+  content: "";
+  display: inline-block;
+  width: .045em;
+  height: .78em;
+  margin-left: .065em;
+  vertical-align: -.045em;
+  border-radius: 2px;
+  background: currentColor;
+  animation: novaTypeCaret .78s steps(1, end) infinite;
+}
+.nova-title .nova-wife-word.nova-type-caret::after {
+  background: #fff;
+}
+.nova-title.nova-type-hesitate .nova-type-caret::after {
+  animation: novaTypeHesitate .56s steps(1, end) 1;
+}
+@keyframes novaTypeCaret {
+  0%, 48% { opacity: 1; }
+  49%, 100% { opacity: 0; }
+}
+@keyframes novaTypeHesitate {
+  0%, 30%, 60% { opacity: 1; }
+  15%, 45%, 100% { opacity: .12; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nova-title .nova-type-caret::after { animation: none; opacity: 1; }
 }
