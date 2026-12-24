@@ -57,13 +57,22 @@
       worldX = rect.right + size * 0.5;
       worldY = rect.top + rect.height * 0.56;
       if (worldX + size * 0.5 > viewportWidth - 12) {
-        worldX = rect.left - size * 0.52;
+        const leftSideCenter = rect.left - size * 0.5;
+        if (leftSideCenter - size * 0.5 > 12) {
+          worldX = leftSideCenter;
+        } else {
+          // Very narrow screens: keep it beside the word without pushing it off-canvas.
+          worldX = clamp(rect.right - size * 0.18, size * 0.5 + 10, viewportWidth - size * 0.5 - 10);
+          worldY = Math.min(rect.bottom + size * 0.52, window.innerHeight - size * 0.5 - 12);
+        }
       }
     } else if (name === "web-card") {
       worldX = rect.right + size * 0.38;
       worldY = rect.top + Math.min(rect.height * 0.25, size * 0.56);
       if (worldX + size * 0.5 > viewportWidth - 12) {
-        worldX = rect.right - size * 0.38;
+        // Tuck against the card's upper-right corner when there's no room outside it.
+        worldX = rect.right - size * 0.22;
+        worldY = rect.top - size * 0.18;
       }
     } else if (name === "explore") {
       worldX = rect.right + size * 0.38;
