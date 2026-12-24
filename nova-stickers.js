@@ -46,7 +46,7 @@
     }
   };
 
-  const getPosition = (target, sticker, stageRect, viewportWidth) => {
+  const getPosition = (target, sticker, viewportWidth) => {
     const size = sticker.offsetWidth || sticker.getBoundingClientRect().width || 1;
     const rect = target.getBoundingClientRect();
     const name = sticker.dataset.anchor;
@@ -61,16 +61,18 @@
         if (leftSideCenter - size * 0.5 > 12) {
           worldX = leftSideCenter;
         } else {
-          // Very narrow screens: keep it beside the word without pushing it off-canvas.
-          worldX = clamp(rect.right - size * 0.18, size * 0.5 + 10, viewportWidth - size * 0.5 - 10);
-          worldY = Math.min(rect.bottom + size * 0.52, window.innerHeight - size * 0.5 - 12);
+          worldX = clamp(
+            rect.right - size * 0.18,
+            size * 0.5 + 10,
+            viewportWidth - size * 0.5 - 10
+          );
+          worldY = rect.bottom + size * 0.52;
         }
       }
     } else if (name === "web-card") {
       worldX = rect.right + size * 0.38;
       worldY = rect.top + Math.min(rect.height * 0.25, size * 0.56);
       if (worldX + size * 0.5 > viewportWidth - 12) {
-        // Tuck against the card's upper-right corner when there's no room outside it.
         worldX = rect.right - size * 0.22;
         worldY = rect.top - size * 0.18;
       }
@@ -85,11 +87,10 @@
     }
 
     worldX = clamp(worldX, size * 0.5 + 10, viewportWidth - size * 0.5 - 10);
-    // Keep Y in document/section space. Clamping it to the viewport would detach
-    // the sticker from its anchor when that part of NOVA scrolls off-screen.
+    // Positions are viewport-space because the sticker layer is fixed to the viewport.
     return {
-      x: worldX - stageRect.left - size * 0.5,
-      y: worldY - stageRect.top - size * 0.5,
+      x: worldX,
+      y: worldY,
       size
     };
   };
@@ -108,6 +109,13 @@
       const exploreButton = block.querySelector(".nova-cta");
       if (!wifeWord || !webCard || !exploreButton) return;
 
+      // Detach the visual layer from the narrow NOVA panel. A viewport overlay
+      // keeps target measurements and rendered coordinates in the same space.
+      if (stage.parentElement !== document.body) {
+        document.body.appendChild(stage);
+      }
+      stage.dataset.globalOverlay = "true";
+      stage._novaOwner = block;
       stage.dataset.motionInitialized = "true";
       stage.classList.add("is-scroll-driven");
 
@@ -117,14 +125,12 @@
       let settled = false;
       let frame = 0;
       let lastScrollY = window.scrollY || document.documentElement.scrollTop || 0;
-      let stageWidth = 1;
-      let stageHeight = 1;
-      let stageRect = stage.getBoundingClientRect();
+      let stageWidth = window.innerWidth || 1;
+      let stageHeight = window.innerHeight || 1;
 
       const measure = () => {
-        stageRect = stage.getBoundingClientRect();
-        stageWidth = stageRect.width || stage.clientWidth || 1;
-        stageHeight = stageRect.height || stage.clientHeight || 1;
+        stageWidth = window.innerWidth || document.documentElement.clientWidth || 1;
+        stageHeight = window.innerHeight || document.documentElement.clientHeight || 1;
       };
 
       const getAnchor = (sticker) => {
@@ -137,9 +143,10 @@
             ? Number(sticker.dataset.mobileY ?? 0.46)
             : Number(sticker.dataset.desktopY ?? 0.48);
           const size = sticker.offsetWidth || 1;
+          const sectionRect = block.getBoundingClientRect();
           return {
-            x: stageWidth * xRatio - size * 0.5,
-            y: stageHeight * yRatio - size * 0.5,
+            x: sectionRect.left + sectionRect.width * xRatio,
+            y: sectionRect.top + sectionRect.height * yRatio,
             size
           };
         }
@@ -149,7 +156,7 @@
           : sticker.dataset.anchor === "explore" ? exploreButton
           : null;
 
-        return target ? getPosition(target, sticker, stageRect, window.innerWidth || 1) : null;
+        return target ? getPosition(target, sticker, window.innerWidth || 1) : null;
       };
 
       const triggerScrollWiggle = (sticker) => {
@@ -259,7 +266,7 @@
           sticker.style.setProperty("--sticker-scale", scale.toFixed(3));
           sticker.style.setProperty("--sticker-opacity", opacity.toFixed(3));
 
-          const screenY = stageRect.top + y + size * 0.5;
+          const screenY = y + size * 0.5;
           const inSectionSector = screenY > -size && screenY < viewportHeight + size;
           if (settled && Math.abs(scrollDelta) > 1 && inSectionSector) {
             triggerScrollWiggle(sticker);
