@@ -308,14 +308,4 @@
   }
 
   document.addEventListener("sp:after-page-swap", boot);
-  document.addEventListener("sp:before-page-swap", () => {
-    document.querySelectorAll(".nova-sticker-stage").forEach((stage) => {
-      const owner = stage._novaOwner;
-      if (owner && owner.isConnected) {
-        // Per-block teardown is handled by its own swap listener.
-        return;
-      }
-      stage.remove();
-    });
-  });
 })();
