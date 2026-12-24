@@ -59,7 +59,7 @@
   flowSvg.setAttribute("aria-hidden", "true");
   flowSvg.setAttribute("focusable", "false");
   flowSvg.innerHTML = `
-    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <g fill="none" stroke-linecap="butt" stroke-linejoin="round">
       <path d="M0 30 C180 30 180 8 360 8 C540 8 540 48 720 48 C900 48 900 20 1080 20 C1260 20 1260 30 1440 30"
         stroke="#a3b98d" stroke-width="1.5" opacity="0.28"/>
       <path d="M0 30 C180 30 180 8 360 8 C540 8 540 48 720 48 C900 48 900 20 1080 20 C1260 20 1260 30 1440 30"
