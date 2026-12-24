@@ -85,7 +85,8 @@
     }
 
     worldX = clamp(worldX, size * 0.5 + 10, viewportWidth - size * 0.5 - 10);
-    worldY = clamp(worldY, 12, window.innerHeight - 12);
+    // Keep Y in document/section space. Clamping it to the viewport would detach
+    // the sticker from its anchor when that part of NOVA scrolls off-screen.
     return {
       x: worldX - stageRect.left - size * 0.5,
       y: worldY - stageRect.top - size * 0.5,
