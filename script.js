@@ -201,7 +201,7 @@ if (hero && heroImg && !heroReduceMotion && heroFinePointer) {
       const copy3 = document.getElementById('copy3');
       const copy4 = document.getElementById('copy4');
 
-      const text = "SHAkAA";
+      const text = "SHAWNPITA";
       let i = 0;
       const typeSpeed = 60;
 
