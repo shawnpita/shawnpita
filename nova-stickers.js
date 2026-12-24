@@ -87,7 +87,7 @@
         // Nudge the larger purple VS sticker further right, but keep its full body
         // inside the Nova element's right boundary.
         x = Math.min(rect.right + size * .72, elementRightSafeX);
-        y = rect.top + rect.height * .56 - size * (mobile ? .20 : .16);
+        y = rect.top + rect.height * .56;
       } else if (key === "gemini") {
         // Always choose the card's right side. If there is little room, clamp to
         // the screen's right safe edge instead of flipping the icon to the left.
