@@ -2353,6 +2353,28 @@ body#top[data-page="home"] .hero .hero-wave-canvas {
   pointer-events: none;
 }
 
+/* Secondary SVG ribbons sit within the white spill, under the bubbles.
+   Their rightward loop opposes the primary canvas wave's leftward phase drift. */
+body#top[data-page="home"] .hero .hero-flow-waves {
+  position: absolute;
+  top: calc(100% - 60px);
+  left: 0;
+  z-index: 6;
+  display: block;
+  width: 200%;
+  height: 128px;
+  overflow: visible;
+  pointer-events: none;
+  transform: translate3d(-50%, 0, 0);
+  animation: sp-hero-flow-right 44s linear infinite;
+  will-change: transform;
+}
+
+@keyframes sp-hero-flow-right {
+  from { transform: translate3d(-50%, 0, 0); }
+  to { transform: translate3d(0, 0, 0); }
+}
+
 body#top[data-page="home"] .hero .hero-bubble-canvas {
   position: absolute;
   top: 0;
@@ -2386,6 +2408,11 @@ body#top[data-page="home"] .hero.hero-bubble-fallback .floating-shape {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  body#top[data-page="home"] .hero .hero-flow-waves {
+    animation: none !important;
+    transform: none !important;
+    will-change: auto;
+  }
   body#top[data-page="home"] .hero .floating-shape {
     animation: none !important;
     transition: none !important;
