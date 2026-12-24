@@ -12,7 +12,7 @@
   if (!hero) return;
 
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const waveBodyColor = getComputedStyle(document.documentElement).getPropertyValue("--sp-bg").trim() || "#090b0a";
+  const waveBodyColor = getComputedStyle(document.body).backgroundColor || "#fff";
   const spill = 112; // Maximum visible bubble canvas extension below the hero.
   const bubbles = [
     { x: 0.575, y: 0.555, radius: 43, dx: 40, dy: 34, phase: 0.3, speed: 0.34, spill: 0 },
