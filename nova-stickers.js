@@ -232,7 +232,7 @@
       window.removeEventListener("orientationchange", onResize);
       document.removeEventListener("visibilitychange", onDocumentVisibility);
       document.removeEventListener("sp:before-page-swap", onPageSwap);
-      document.removeEventListener("sp:after-page-swap", boot);
+      
       if (stage.parentElement !== block) block.appendChild(stage);
       stage.classList.remove("is-scroll-driven");
       stage.removeAttribute("data-motion-initialized");
