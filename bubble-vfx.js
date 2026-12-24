@@ -12,6 +12,7 @@
   if (!hero) return;
 
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const waveBodyColor = getComputedStyle(document.documentElement).getPropertyValue("--sp-bg").trim() || "#090b0a";
   const spill = 112; // Maximum visible bubble canvas extension below the hero.
   const bubbles = [
     { x: 0.575, y: 0.555, radius: 43, dx: 40, dy: 34, phase: 0.3, speed: 0.34, spill: 0 },
@@ -174,6 +175,61 @@
     ctx.restore();
   }
 
+  // Draw the hero-to-page transition on the existing canvas. Only this
+  // wave uses the slower .24 speed; the glass bubbles keep their own timing.
+  function drawHeroWave(time) {
+    const lineCount = 13;
+    const waveSpeed = 0.24;
+    const topY = height - 56;
+    const sampleStep = Math.max(8, Math.min(16, width / 90));
+
+    const waveY = (x, index) => {
+      const progress = width > 0 ? x / width : 0;
+      const phase = index * 0.24;
+      const drift = time * waveSpeed;
+      const amplitude = 11 + index * 0.12;
+
+      return topY + index * 4.55
+        + Math.sin(progress * Math.PI * 3.6 + drift + phase) * amplitude
+        + Math.sin(progress * Math.PI * 7.2 - drift * 0.62 + phase * 1.35) * 3.1;
+    };
+
+    ctx.save();
+
+    // Replace only the lower edge of the photograph with the real page color.
+    ctx.beginPath();
+    ctx.moveTo(0, waveY(0, 0));
+    for (let x = sampleStep; x < width; x += sampleStep) {
+      ctx.lineTo(x, waveY(x, 0));
+    }
+    ctx.lineTo(width, waveY(width, 0));
+    ctx.lineTo(width, height + spill);
+    ctx.lineTo(0, height + spill);
+    ctx.closePath();
+    ctx.fillStyle = waveBodyColor;
+    ctx.fill();
+
+    // Fine, layered contours echo the reference without making the edge busy.
+    for (let index = 0; index < lineCount; index += 1) {
+      ctx.beginPath();
+      ctx.moveTo(0, waveY(0, index));
+      for (let x = sampleStep; x < width; x += sampleStep) {
+        ctx.lineTo(x, waveY(x, index));
+      }
+      ctx.lineTo(width, waveY(width, index));
+      ctx.strokeStyle = index === 0
+        ? "rgba(240, 239, 232, 0.34)"
+        : (index % 3 === 0
+          ? "rgba(197, 223, 139, 0.13)"
+          : "rgba(240, 239, 232, 0.085)");
+      ctx.lineWidth = index === 0 ? 1.35 : 0.8;
+      ctx.lineCap = "round";
+      ctx.stroke();
+    }
+
+    ctx.restore();
+  }
+
   function draw(now, immediate = false) {
     if (!width || !height) return;
     const time = (now - startedAt) / 1000;
@@ -197,6 +253,8 @@
       const y = bubble.y * height + floatY + lowerDrift + pointerY * 10;
       drawGlassBubble(bubble, x, y, bubble.radius, time, pulse);
     });
+
+    drawHeroWave(time);
 
     if (!immediate && !reducedMotion && !document.hidden && isVisible) {
       frameId = window.requestAnimationFrame(draw);
