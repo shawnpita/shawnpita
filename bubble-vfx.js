@@ -180,7 +180,13 @@
   function drawHeroWave(time) {
     const lineCount = 13;
     const waveSpeed = 0.24;
-    const topY = height - 56;
+    const heroRect = hero.getBoundingClientRect();
+    const nextSection = hero.nextElementSibling;
+    const nextSectionTop = nextSection
+      ? nextSection.getBoundingClientRect().top - heroRect.top
+      : height;
+    const waveBottom = Math.max(0, Math.min(height, nextSectionTop));
+    const topY = waveBottom - 56;
     const sampleStep = Math.max(8, Math.min(16, width / 90));
 
     const waveY = (x, index) => {
@@ -195,6 +201,11 @@
     };
 
     ctx.save();
+    // Do not paint the wave over a following section that overlaps the hero
+    // (the mobile advisory label intentionally sits 70px higher).
+    ctx.beginPath();
+    ctx.rect(0, 0, width, waveBottom);
+    ctx.clip();
 
     // Replace only the lower edge of the photograph with the real page color.
     ctx.beginPath();
@@ -203,8 +214,8 @@
       ctx.lineTo(x, waveY(x, 0));
     }
     ctx.lineTo(width, waveY(width, 0));
-    ctx.lineTo(width, height + spill);
-    ctx.lineTo(0, height + spill);
+    ctx.lineTo(width, waveBottom);
+    ctx.lineTo(0, waveBottom);
     ctx.closePath();
     ctx.fillStyle = waveBodyColor;
     ctx.fill();
@@ -239,6 +250,10 @@
     pointerX += (pointerTargetX - pointerX) * 0.045;
     pointerY += (pointerTargetY - pointerY) * 0.045;
 
+    // Paint the white wave first and the glass bubbles afterwards, so
+    // bubbles remain visible when they drift across the hero boundary.
+    drawHeroWave(time);
+
     bubbles.forEach((bubble) => {
       const phaseTime = time * bubble.speed + bubble.phase;
       const floatX = Math.sin(phaseTime) * bubble.dx +
@@ -253,8 +268,6 @@
       const y = bubble.y * height + floatY + lowerDrift + pointerY * 10;
       drawGlassBubble(bubble, x, y, bubble.radius, time, pulse);
     });
-
-    drawHeroWave(time);
 
     if (!immediate && !reducedMotion && !document.hidden && isVisible) {
       frameId = window.requestAnimationFrame(draw);
