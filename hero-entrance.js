@@ -114,8 +114,6 @@
       precision mediump float;
 
       uniform sampler2D uImage;
-      uniform vec2 uResolution;
-      uniform vec2 uImageSize;
       uniform vec4 uImageRect;
       uniform vec2 uCenter;
       uniform vec2 uCoverScale;
@@ -204,7 +202,6 @@
     else coverY = imageAspect / boxAspect;
 
     gl.uniform2f(uniforms.coverScale, coverX, coverY);
-    gl.uniform2f(uniforms.imageSize, image.naturalWidth, image.naturalHeight);
   }
 
   function resize(uniforms) {
@@ -299,8 +296,6 @@
       gl.vertexAttribPointer(position, 2, gl.FLOAT, false, 0, 0);
 
       const uniforms = {
-        resolution: gl.getUniformLocation(program, "uResolution"),
-        imageSize: gl.getUniformLocation(program, "uImageSize"),
         imageRect: gl.getUniformLocation(program, "uImageRect"),
         center: gl.getUniformLocation(program, "uCenter"),
         coverScale: gl.getUniformLocation(program, "uCoverScale"),
@@ -404,8 +399,25 @@
 
   // Start preparation as soon as this early, deferred script executes.
   // The shader is ready before the logo intro clears; reloads have no wait.
-  prepareAndPlay().catch((error) => {
-    completed = true;
-    console.warn("[shawnpita] Hero image entrance could not start:", error);
-  });
+  const beginWhenVisible = () => {
+    if (document.visibilityState === "visible") {
+      prepareAndPlay().catch((error) => {
+        completed = true;
+        console.warn("[shawnpita] Hero image entrance could not start:", error);
+      });
+      return;
+    }
+
+    const onVisibilityChange = () => {
+      if (document.visibilityState !== "visible") return;
+      document.removeEventListener("visibilitychange", onVisibilityChange);
+      prepareAndPlay().catch((error) => {
+        completed = true;
+        console.warn("[shawnpita] Hero image entrance could not start:", error);
+      });
+    };
+    document.addEventListener("visibilitychange", onVisibilityChange);
+  };
+
+  beginWhenVisible();
 })();
