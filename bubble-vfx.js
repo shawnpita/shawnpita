@@ -80,18 +80,20 @@
       </linearGradient>
     </defs>
     <g fill="none" stroke-linecap="round" stroke-linejoin="round">
-      <path
-        d="M0 30 C180 30 180 8 360 8 C540 8 540 48 720 48 C900 48 900 20 1080 20 C1260 20 1260 30 1440 30
-           M1440 30 C1620 30 1620 8 1800 8 C1980 8 1980 48 2160 48 C2340 48 2340 20 2520 20 C2700 20 2700 30 2880 30"
+      <path d="M0 30 C180 30 180 8 360 8 C540 8 540 48 720 48 C900 48 900 20 1080 20 C1260 20 1260 30 1440 30"
         stroke="url(#spHeroFlowStrokeA)" stroke-width="1.6" opacity="0.94"/>
-      <path
-        d="M0 60 C180 60 180 43 360 43 C540 43 540 77 720 77 C900 77 900 52 1080 52 C1260 52 1260 60 1440 60
-           M1440 60 C1620 60 1620 43 1800 43 C1980 43 1980 77 2160 77 C2340 77 2340 52 2520 52 C2700 52 2700 60 2880 60"
+      <path d="M0 30 C180 30 180 8 360 8 C540 8 540 48 720 48 C900 48 900 20 1080 20 C1260 20 1260 30 1440 30"
+        transform="translate(1440 0)" stroke="url(#spHeroFlowStrokeA)" stroke-width="1.6" opacity="0.94"/>
+
+      <path d="M0 60 C180 60 180 43 360 43 C540 43 540 77 720 77 C900 77 900 52 1080 52 C1260 52 1260 60 1440 60"
         stroke="url(#spHeroFlowStrokeB)" stroke-width="1.2" opacity="0.82"/>
-      <path
-        d="M0 91 C180 91 180 76 360 76 C540 76 540 105 720 105 C900 105 900 84 1080 84 C1260 84 1260 91 1440 91
-           M1440 91 C1620 91 1620 76 1800 76 C1980 76 1980 105 2160 105 C2340 105 2340 84 2520 84 C2700 84 2700 91 2880 91"
+      <path d="M0 60 C180 60 180 43 360 43 C540 43 540 77 720 77 C900 77 900 52 1080 52 C1260 52 1260 60 1440 60"
+        transform="translate(1440 0)" stroke="url(#spHeroFlowStrokeB)" stroke-width="1.2" opacity="0.82"/>
+
+      <path d="M0 91 C180 91 180 76 360 76 C540 76 540 105 720 105 C900 105 900 84 1080 84 C1260 84 1260 91 1440 91"
         stroke="url(#spHeroFlowStrokeC)" stroke-width="1" opacity="0.72"/>
+      <path d="M0 91 C180 91 180 76 360 76 C540 76 540 105 720 105 C900 105 900 84 1080 84 C1260 84 1260 91 1440 91"
+        transform="translate(1440 0)" stroke="url(#spHeroFlowStrokeC)" stroke-width="1" opacity="0.72"/>
     </g>
   `;
   hero.insertBefore(flowSvg, bubbleCanvas);
