@@ -39,6 +39,9 @@
   const getAnchor = (block, stage, sticker, targets, mobile) => {
     const stageRect = stage.getBoundingClientRect();
     const size = sticker.offsetWidth || 1;
+    const viewportWidth = window.innerWidth || document.documentElement.clientWidth || 1;
+    const viewportRight = viewportWidth - stageRect.left;
+    const viewportLeft = 8 - stageRect.left;
     const key = sticker.dataset.anchor;
 
     if (key === "gemini") {
@@ -63,9 +66,9 @@
     if (key === "wife") {
       x = rect.right + size * .50;
       y = rect.top + rect.height * .56;
-      if (x + size * .5 > stageRect.width - 10) {
+      if (x + size * .5 > viewportRight - 10) {
         x = rect.left - size * .46;
-        if (x - size * .5 < 10) {
+        if (x - size * .5 < viewportLeft) {
           x = rect.right - size * .12;
           y = rect.bottom + size * .52;
         }
@@ -87,8 +90,7 @@
     // Clamp against the viewport, not the narrower stage, so stickers can sit beside
     // their real targets without being shoved back toward the centre of the panel.
     const minX = size * .5 + 8 - stageRect.left;
-    const maxX = (window.innerWidth || document.documentElement.clientWidth || 1) -
-      stageRect.left - size * .5 - 8;
+    const maxX = viewportWidth - stageRect.left - size * .5 - 8;
     const safeMinX = Math.min(minX, maxX);
     const safeMaxX = Math.max(minX, maxX);
     const maxY = Math.max(size * .5 + 8, stageRect.height - size * .5 - 8);
@@ -146,8 +148,11 @@
         Math.max(1, viewportHeight * .94 + blockRect.height * .22),
         0, 1
       );
-      const entrance = hasEntered ? 1 : easeOutQuint(clamp((now - startTime) / entranceDuration, 0, 1));
-      if (intersection > .015) hasEntered = true;
+      const elapsed = entranceElapsed + (entranceStartedAt ? now - entranceStartedAt : 0);
+      const entranceRaw = hasEntered
+        ? clamp(elapsed / entranceDuration(), 0, 1)
+        : 0;
+      const entrance = easeOutQuint(entranceRaw);
 
       const currentScrollY = window.scrollY || 0;
       const scrollDelta = currentScrollY - lastScrollY;
