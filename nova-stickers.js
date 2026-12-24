@@ -154,8 +154,8 @@
         // Scrub each logo against its own target's position in the viewport:
         // it starts as that target enters from the bottom and lands around mid-screen.
         const targetScreenY = stageRect.top + anchor.y;
-        const activationLine = viewportHeight * .96;
-        const landingLine = viewportHeight * .44;
+        const activationLine = viewportHeight * 1.12;
+        const landingLine = viewportHeight * .18;
         const scrollProgress = clamp(
           (activationLine - targetScreenY) / Math.max(1, activationLine - landingLine),
           0, 1
