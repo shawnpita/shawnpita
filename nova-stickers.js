@@ -76,14 +76,14 @@
     } else if (key === "web-card") {
       x = rect.right + size * .38;
       y = rect.top + Math.min(rect.height * .25, size * .56);
-      if (x + size * .5 > stageRect.width - 10) {
-        x = rect.right - size * .22;
+      if (x + size * .5 > viewportRight - 10) {
+        x = rect.left - size * .52;
         y = rect.top - size * .18;
       }
     } else {
       x = rect.right + size * .38;
       y = rect.top + rect.height * .5;
-      if (x + size * .5 > stageRect.width - 10) x = rect.left - size * .38;
+      if (x + size * .5 > viewportRight - 10) x = rect.left - size * .38;
     }
 
     // The card grid intentionally extends beyond the Nova panel on desktop.
