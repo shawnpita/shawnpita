@@ -51,6 +51,51 @@
     return;
   }
 
+  // Three quiet SVG ribbons move right while the primary canvas wave moves left.
+  const flowSvg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  flowSvg.classList.add("hero-flow-waves");
+  flowSvg.setAttribute("viewBox", "0 0 2880 128");
+  flowSvg.setAttribute("preserveAspectRatio", "none");
+  flowSvg.setAttribute("aria-hidden", "true");
+  flowSvg.setAttribute("focusable", "false");
+  flowSvg.innerHTML = `
+    <defs>
+      <linearGradient id="spHeroFlowStrokeA" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#9db783" stop-opacity="0.04"/>
+        <stop offset="22%" stop-color="#9db783" stop-opacity="0.36"/>
+        <stop offset="72%" stop-color="#b9cda0" stop-opacity="0.28"/>
+        <stop offset="100%" stop-color="#9db783" stop-opacity="0.04"/>
+      </linearGradient>
+      <linearGradient id="spHeroFlowStrokeB" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#aab99a" stop-opacity="0.02"/>
+        <stop offset="30%" stop-color="#aab99a" stop-opacity="0.30"/>
+        <stop offset="78%" stop-color="#c5d5b1" stop-opacity="0.22"/>
+        <stop offset="100%" stop-color="#aab99a" stop-opacity="0.02"/>
+      </linearGradient>
+      <linearGradient id="spHeroFlowStrokeC" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#879b78" stop-opacity="0.02"/>
+        <stop offset="36%" stop-color="#879b78" stop-opacity="0.23"/>
+        <stop offset="76%" stop-color="#b9cda0" stop-opacity="0.16"/>
+        <stop offset="100%" stop-color="#879b78" stop-opacity="0.02"/>
+      </linearGradient>
+    </defs>
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path
+        d="M0 30 C180 30 180 8 360 8 C540 8 540 48 720 48 C900 48 900 20 1080 20 C1260 20 1260 30 1440 30
+           M1440 30 C1620 30 1620 8 1800 8 C1980 8 1980 48 2160 48 C2340 48 2340 20 2520 20 C2700 20 2700 30 2880 30"
+        stroke="url(#spHeroFlowStrokeA)" stroke-width="1.6" opacity="0.94"/>
+      <path
+        d="M0 60 C180 60 180 43 360 43 C540 43 540 77 720 77 C900 77 900 52 1080 52 C1260 52 1260 60 1440 60
+           M1440 60 C1620 60 1620 43 1800 43 C1980 43 1980 77 2160 77 C2340 77 2340 52 2520 52 C2700 52 2700 60 2880 60"
+        stroke="url(#spHeroFlowStrokeB)" stroke-width="1.2" opacity="0.82"/>
+      <path
+        d="M0 91 C180 91 180 76 360 76 C540 76 540 105 720 105 C900 105 900 84 1080 84 C1260 84 1260 91 1440 91
+           M1440 91 C1620 91 1620 76 1800 76 C1980 76 1980 105 2160 105 C2340 105 2340 84 2520 84 C2700 84 2700 91 2880 91"
+        stroke="url(#spHeroFlowStrokeC)" stroke-width="1" opacity="0.72"/>
+    </g>
+  `;
+  hero.insertBefore(flowSvg, bubbleCanvas);
+
   let width = 0;
   let height = 0;
   let dpr = 1;
@@ -343,6 +388,7 @@
     stop();
     waveCanvas.remove();
     bubbleCanvas.remove();
+    flowSvg.remove();
     hero.classList.add("hero-bubble-fallback");
     console.warn("[shawnpita] Floating glass bubbles fell back to CSS:", error);
   }
