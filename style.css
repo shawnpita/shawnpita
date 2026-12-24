@@ -6039,17 +6039,6 @@ body#top[data-page="home"] #carouselWrapper-MDDR .service-kicker-MDDR {
    HOMEPAGE DETAIL POLISH — Nova / showcase / archive footer
 ========================================================== */
 
-/* Let the purple VS Code sticker peek above the visual card edge. */
-@media (min-width: 901px) {
-  body#top[data-page="home"] .nova-sticker--visual-studio {
-    margin-top: clamp(-42px, -2.6vw, -22px);
-  }
-}
-@media (max-width: 900px) {
-  body#top[data-page="home"] .nova-sticker--visual-studio {
-    margin-top: clamp(-30px, -6vw, -18px);
-  }
-}
 
 /* Open booklet content expands to the left, away from the phone.
    Keep the cover hinge and the phone in their existing positions. */
