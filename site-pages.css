@@ -2345,12 +2345,19 @@ body#top[data-page="home"] .hero .hero-media-clip .hero-entrance-canvas {
   width: 100%;
   height: 100%;
   opacity: 1;
-  transition: opacity 360ms cubic-bezier(.22, 1, .36, 1);
+  transition: opacity 820ms cubic-bezier(.22, 1, .36, 1);
+  will-change: opacity;
   pointer-events: none;
 }
 
 body#top[data-page="home"] .hero.hero-entrance-running .hero-media-clip .hero-image {
   visibility: hidden !important;
+}
+
+/* Keep the native photograph revealed beneath the exact-matched shader layer. */
+body#top[data-page="home"] .hero.hero-entrance-handoff .hero-media-clip .hero-entrance-canvas {
+  opacity: 0;
+  transition: opacity 820ms cubic-bezier(.22, 1, .36, 1);
 }
 
 body#top[data-page="home"] .hero .hero-media-clip .parallax-layer {
