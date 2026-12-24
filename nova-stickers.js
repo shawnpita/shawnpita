@@ -4,7 +4,9 @@
   const ROOT_SELECTOR = ".nova-block";
   const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
   const lerp = (start, end, amount) => start + (end - start) * amount;
-  const easeOutQuint = (value) => 1 - Math.pow(1 - value, 5);
+  const easeInOutCubic = (value) => value < .5
+    ? 4 * value * value * value
+    : 1 - Math.pow(-2 * value + 2, 3) / 2;
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   // Each sticker gets a distinct route, but all routes terminate at a live DOM anchor.
@@ -152,7 +154,7 @@
       const entranceRaw = hasEntered
         ? clamp(elapsed / entranceDuration(), 0, 1)
         : 0;
-      const entrance = easeOutQuint(entranceRaw);
+      const entrance = entranceRaw;
 
       const currentScrollY = window.scrollY || 0;
       const scrollDelta = currentScrollY - lastScrollY;
@@ -167,7 +169,7 @@
         const delay = clamp(Number(sticker.dataset.delay) || index * .065, 0, .38);
         const localProgress = clamp((entrance - delay) / (1 - delay * .45), 0, 1);
         const progress = prefersReducedMotion.matches ? 1 : localProgress;
-        const eased = easeOutQuint(progress);
+        const eased = easeInOutCubic(progress);
 
         const width = stageRect.width || viewportWidth;
         const height = stageRect.height || Math.max(block.scrollHeight, 1);
