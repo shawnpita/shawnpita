@@ -2341,6 +2341,18 @@ body#top[data-page="home"] .hero .hero-media-clip .parallax-layer {
   z-index: 1;
 }
 
+body#top[data-page="home"] .hero .hero-wave-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 5;
+  display: block;
+  width: 100%;
+  height: calc(100% + 112px);
+  overflow: visible;
+  pointer-events: none;
+}
+
 body#top[data-page="home"] .hero .hero-bubble-canvas {
   position: absolute;
   top: 0;
