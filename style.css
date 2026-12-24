@@ -6033,3 +6033,126 @@ body#top[data-page="home"] #carouselWrapper-MDDR .service-kicker-MDDR {
     padding-left: 0;
   }
 }
+
+
+/* ==========================================================
+   HOMEPAGE DETAIL POLISH — Nova / showcase / archive footer
+========================================================== */
+
+/* Let the purple VS Code sticker peek above the visual card edge. */
+@media (min-width: 901px) {
+  body#top[data-page="home"] .nova-sticker--visual-studio {
+    margin-top: clamp(-42px, -2.6vw, -22px);
+  }
+}
+@media (max-width: 900px) {
+  body#top[data-page="home"] .nova-sticker--visual-studio {
+    margin-top: clamp(-30px, -6vw, -18px);
+  }
+}
+
+/* Open booklet content expands to the left, away from the phone.
+   Keep the cover hinge and the phone in their existing positions. */
+body#top[data-page="home"] .book:hover .book-main,
+body#top[data-page="home"] .book:focus-within .book-main {
+  transform: translateZ(20px) rotateY(-15deg) translateX(-118px);
+}
+body#top[data-page="home"] .book:hover .book-inside,
+body#top[data-page="home"] .book:focus-within .book-inside {
+  transform: translateZ(0) translateX(10px);
+}
+body#top[data-page="home"] .book:hover,
+body#top[data-page="home"] .book:focus-within {
+  transform: rotateZ(1deg);
+}
+@media (max-width: 900px) {
+  body#top[data-page="home"] .book:hover .book-main,
+  body#top[data-page="home"] .book:focus-within .book-main {
+    transform: translateZ(15px) rotateY(-12deg) translateX(-88px);
+  }
+}
+@media (max-width: 600px) {
+  body#top[data-page="home"] .book:hover .book-main,
+  body#top[data-page="home"] .book:focus-within .book-main {
+    transform: translateZ(10px) rotateY(-10deg) translateX(-72px);
+  }
+}
+@media (max-width: 400px) {
+  body#top[data-page="home"] .book:hover .book-main,
+  body#top[data-page="home"] .book:focus-within .book-main {
+    transform: translateZ(8px) rotateY(-8deg) translateX(-58px);
+  }
+}
+
+/* Remove the decorative arrow appended to both booklet and phone links. */
+body#top[data-page="home"] .showcase .glow-btn::after {
+  content: none !important;
+  display: none !important;
+}
+
+/* Mobile slideshow glass bubbles drift through the card's open space,
+   rather than hovering against the left or right edge. */
+@media (max-width: 720px) {
+  body#top[data-page="home"] .hero {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  body#top[data-page="home"] .hero .floating-shape {
+    right: auto !important;
+    bottom: auto !important;
+    left: var(--bubble-mobile-x, 50%) !important;
+    top: var(--bubble-mobile-y, 50%) !important;
+    animation: sp-mobile-bubble-drift var(--bubble-mobile-duration, 12s) ease-in-out infinite !important;
+    animation-delay: var(--bubble-mobile-delay, 0s) !important;
+    will-change: transform;
+  }
+  body#top[data-page="home"] .hero .shape1 {
+    --bubble-mobile-x: 19%;
+    --bubble-mobile-y: 27%;
+    --bubble-mobile-duration: 13s;
+    --bubble-mobile-delay: -2s;
+  }
+  body#top[data-page="home"] .hero .shape2 {
+    --bubble-mobile-x: 76%;
+    --bubble-mobile-y: 43%;
+    --bubble-mobile-duration: 15s;
+    --bubble-mobile-delay: -6s;
+  }
+  body#top[data-page="home"] .hero .shape3 {
+    --bubble-mobile-x: 43%;
+    --bubble-mobile-y: 61%;
+    --bubble-mobile-duration: 11s;
+    --bubble-mobile-delay: -4s;
+  }
+  body#top[data-page="home"] .hero .shape4 {
+    --bubble-mobile-x: 82%;
+    --bubble-mobile-y: 76%;
+    --bubble-mobile-duration: 16s;
+    --bubble-mobile-delay: -8s;
+  }
+  body#top[data-page="home"] .hero .shape5 {
+    --bubble-mobile-x: 23%;
+    --bubble-mobile-y: 83%;
+    --bubble-mobile-duration: 14s;
+    --bubble-mobile-delay: -5s;
+  }
+  body#top[data-page="home"] .hero .shape6 {
+    --bubble-mobile-x: 58%;
+    --bubble-mobile-y: 19%;
+    --bubble-mobile-duration: 12.5s;
+    --bubble-mobile-delay: -7s;
+  }
+}
+@keyframes sp-mobile-bubble-drift {
+  0%, 100% { transform: translate3d(-50%, -50%, 0) rotate(-4deg) scale(.96); }
+  25% { transform: translate3d(calc(-50% + 20px), calc(-50% - 13px), 0) rotate(3deg) scale(1.03); }
+  50% { transform: translate3d(calc(-50% - 12px), calc(-50% - 25px), 0) rotate(6deg) scale(1.06); }
+  75% { transform: translate3d(calc(-50% + 13px), calc(-50% + 11px), 0) rotate(-2deg) scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  body#top[data-page="home"] .hero .floating-shape {
+    animation: none !important;
+    transform: translate(-50%, -50%);
+  }
+}
