@@ -5945,3 +5945,35 @@ body#top[data-page="home"] .sp-visual-hub.fade-section.visible {
   }
   .nova-sticker-stage.is-scroll-driven .nova-sticker { will-change: auto; }
 }
+/* NOVA STICKER CONTAINMENT
+   The stage stays inside .nova-block. Its coordinates are section-local, never viewport-global. */
+.nova-block { position: relative; isolation: isolate; }
+.nova-block > .nova-sticker-stage {
+  position: absolute;
+  z-index: 8;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.nova-block > .nova-sticker-stage .nova-sticker { pointer-events: auto; }
+.nova-block > .nova-sticker-stage.is-scroll-driven .nova-sticker {
+  left: 0;
+  top: 0;
+  opacity: var(--sticker-opacity, 0);
+  transform: translate3d(var(--sticker-x, 0px), var(--sticker-y, 0px), 0)
+    translate(-50%, -50%) rotate(var(--sticker-rotation, 0deg)) scale(var(--sticker-scale, 1));
+  will-change: transform, opacity;
+}
+.nova-block > .nova-sticker-stage:not(.is-scroll-driven) .nova-sticker {
+  left: var(--fallback-x, 50%);
+  top: var(--fallback-y, 50%);
+}
+@media (max-width: 900px) {
+  .nova-block > .nova-sticker-stage .nova-sticker { filter: drop-shadow(0 7px 12px rgba(27,18,44,.14)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nova-block > .nova-sticker-stage .nova-sticker { will-change: auto; }
+}
