@@ -34,6 +34,7 @@
   let completed = false;
   let disposed = false;
   let resizeObserver = null;
+  let fallbackResizeHandler = null;
 
   function waitForIntro() {
     const overlay = document.getElementById("intro-overlay");
@@ -232,6 +233,7 @@
     frameId = 0;
     if (handoffTimer) window.clearTimeout(handoffTimer);
     resizeObserver?.disconnect();
+    if (fallbackResizeHandler) window.removeEventListener("resize", fallbackResizeHandler);
 
     if (gl && !gl.isContextLost()) {
       if (texture) gl.deleteTexture(texture);
@@ -333,14 +335,10 @@
           resizeObserver = new ResizeObserver(() => resize(uniforms));
           resizeObserver.observe(media);
         } else {
-          window.addEventListener("resize", onResize, { passive: true });
+          fallbackResizeHandler = () => resize(uniforms);
+          window.addEventListener("resize", fallbackResizeHandler, { passive: true });
         }
 
-        function onResize() {
-          resize(uniforms);
-        }
-
-        let previousTime = 0;
         const beganAt = performance.now();
 
         const render = (now) => {
@@ -376,7 +374,6 @@
             return;
           }
 
-          previousTime = now;
           frameId = requestAnimationFrame(render);
         };
 
