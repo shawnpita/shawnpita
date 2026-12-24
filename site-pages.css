@@ -2314,8 +2314,10 @@ body#top[data-page="home"] .phone-overlay .glow-btn:focus-visible {
 /* HOME HERO — preserve the photo; let only decorative bubbles overflow. */
 body#top[data-page="home"] .hero {
   position: relative;
-  z-index: 2;
-  isolation: isolate;
+  /* Let the bubble canvas participate in the page stack so it can spill
+     over the next section without raising the whole hero above it. */
+  z-index: auto;
+  isolation: auto;
   overflow: visible !important;
 }
 
@@ -2343,7 +2345,8 @@ body#top[data-page="home"] .hero .hero-bubble-canvas {
   position: absolute;
   top: 0;
   left: 0;
-  z-index: 5;
+  /* Above the advisory label, but below the hero copy and fixed navigation. */
+  z-index: 21;
   display: block;
   width: 100%;
   height: calc(100% + 112px);
@@ -2353,7 +2356,7 @@ body#top[data-page="home"] .hero .hero-bubble-canvas {
 
 body#top[data-page="home"] .hero .hero-content {
   position: absolute;
-  z-index: 10;
+  z-index: 22;
 }
 
 /* No low-detail bubble flash while the transparent glass renderer starts. */
