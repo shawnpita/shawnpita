@@ -217,7 +217,6 @@
       canvas.width = width;
       canvas.height = height;
       gl.viewport(0, 0, width, height);
-      gl.uniform2f(uniforms.resolution, width, height);
     }
     updateImageMapping(uniforms);
   }
