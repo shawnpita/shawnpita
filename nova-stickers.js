@@ -9,10 +9,10 @@
 
   // Each sticker gets a distinct route, but all routes terminate at a live DOM anchor.
   const MOTION = {
-    wife:     { startX: 1.18, startY: -.22, c1x: .98, c1y: -.08, c2x: .72, c2y: -.30, loops: 1.12, orbitX: .12, orbitY: .075, direction: 1, rotation: 28, phase: .35 },
-    gemini:   { startX: 1.22, startY: .25,  c1x: .88, c1y: .52,  c2x: -.45,c2y: -.25, loops: 1.55, orbitX: .17, orbitY: .11, direction: -1,rotation: -26,phase: 1.65 },
-    "web-card": { startX: 1.16,startY: .72,  c1x: .82, c1y: .30,  c2x: .72, c2y: .38,  loops: 1.25, orbitX: .13, orbitY: .08, direction: 1, rotation: 30, phase: 3.2 },
-    explore:  { startX: 1.20, startY: 1.08, c1x: .88, c1y: 1.18, c2x: .46, c2y: .70,  loops: 1.15, orbitX: .10, orbitY: .07, direction: -1,rotation: -30,phase: 4.75 }
+    wife:     { startX: 1.14, startY: -.18, c1x: .92, c1y: -.08, c2x: .64, c2y: -.24, loops: 1.28, orbitX: .13, orbitY: .085, direction: 1, rotation: 34, phase: .35 },
+    gemini:   { startX: -.16, startY: .34, c1x: .18, c1y: .10, c2x: -.34,c2y: -.22, loops: 1.58, orbitX: .17, orbitY: .11, direction: -1,rotation: -32,phase: 1.65 },
+    "web-card": { startX: 1.18,startY: .74, c1x: .86, c1y: .38, c2x: .68, c2y: .30, loops: 1.34, orbitX: .14, orbitY: .09, direction: 1, rotation: 32, phase: 3.2 },
+    explore:  { startX: -.12, startY: 1.08, c1x: .24, c1y: 1.16, c2x: .42, c2y: .72, loops: 1.22, orbitX: .11, orbitY: .08, direction: -1,rotation: -30,phase: 4.75 }
   };
 
   const cubicBezier = (a, b, c, d, t) => {
@@ -83,9 +83,19 @@
       if (x + size * .5 > stageRect.width - 10) x = rect.left - size * .38;
     }
 
+    // The card grid intentionally extends beyond the Nova panel on desktop.
+    // Clamp against the viewport, not the narrower stage, so stickers can sit beside
+    // their real targets without being shoved back toward the centre of the panel.
+    const minX = size * .5 + 8 - stageRect.left;
+    const maxX = (window.innerWidth || document.documentElement.clientWidth || 1) -
+      stageRect.left - size * .5 - 8;
+    const safeMinX = Math.min(minX, maxX);
+    const safeMaxX = Math.max(minX, maxX);
+    const maxY = Math.max(size * .5 + 8, stageRect.height - size * .5 - 8);
+
     return {
-      x: clamp(x, size * .5 + 8, stageRect.width - size * .5 - 8),
-      y: clamp(y, size * .5 + 8, stageRect.height - size * .5 - 8),
+      x: clamp(x, safeMinX, safeMaxX),
+      y: clamp(y, size * .5 + 8, maxY),
       size
     };
   };
@@ -111,13 +121,14 @@
     let frame = 0;
     let visible = false;
     let hasEntered = false;
+    let entranceStartedAt = 0;
+    let entranceElapsed = 0;
     let destroyed = false;
     let lastScrollY = window.scrollY || 0;
     let resizeObserver = null;
     const mobileQuery = window.matchMedia("(max-width: 900px)");
     let mobile = mobileQuery.matches;
-    const startTime = performance.now();
-    const entranceDuration = mobile ? 1550 : 1750;
+    const entranceDuration = () => mobile ? 1550 : 1800;
 
     const paint = (now = performance.now()) => {
       frame = 0;
@@ -182,10 +193,17 @@
         sticker.style.setProperty("--sticker-scale", scale.toFixed(3));
         sticker.style.setProperty("--sticker-opacity", opacity.toFixed(3));
 
-        if (hasEntered && Math.abs(scrollDelta) > 3 && intersection > .05) {
+        if (hasEntered && entranceRaw >= 1 && Math.abs(scrollDelta) > 3 && intersection > .05) {
           sticker.classList.add("is-scroll-wiggling");
         }
       });
+
+      // Keep painting only for the short entrance sequence. Once each sticker
+      // has landed, scrolling and resizing are the only things that trigger updates.
+      if (!prefersReducedMotion.matches && visible && entranceRaw < 1 &&
+          document.visibilityState !== "hidden" && !destroyed) {
+        frame = requestAnimationFrame(paint);
+      }
     };
 
     const schedule = () => {
@@ -195,7 +213,23 @@
 
     const onVisibility = (entries) => {
       const entry = entries[0];
-      visible = !!entry && entry.isIntersecting;
+      const nextVisible = !!entry && entry.isIntersecting;
+
+      if (nextVisible && !visible) {
+        if (!hasEntered) {
+          hasEntered = true;
+          entranceStartedAt = performance.now();
+        } else if (entranceElapsed < entranceDuration()) {
+          entranceStartedAt = performance.now();
+        }
+      } else if (!nextVisible && visible) {
+        if (entranceStartedAt) {
+          entranceElapsed += performance.now() - entranceStartedAt;
+          entranceStartedAt = 0;
+        }
+      }
+
+      visible = nextVisible;
       if (visible) {
         schedule();
       } else if (frame) {
@@ -207,8 +241,13 @@
     const observer = "IntersectionObserver" in window
       ? new IntersectionObserver(onVisibility, { root: null, rootMargin: "12% 0px 12% 0px", threshold: 0 })
       : null;
-    if (observer) observer.observe(block);
-    else visible = true;
+    if (observer) {
+      observer.observe(block);
+    } else {
+      visible = true;
+      hasEntered = true;
+      entranceStartedAt = performance.now();
+    }
 
     const onResize = () => {
       mobile = mobileQuery.matches;
@@ -231,7 +270,7 @@
       window.removeEventListener("resize", onResize);
       window.removeEventListener("orientationchange", onResize);
       document.removeEventListener("visibilitychange", onDocumentVisibility);
-      document.removeEventListener("sp:before-page-swap", onPageSwap);
+      window.removeEventListener("sp:before-page-swap", onPageSwap);
       
       if (stage.parentElement !== block) block.appendChild(stage);
       stage.classList.remove("is-scroll-driven");
@@ -272,7 +311,7 @@
     window.addEventListener("resize", onResize, { passive: true });
     window.addEventListener("orientationchange", onResize, { passive: true });
     document.addEventListener("visibilitychange", onDocumentVisibility);
-    document.addEventListener("sp:before-page-swap", onPageSwap);
+    window.addEventListener("sp:before-page-swap", onPageSwap);
 
     if ("ResizeObserver" in window) {
       resizeObserver = new ResizeObserver(schedule);
@@ -287,14 +326,6 @@
     });
 
     schedule();
-    // A fresh initial paint handles direct loads that start with the section already visible.
-    requestAnimationFrame(() => {
-      if (!observer) schedule();
-      else if (block.getBoundingClientRect().top < window.innerHeight) {
-        visible = true;
-        schedule();
-      }
-    });
   };
 
   const boot = () => {
@@ -307,5 +338,5 @@
     boot();
   }
 
-  document.addEventListener("sp:after-page-swap", boot);
+  window.addEventListener("sp:after-page-swap", boot);
 })();
