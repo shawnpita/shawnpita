@@ -3889,7 +3889,6 @@ body.sp-page-body[data-page="explore"] .sp-explore-section {
   }
 
   .sp-explore-spray img,
-  .sp-explore-spray::before,
   .sp-explore-spray::after {
     transition: none !important;
     animation: none !important;
