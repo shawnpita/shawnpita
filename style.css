@@ -6462,8 +6462,8 @@ body#top[data-page="home"] .ca-archive-widget::after {
   /* Floating icon stage can extend beyond the card instead of being clipped. */
   #carouselWrapper-MDDR > main > article .article-icons-MDDR {
     position: absolute;
-    z-index: 9;
-    inset: -7% -7%;
+    z-index: 1;
+    inset: -4% -4%;
     display: block;
     overflow: visible;
     opacity: 1;
@@ -6503,12 +6503,12 @@ body#top[data-page="home"] .ca-archive-widget::after {
 
   /* Positions are distributed around the card; the paths below move them
      in both axes so they do not remain attached to the left/right rails. */
-  #carouselWrapper-MDDR > main > article .service-float-MDDR:nth-child(1) { left: 2%; top: 24%; }
-  #carouselWrapper-MDDR > main > article .service-float-MDDR:nth-child(2) { left: 86%; top: 17%; }
-  #carouselWrapper-MDDR > main > article .service-float-MDDR:nth-child(3) { left: 9%; top: 68%; }
-  #carouselWrapper-MDDR > main > article .service-float-MDDR:nth-child(4) { left: 84%; top: 73%; }
-  #carouselWrapper-MDDR > main > article .service-float-MDDR:nth-child(5) { left: 37%; top: 1%; }
-  #carouselWrapper-MDDR > main > article .service-float-MDDR:nth-child(6) { left: 59%; top: 94%; }
+  #carouselWrapper-MDDR > main > article .service-float-MDDR:nth-child(1) { left: 17%; top: 17%; }
+  #carouselWrapper-MDDR > main > article .service-float-MDDR:nth-child(2) { left: 74%; top: 12%; }
+  #carouselWrapper-MDDR > main > article .service-float-MDDR:nth-child(3) { left: 28%; top: 57%; }
+  #carouselWrapper-MDDR > main > article .service-float-MDDR:nth-child(4) { left: 74%; top: 67%; }
+  #carouselWrapper-MDDR > main > article .service-float-MDDR:nth-child(5) { left: 45%; top: 2%; }
+  #carouselWrapper-MDDR > main > article .service-float-MDDR:nth-child(6) { left: 58%; top: 90%; }
 
   #carouselWrapper-MDDR > main > article[data-index][data-status="active"] .service-float-MDDR:nth-child(1) {
     animation: spMobileFloatOne 9.2s ease-in-out infinite !important;
