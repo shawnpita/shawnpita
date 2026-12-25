@@ -107,10 +107,26 @@
       revealItems.forEach(item => revealObserver.observe(item));
     }
 
+    // The Explore spray can enters only after the hero has moved upward a little.
+    const exploreHero = root.querySelector(".sp-page-hero--explore");
+    const sprayCan = root.querySelector(".sp-explore-spray");
+    let sprayScrollHandler = null;
+    if (exploreHero && sprayCan) {
+      const sprayTriggerDistance = 76;
+      sprayScrollHandler = () => {
+        if (exploreHero.getBoundingClientRect().top > -sprayTriggerDistance) return;
+        sprayCan.classList.add("is-entered");
+        window.removeEventListener("scroll", sprayScrollHandler);
+        sprayScrollHandler = null;
+      };
+      window.addEventListener("scroll", sprayScrollHandler, { passive: true });
+    }
+
     window.__spPageFeatureCleanup = () => {
       window.removeEventListener("scroll", updateProgress);
       window.removeEventListener("resize", updateProgress);
       if (revealObserver) revealObserver.disconnect();
+      if (sprayScrollHandler) window.removeEventListener("scroll", sprayScrollHandler);
     };
   }
 
