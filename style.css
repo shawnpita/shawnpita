@@ -727,12 +727,20 @@ header .footer-wave {
 
 
 @media screen and (max-width: 768px) {
-  .listar-feature-items {
-    flex-wrap: wrap; /* allow stacking on very small screens if needed */
+  /* Keep the three "What I do" cards in a true vertical stack on mobile. */
+  .pset .listar-feature-items {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch;
   }
-  .listar-feature-item-wrapper {
+
+  .pset .listar-feature-item-wrapper {
+    flex: 0 0 100%;
+    width: 100%;
     max-width: 100%;
-    margin-bottom: 20px;
+    margin: 0 0 20px;
+    box-sizing: border-box;
   }
 }
 
