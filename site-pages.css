@@ -3737,7 +3737,7 @@ body.sp-page-body[data-page="explore"] .sp-explore-section {
   width: clamp(185px, 19vw, 260px);
   aspect-ratio: 355 / 600;
   opacity: 0;
-  transform: translate3d(88px, 105px, 0) rotate(9deg) scale(.84);
+  transform: translate3d(88px, 105px, 0) rotate(6deg) scale(.84);
   transform-origin: 50% 80%;
   pointer-events: auto;
   isolation: isolate;
@@ -3758,7 +3758,6 @@ body.sp-page-body[data-page="explore"] .sp-explore-section {
   transition: filter .45s ease, transform .45s cubic-bezier(.2,.7,.2,1);
 }
 
-.sp-explore-spray::before,
 .sp-explore-spray::after {
   content: "";
   position: absolute;
@@ -3775,19 +3774,6 @@ body.sp-page-body[data-page="explore"] .sp-explore-section {
   mask-position: center;
   -webkit-mask-size: contain;
   mask-size: contain;
-}
-
-.sp-explore-spray::before {
-  background:
-    repeating-linear-gradient(
-      118deg,
-      transparent 0 10px,
-      rgba(255,224,120,.08) 11px,
-      rgba(255,236,164,.86) 12px,
-      rgba(255,174,52,.18) 14px,
-      transparent 16px 26px
-    );
-  mix-blend-mode: screen;
 }
 
 .sp-explore-spray::after {
@@ -3808,17 +3794,17 @@ body.sp-page-body[data-page="explore"] .sp-explore-section {
 @keyframes sp-explore-spray-arrive {
   0% {
     opacity: 0;
-    transform: translate3d(88px,105px,0) rotate(9deg) scale(.84);
+    transform: translate3d(88px,105px,0) rotate(6deg) scale(.84);
     filter: drop-shadow(0 8px 9px rgba(0,0,0,.08));
   }
   68% {
     opacity: 1;
-    transform: translate3d(-7px,-9px,0) rotate(-2.5deg) scale(1.025);
+    transform: translate3d(-7px,-9px,0) rotate(-7deg) scale(1.025);
     filter: drop-shadow(0 25px 28px rgba(0,0,0,.27));
   }
   100% {
     opacity: 1;
-    transform: translate3d(0,0,0) rotate(0) scale(1);
+    transform: translate3d(0,0,0) rotate(-5deg) scale(1);
     filter: drop-shadow(0 22px 24px rgba(0,0,0,.24));
   }
 }
@@ -3832,20 +3818,10 @@ body.sp-page-body[data-page="explore"] .sp-explore-section {
       drop-shadow(0 0 42px rgba(255,153,31,.46));
   }
 
-  .sp-explore-spray:hover::before {
-    opacity: .92;
-    animation: sp-explore-spray-pattern 1.65s linear infinite;
-  }
-
   .sp-explore-spray:hover::after {
     opacity: .88;
     animation: sp-explore-spray-pulse 2.8s ease-in-out infinite;
   }
-}
-
-@keyframes sp-explore-spray-pattern {
-  from { background-position: 0 0; }
-  to { background-position: 54px -34px; }
 }
 
 @keyframes sp-explore-spray-pulse {
