@@ -3696,44 +3696,18 @@ body.sp-page-body[data-page="download"] .sp-nav-brand:focus-visible {
 /* Signature seam — the same animated layered wave used at the hero edge. */
 .sp-site-footer--home .sp-footer-signature > .sp-footer-wave-canvas {
   position: absolute;
-  top: -60px;
+  top: 0;
   left: 0;
   z-index: 0;
   display: block;
   width: 100%;
-  height: 280px;
-  overflow: hidden;
+  height: 116px;
+  overflow: visible;
   pointer-events: none;
-  transform: scaleY(.5);
-  transform-origin: top center;
 }
 
 @media (max-width: 720px) {
   .sp-site-footer--home .sp-footer-signature > .sp-footer-wave-canvas {
-    top: -50px;
-    height: 260px;
-  }
-}
-
-/* Final seam correction: meet the footer edge and keep the signature compact. */
-.sp-site-footer--home .sp-footer-signature {
-  min-height: clamp(205px, 20vw, 280px);
-  padding: clamp(16px, 2.2vw, 28px) 0 14px;
-}
-
-.sp-site-footer--home .sp-footer-signature > .sp-footer-wave-canvas {
-  top: -70px;
-  clip-path: inset(0 0 128px 0);
-}
-
-@media (max-width: 720px) {
-  .sp-site-footer--home .sp-footer-signature {
-    min-height: 150px;
-    padding: 14px 22px 10px;
-  }
-
-  .sp-site-footer--home .sp-footer-signature > .sp-footer-wave-canvas {
-    top: -65px;
-    clip-path: inset(0 0 118px 0);
+    height: 108px;
   }
 }
