@@ -3714,3 +3714,26 @@ body.sp-page-body[data-page="download"] .sp-nav-brand:focus-visible {
     height: 260px;
   }
 }
+
+/* Final seam correction: meet the footer edge and keep the signature compact. */
+.sp-site-footer--home .sp-footer-signature {
+  min-height: clamp(205px, 20vw, 280px);
+  padding: clamp(16px, 2.2vw, 28px) 0 14px;
+}
+
+.sp-site-footer--home .sp-footer-signature > .sp-footer-wave-canvas {
+  top: -70px;
+  clip-path: inset(0 0 128px 0);
+}
+
+@media (max-width: 720px) {
+  .sp-site-footer--home .sp-footer-signature {
+    min-height: 150px;
+    padding: 14px 22px 10px;
+  }
+
+  .sp-site-footer--home .sp-footer-signature > .sp-footer-wave-canvas {
+    top: -65px;
+    clip-path: inset(0 0 118px 0);
+  }
+}
