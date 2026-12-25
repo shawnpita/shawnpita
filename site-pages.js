@@ -225,7 +225,16 @@
     const key = routeKey(url);
     const oldKey = activeKey;
     const outgoingScrollY = window.scrollY;
-    if (activeEntry) activeEntry.scrollY = outgoingScrollY;
+    if (activeEntry) {
+      activeEntry.scrollY = outgoingScrollY;
+      // Returning to an inner page after reaching its footer starts at the
+      // top; pages not yet completed retain their exact in-session position.
+      if (activeEntry.page !== "home" && activeEntry.root) {
+        const pageBottom = Math.max(0,
+          activeEntry.root.scrollHeight - window.innerHeight);
+        activeEntry.completed = outgoingScrollY >= Math.max(0, pageBottom - 8);
+      }
+    }
 
     // Same-page links can scroll without destroying the current DOM.
     if (key === oldKey) {
@@ -242,9 +251,11 @@
       const nextEntry = await loadEntry(url, key, sequence);
       if (sequence !== navigationSequence) return true;
 
-      const destinationScrollY = Number.isFinite(nextEntry.scrollY)
-        ? nextEntry.scrollY
-        : outgoingScrollY;
+      // Home always preserves its position. Inner pages that were left
+      // at the bottom are considered complete and reopen at the top.
+      const destinationScrollY = nextEntry.page !== "home" && nextEntry.completed
+        ? 0
+        : (Number.isFinite(nextEntry.scrollY) ? nextEntry.scrollY : 0);
       nextEntry.scrollY = destinationScrollY;
 
       pageCache.set(oldKey, activeEntry);
