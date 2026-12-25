@@ -3692,3 +3692,22 @@ body.sp-page-body[data-page="download"] .sp-nav-brand:focus-visible {
     transparent 32%
   );
 }
+
+/* Signature seam — the same animated layered wave used at the hero edge. */
+.sp-site-footer--home .sp-footer-signature > .sp-footer-wave-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  display: block;
+  width: 100%;
+  height: 116px;
+  overflow: visible;
+  pointer-events: none;
+}
+
+@media (max-width: 720px) {
+  .sp-site-footer--home .sp-footer-signature > .sp-footer-wave-canvas {
+    height: 108px;
+  }
+}
