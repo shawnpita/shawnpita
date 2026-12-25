@@ -124,9 +124,7 @@
     if (signatureWaveCanvas && signatureWaveCtx && signature) {
       const signatureRect = signature.getBoundingClientRect();
       signatureWaveWidth = Math.max(1, signatureRect.width);
-      // Use the untransformed canvas height; CSS compresses the full wave band
-      // into the seam while retaining the reference's original path amplitudes.
-      signatureWaveHeight = Math.max(1, signatureWaveCanvas.offsetHeight || 280);
+      signatureWaveHeight = Math.max(1, signatureWaveCanvas.getBoundingClientRect().height || 116);
       const signatureDpr = Math.min(window.devicePixelRatio || 1, 1.6);
       signatureWaveCanvas.width = Math.round(signatureWaveWidth * signatureDpr);
       signatureWaveCanvas.height = Math.round(signatureWaveHeight * signatureDpr);
@@ -307,79 +305,53 @@
     const signatureCtx = signatureWaveCtx;
     const waveWidth = signatureWaveWidth;
     const waveHeight = signatureWaveHeight;
-    const pathCounts = 13;
-    const pathPoints = 15;
-    const strokeWidth = 2;
-    const strokeColor = "#7aa4c3";
-    const speed = 1.6;
-    const offset = 7;
-    const delay = 0.9;
-    const frequency = [0, -30, 50, -50, -35, 35, 0, -30, 50, -50, -35, 35, -30, 50, -50];
-    const horizon = waveHeight / 2;
-    const samplePoints = [];
+    const lineCount = 13;
+    const waveSpeed = 0.24;
+    const topY = waveHeight * 0.33;
+    const sampleStep = Math.max(8, Math.min(16, waveWidth / 90));
 
-    // Match the reference's staggered point motion: every point has its own
-    // phase, while each of the 13 paths receives the same 7px layer offset.
-    for (let pathIndex = 0; pathIndex < pathCounts; pathIndex += 1) {
-      const points = [];
-      for (let pointIndex = 0; pointIndex < pathPoints; pointIndex += 1) {
-        const value = (pointIndex % 2) ? -1 : 1;
-        const x = -10 + ((waveWidth + 20) / (pathPoints - 1)) * pointIndex;
-        const y = horizon + Math.sin((time + pointIndex * delay) * speed)
-          * (frequency[pointIndex] * value + pathIndex * offset * value);
-        points.push({ x, y });
-      }
-      samplePoints.push(points);
-    }
+    const waveY = (x, index) => {
+      const progress = waveWidth > 0 ? x / waveWidth : 0;
+      const phase = index * 0.24;
+      const drift = time * waveSpeed;
+      const amplitude = 11 + index * 0.12;
 
-    // Paper.js smooth paths translated to cubic canvas curves.
-    const traceSmoothPath = (points, startNewPath = true) => {
-      if (!points.length) return;
-      if (startNewPath) signatureCtx.moveTo(points[0].x, points[0].y);
-      for (let index = 0; index < points.length - 1; index += 1) {
-        const previous = points[Math.max(0, index - 1)];
-        const current = points[index];
-        const next = points[index + 1];
-        const following = points[Math.min(points.length - 1, index + 2)];
-        const controlOneX = current.x + (next.x - previous.x) / 6;
-        const controlOneY = current.y + (next.y - previous.y) / 6;
-        const controlTwoX = next.x - (following.x - current.x) / 6;
-        const controlTwoY = next.y - (following.y - current.y) / 6;
-        signatureCtx.bezierCurveTo(
-          controlOneX, controlOneY,
-          controlTwoX, controlTwoY,
-          next.x, next.y
-        );
-      }
+      return topY + index * 4.55
+        + Math.sin(progress * Math.PI * 3.6 + drift + phase) * amplitude
+        + Math.sin(progress * Math.PI * 7.2 - drift * 0.62 + phase * 1.35) * 3.1;
     };
 
     signatureCtx.clearRect(0, 0, waveWidth, waveHeight);
     signatureCtx.save();
-    signatureCtx.lineCap = "round";
-    signatureCtx.lineJoin = "round";
 
-    // Footer green follows the first smooth contour; the signature photo
-    // remains visible immediately below its moving edge.
+    // The footer-green field fills above the contour, revealing the photo below.
     signatureCtx.beginPath();
     signatureCtx.moveTo(0, 0);
     signatureCtx.lineTo(waveWidth, 0);
-    const firstContour = samplePoints[0].slice().reverse();
-    signatureCtx.lineTo(firstContour[0].x, firstContour[0].y);
-    traceSmoothPath(firstContour, false);
+    signatureCtx.lineTo(waveWidth, waveY(waveWidth, 0));
+    for (let x = waveWidth - sampleStep; x > 0; x -= sampleStep) {
+      signatureCtx.lineTo(x, waveY(x, 0));
+    }
+    signatureCtx.lineTo(0, waveY(0, 0));
     signatureCtx.closePath();
     signatureCtx.fillStyle = "#121a13";
     signatureCtx.fill();
 
-    // Thirteen individually moving contours reproduce the supplied motion.
-    for (let index = 0; index < pathCounts; index += 1) {
+    // Match the hero's thirteen fine, animated contour lines and muted palette.
+    for (let index = 0; index < lineCount; index += 1) {
       signatureCtx.beginPath();
-      traceSmoothPath(samplePoints[index]);
+      signatureCtx.moveTo(0, waveY(0, index));
+      for (let x = sampleStep; x < waveWidth; x += sampleStep) {
+        signatureCtx.lineTo(x, waveY(x, index));
+      }
+      signatureCtx.lineTo(waveWidth, waveY(waveWidth, index));
       signatureCtx.strokeStyle = index === 0
         ? "rgba(240, 239, 232, 0.34)"
         : (index % 3 === 0
-          ? "rgba(197, 223, 139, 0.22)"
-          : "rgba(240, 239, 232, 0.13)");
-      signatureCtx.lineWidth = index === 0 ? strokeWidth : 0.85;
+          ? "rgba(197, 223, 139, 0.13)"
+          : "rgba(240, 239, 232, 0.085)");
+      signatureCtx.lineWidth = index === 0 ? 1.35 : 0.8;
+      signatureCtx.lineCap = "round";
       signatureCtx.stroke();
     }
 
