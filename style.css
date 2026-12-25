@@ -6048,55 +6048,58 @@ body#top[data-page="home"] .nova-sticker--visual-studio {
   --nova-entry-lift: 2.2;
 }
 
-/* Open the booklet toward its free left-hand space. Move the whole
-   booklet wrapper left only while open; the phone stays in place and
-   the booklet never expands across it. The existing page-turn motion
-   remains inside the book. */
-body#top[data-page="home"] .showcase > .reveal--booklet:has(.book:hover),
-body#top[data-page="home"] .showcase > .reveal--booklet:has(.book:focus-within) {
-  transform: translateX(clamp(-92px, -6.2vw, -34px));
-  z-index: 4;
+/* Keep the booklet's original page structure intact. The cover turns on
+   its hinge, while the complete book tilts and shifts slightly left on click. */
+body#top[data-page="home"] .book.book-is-open,
+body#top[data-page="home"] .book.book-auto-open {
+  transform: translate3d(-32px, 0, 0) rotateZ(-2deg);
+}
+body#top[data-page="home"] .book:hover .book-cover,
+body#top[data-page="home"] .book:focus-within .book-cover,
+body#top[data-page="home"] .book.book-is-open .book-cover,
+body#top[data-page="home"] .book.book-auto-open .book-cover {
+  transform: translateZ(40px) rotateY(-130deg) translateX(-20px);
 }
 body#top[data-page="home"] .book:hover .book-main,
-body#top[data-page="home"] .book:focus-within .book-main {
-  transform: translateZ(20px) rotateY(-15deg) translateX(-104px);
+body#top[data-page="home"] .book:focus-within .book-main,
+body#top[data-page="home"] .book.book-is-open .book-main,
+body#top[data-page="home"] .book.book-auto-open .book-main {
+  transform: translateZ(20px) rotateY(-8deg) translateX(0);
 }
 body#top[data-page="home"] .book:hover .book-inside,
-body#top[data-page="home"] .book:focus-within .book-inside {
-  transform: translateZ(0) translateX(0);
-}
-body#top[data-page="home"] .book:hover,
-body#top[data-page="home"] .book:focus-within {
-  transform: rotateZ(-1deg);
+body#top[data-page="home"] .book:focus-within .book-inside,
+body#top[data-page="home"] .book.book-is-open .book-inside,
+body#top[data-page="home"] .book.book-auto-open .book-inside {
+  transform: translateZ(0) translateX(-10px);
 }
 @media (max-width: 900px) {
-  body#top[data-page="home"] .showcase > .reveal--booklet:has(.book:hover),
-  body#top[data-page="home"] .showcase > .reveal--booklet:has(.book:focus-within) {
-    transform: translateX(clamp(-46px, -7vw, -22px));
+  body#top[data-page="home"] .book.book-is-open,
+  body#top[data-page="home"] .book.book-auto-open {
+    transform: translate3d(-18px, 0, 0) rotateZ(-1.8deg);
   }
   body#top[data-page="home"] .book:hover .book-main,
-  body#top[data-page="home"] .book:focus-within .book-main {
-    transform: translateZ(15px) rotateY(-12deg) translateX(-78px);
+  body#top[data-page="home"] .book:focus-within .book-main,
+  body#top[data-page="home"] .book.book-is-open .book-main,
+  body#top[data-page="home"] .book.book-auto-open .book-main {
+    transform: translateZ(15px) rotateY(-7deg) translateX(0);
   }
 }
 @media (max-width: 600px) {
-  body#top[data-page="home"] .showcase > .reveal--booklet:has(.book:hover),
-  body#top[data-page="home"] .showcase > .reveal--booklet:has(.book:focus-within) {
-    transform: translateX(-12px);
+  body#top[data-page="home"] .book.book-is-open,
+  body#top[data-page="home"] .book.book-auto-open {
+    transform: translate3d(-11px, 0, 0) rotateZ(-1.6deg);
   }
   body#top[data-page="home"] .book:hover .book-main,
-  body#top[data-page="home"] .book:focus-within .book-main {
-    transform: translateZ(10px) rotateY(-10deg) translateX(-62px);
+  body#top[data-page="home"] .book:focus-within .book-main,
+  body#top[data-page="home"] .book.book-is-open .book-main,
+  body#top[data-page="home"] .book.book-auto-open .book-main {
+    transform: translateZ(10px) rotateY(-6deg) translateX(0);
   }
 }
 @media (max-width: 400px) {
-  body#top[data-page="home"] .showcase > .reveal--booklet:has(.book:hover),
-  body#top[data-page="home"] .showcase > .reveal--booklet:has(.book:focus-within) {
-    transform: translateX(-6px);
-  }
-  body#top[data-page="home"] .book:hover .book-main,
-  body#top[data-page="home"] .book:focus-within .book-main {
-    transform: translateZ(8px) rotateY(-8deg) translateX(-52px);
+  body#top[data-page="home"] .book.book-is-open,
+  body#top[data-page="home"] .book.book-auto-open {
+    transform: translate3d(-7px, 0, 0) rotateZ(-1.4deg);
   }
 }
 
@@ -6168,59 +6171,33 @@ body#top[data-page="home"] .showcase .glow-btn::after {
   }
 }
 
-/* Blend the bottom of the archive into the signature/footer surface.
-   This is a soft veil, not a dark overlay; the same gradient runs on
-   desktop and mobile so the transition does not break at phone widths. */
-body#top[data-page="home"] .sp-archive-footer-shell {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  background: #10130f;
-}
-body#top[data-page="home"] .ca-archive-widget {
-  position: relative;
-  z-index: 1;
-  margin-bottom: 0;
-}
+/* Fade only the cassette's lower edge into the footer's existing
+   theme surface. The footer and its content remain untouched. */
 body#top[data-page="home"] .ca-archive-widget::after {
   content: "";
   position: absolute;
-  z-index: 5;
+  z-index: 6;
   pointer-events: none;
   left: 0;
   right: 0;
-  bottom: -1px;
-  height: clamp(170px, 24vw, 300px);
+  bottom: 0;
+  height: clamp(170px, 22vw, 260px);
   background: linear-gradient(
     to bottom,
-    rgba(16,19,15,0) 0%,
-    rgba(16,19,15,.10) 28%,
-    rgba(16,19,15,.48) 66%,
-    #10130f 100%
+    rgba(0,0,0,0) 0%,
+    color-mix(in srgb, var(--sp-home-footer-bg, #1a1a1c) 18%, transparent) 28%,
+    color-mix(in srgb, var(--sp-home-footer-bg, #1a1a1c) 62%, transparent) 68%,
+    var(--sp-home-footer-bg, #1a1a1c) 100%
   );
-}
-body#top[data-page="home"] .sp-site-footer--home {
-  position: relative;
-  z-index: 2;
-  margin-top: -1px;
-  background: #10130f;
-  box-shadow: none;
-}
-body#top[data-page="home"] .sp-site-footer--home .sp-footer-signature {
-  background: #10130f;
 }
 @media (max-width: 720px) {
   body#top[data-page="home"] .ca-archive-widget::after {
-    height: 190px;
-    background: linear-gradient(
-      to bottom,
-      rgba(16,19,15,0) 0%,
-      rgba(16,19,15,.12) 24%,
-      rgba(16,19,15,.5) 64%,
-      #10130f 100%
-    );
+    height: clamp(150px, 26vh, 205px);
   }
-  body#top[data-page="home"] .sp-site-footer--home {
-    padding-top: 0;
+  body#top[data-page="home"] .ca-archive-info,
+  body#top[data-page="home"] .ca-archive-review,
+  body#top[data-page="home"] .ca-archive-index,
+  body#top[data-page="home"] .ca-archive-hud {
+    z-index: 8;
   }
 }
