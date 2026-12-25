@@ -6320,7 +6320,7 @@ body#top[data-page="home"] .ca-archive-widget::after {
   }
 
   /* The title becomes a soft glass strip over the lower image. */
-  #carouselWrapper-MDDR > main > article .article-title-section-MDDR {
+  #carouselWrapper-MDDR > main > article[data-index] .article-title-section-MDDR {
     position: relative;
     z-index: 2;
     grid-area: title;
@@ -6424,7 +6424,7 @@ body#top[data-page="home"] .ca-archive-widget::after {
   }
 
   /* Compact glass navigation, still retaining both working controls. */
-  #carouselWrapper-MDDR > main > article .article-nav-section-MDDR {
+  #carouselWrapper-MDDR > main > article[data-index] .article-nav-section-MDDR {
     position: relative;
     z-index: 2;
     grid-area: navigation;
