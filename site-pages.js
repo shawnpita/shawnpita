@@ -163,6 +163,16 @@
     if (activeEntry) activeEntry.scrollY = window.scrollY;
   }, { passive: true });
 
+  function updateProgressForActivePage() {
+    const progress = activeEntry?.root?.querySelector(".sp-scroll-progress > span");
+    if (!progress) return;
+    const total = document.documentElement.scrollHeight - window.innerHeight;
+    const amount = total > 0
+      ? Math.min(100, Math.max(0, window.scrollY / total * 100))
+      : 0;
+    progress.style.width = amount + "%";
+  }
+
   function scrollToLocation(url, fallbackY = 0) {
     if (url.hash) {
       let id = url.hash.slice(1);
@@ -273,8 +283,16 @@
       if (addHistory) {
         history.pushState({ spPage: true }, "", url.href);
       }
-      try { sessionStorage.removeItem(scrollContinuityKey); } catch (_) {}
-      requestAnimationFrame(() => scrollToLocation(url, destinationScrollY));
+
+      // The browser may still be restoring an old native position while the
+      // cached page is being swapped. Apply the route's in-memory position
+      // only after the new document flow has had a frame to settle.
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          scrollToLocation(url, destinationScrollY);
+          updateProgressForActivePage();
+        });
+      });
       window.dispatchEvent(new CustomEvent("sp:after-page-swap", {
         detail: { page: activeEntry.page, url: url.href }
       }));
