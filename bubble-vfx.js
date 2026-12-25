@@ -51,6 +51,27 @@
     return;
   }
 
+  // Reuse the hero's layered canvas wave at the top of the signature photo.
+  // The fill stays inside the signature zone; it never covers footer content.
+  const signature = document.querySelector("body#top[data-page='home'] .sp-footer-signature");
+  let signatureWaveCanvas = null;
+  let signatureWaveCtx = null;
+  let signatureWaveWidth = 0;
+  let signatureWaveHeight = 0;
+
+  if (signature) {
+    signatureWaveCanvas = document.createElement("canvas");
+    signatureWaveCanvas.className = "sp-footer-wave-canvas";
+    signatureWaveCanvas.setAttribute("aria-hidden", "true");
+    signatureWaveCanvas.setAttribute("role", "presentation");
+    signature.insertBefore(signatureWaveCanvas, signature.firstChild);
+    signatureWaveCtx = signatureWaveCanvas.getContext("2d", { alpha: true, desynchronized: true });
+    if (!signatureWaveCtx) {
+      signatureWaveCanvas.remove();
+      signatureWaveCanvas = null;
+    }
+  }
+
   // Three quiet SVG ribbons move right while the primary canvas wave moves left.
   const flowSvg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
   flowSvg.classList.add("hero-flow-waves");
@@ -81,6 +102,8 @@
   let pointerX = 0;
   let pointerY = 0;
   let isVisible = true;
+  let heroIsVisible = true;
+  let signatureIsVisible = false;
   const startedAt = performance.now();
 
   function resizeCanvas() {
@@ -97,6 +120,17 @@
     });
     waveCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
     bubbleCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    if (signatureWaveCanvas && signatureWaveCtx && signature) {
+      const signatureRect = signature.getBoundingClientRect();
+      signatureWaveWidth = Math.max(1, signatureRect.width);
+      signatureWaveHeight = Math.max(1, signatureWaveCanvas.getBoundingClientRect().height || 116);
+      const signatureDpr = Math.min(window.devicePixelRatio || 1, 1.6);
+      signatureWaveCanvas.width = Math.round(signatureWaveWidth * signatureDpr);
+      signatureWaveCanvas.height = Math.round(signatureWaveHeight * signatureDpr);
+      signatureWaveCtx.setTransform(signatureDpr, 0, 0, signatureDpr, 0, 0);
+    }
+
     draw(performance.now(), true);
   }
 
@@ -265,6 +299,65 @@
     ctx.restore();
   }
 
+  function drawSignatureWave(time) {
+    if (!signatureWaveCtx || !signatureWaveWidth || !signatureWaveHeight) return;
+
+    const signatureCtx = signatureWaveCtx;
+    const waveWidth = signatureWaveWidth;
+    const waveHeight = signatureWaveHeight;
+    const lineCount = 13;
+    const waveSpeed = 0.24;
+    const topY = waveHeight * 0.33;
+    const sampleStep = Math.max(8, Math.min(16, waveWidth / 90));
+
+    const waveY = (x, index) => {
+      const progress = waveWidth > 0 ? x / waveWidth : 0;
+      const phase = index * 0.24;
+      const drift = time * waveSpeed;
+      const amplitude = 11 + index * 0.12;
+
+      return topY + index * 4.55
+        + Math.sin(progress * Math.PI * 3.6 + drift + phase) * amplitude
+        + Math.sin(progress * Math.PI * 7.2 - drift * 0.62 + phase * 1.35) * 3.1;
+    };
+
+    signatureCtx.clearRect(0, 0, waveWidth, waveHeight);
+    signatureCtx.save();
+
+    // The footer-green field fills above the contour, revealing the photo below.
+    signatureCtx.beginPath();
+    signatureCtx.moveTo(0, 0);
+    signatureCtx.lineTo(waveWidth, 0);
+    signatureCtx.lineTo(waveWidth, waveY(waveWidth, 0));
+    for (let x = waveWidth - sampleStep; x > 0; x -= sampleStep) {
+      signatureCtx.lineTo(x, waveY(x, 0));
+    }
+    signatureCtx.lineTo(0, waveY(0, 0));
+    signatureCtx.closePath();
+    signatureCtx.fillStyle = "#121a13";
+    signatureCtx.fill();
+
+    // Match the hero's thirteen fine, animated contour lines and muted palette.
+    for (let index = 0; index < lineCount; index += 1) {
+      signatureCtx.beginPath();
+      signatureCtx.moveTo(0, waveY(0, index));
+      for (let x = sampleStep; x < waveWidth; x += sampleStep) {
+        signatureCtx.lineTo(x, waveY(x, index));
+      }
+      signatureCtx.lineTo(waveWidth, waveY(waveWidth, index));
+      signatureCtx.strokeStyle = index === 0
+        ? "rgba(240, 239, 232, 0.34)"
+        : (index % 3 === 0
+          ? "rgba(197, 223, 139, 0.13)"
+          : "rgba(240, 239, 232, 0.085)");
+      signatureCtx.lineWidth = index === 0 ? 1.35 : 0.8;
+      signatureCtx.lineCap = "round";
+      signatureCtx.stroke();
+    }
+
+    signatureCtx.restore();
+  }
+
   function draw(now, immediate = false) {
     if (!width || !height) return;
     const time = (now - startedAt) / 1000;
@@ -275,6 +368,7 @@
     bubbleCtx.clearRect(0, 0, width, height + spill);
     ctx = waveCtx;
     drawHeroWave(time);
+    drawSignatureWave(time);
 
     pointerX += (pointerTargetX - pointerX) * 0.045;
     pointerY += (pointerTargetY - pointerY) * 0.045;
@@ -339,11 +433,16 @@
 
   if ("IntersectionObserver" in window) {
     const observer = new IntersectionObserver((entries) => {
-      isVisible = entries.some((entry) => entry.isIntersecting);
+      entries.forEach((entry) => {
+        if (entry.target === hero) heroIsVisible = entry.isIntersecting;
+        if (signature && entry.target === signature) signatureIsVisible = entry.isIntersecting;
+      });
+      isVisible = heroIsVisible || signatureIsVisible;
       if (isVisible) start();
       else stop();
     }, { rootMargin: "140px 0px" });
     observer.observe(hero);
+    if (signature) observer.observe(signature);
   }
 
   if ("ResizeObserver" in window) {
