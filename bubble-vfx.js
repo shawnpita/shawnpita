@@ -124,7 +124,9 @@
     if (signatureWaveCanvas && signatureWaveCtx && signature) {
       const signatureRect = signature.getBoundingClientRect();
       signatureWaveWidth = Math.max(1, signatureRect.width);
-      signatureWaveHeight = Math.max(1, signatureWaveCanvas.getBoundingClientRect().height || 116);
+      // Use the untransformed canvas height; CSS compresses the full wave band
+      // into the seam while retaining the reference's original path amplitudes.
+      signatureWaveHeight = Math.max(1, signatureWaveCanvas.offsetHeight || 280);
       const signatureDpr = Math.min(window.devicePixelRatio || 1, 1.6);
       signatureWaveCanvas.width = Math.round(signatureWaveWidth * signatureDpr);
       signatureWaveCanvas.height = Math.round(signatureWaveHeight * signatureDpr);
