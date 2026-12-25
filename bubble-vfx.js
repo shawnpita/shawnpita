@@ -331,9 +331,9 @@
     }
 
     // Paper.js smooth paths translated to cubic canvas curves.
-    const traceSmoothPath = (points) => {
+    const traceSmoothPath = (points, startNewPath = true) => {
       if (!points.length) return;
-      signatureCtx.moveTo(points[0].x, points[0].y);
+      if (startNewPath) signatureCtx.moveTo(points[0].x, points[0].y);
       for (let index = 0; index < points.length - 1; index += 1) {
         const previous = points[Math.max(0, index - 1)];
         const current = points[index];
@@ -361,7 +361,9 @@
     signatureCtx.beginPath();
     signatureCtx.moveTo(0, 0);
     signatureCtx.lineTo(waveWidth, 0);
-    traceSmoothPath(samplePoints[0].slice().reverse());
+    const firstContour = samplePoints[0].slice().reverse();
+    signatureCtx.lineTo(firstContour[0].x, firstContour[0].y);
+    traceSmoothPath(firstContour, false);
     signatureCtx.closePath();
     signatureCtx.fillStyle = "#121a13";
     signatureCtx.fill();
