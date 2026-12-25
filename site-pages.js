@@ -116,57 +116,9 @@
 
   initSitePageFeatures(document);
 
-  // Carry scroll position across native page loads (inner pages) and let the
-  // persistent Home router keep per-page positions while swapping page roots.
-  const scrollContinuityKey = "sp-scroll-continuity-v1";
-  const normalizeScrollPath = path =>
-    path.endsWith("/index.html") ? path.slice(0, -"index.html".length) : path;
-
-  function queueNativeScrollPosition(event) {
-    if (event.defaultPrevented || event.button !== 0 ||
-        event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    const anchor = event.target.closest && event.target.closest("a[href]");
-    if (!anchor || anchor.hasAttribute("download") ||
-        (anchor.target && anchor.target.toLowerCase() !== "_self")) return;
-
-    const destination = new URL(anchor.href, location.href);
-    if (destination.origin !== location.origin ||
-        destination.pathname === location.pathname ||
-        destination.hash) return;
-
-    try {
-      sessionStorage.setItem(scrollContinuityKey, JSON.stringify({
-        to: normalizeScrollPath(destination.pathname),
-        y: window.scrollY
-      }));
-    } catch (_) {}
-  }
-
-  document.addEventListener("click", queueNativeScrollPosition, true);
-
-  function restoreQueuedNativeScrollPosition() {
-    let pending = null;
-    try {
-      pending = JSON.parse(sessionStorage.getItem(scrollContinuityKey) || "null");
-    } catch (_) {}
-    if (!pending) return;
-
-    try { sessionStorage.removeItem(scrollContinuityKey); } catch (_) {}
-    if (pending.to !== normalizeScrollPath(location.pathname) || location.hash ||
-        !Number.isFinite(pending.y)) return;
-
-    const restore = () => {
-      requestAnimationFrame(() => requestAnimationFrame(() => {
-        const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-        window.scrollTo({ top: Math.min(pending.y, maxScroll), left: 0, behavior: "auto" });
-      }));
-    };
-
-    if (document.readyState === "complete") restore();
-    else window.addEventListener("load", restore, { once: true });
-  }
-
-  restoreQueuedNativeScrollPosition();
+  // Scroll positions are intentionally in-memory only: a reload keeps the
+  // browser's current position, while closing the tab/session clears every
+  // remembered route position. The persistent Home router owns SPA swaps.
 
   // Full document navigation destroys browser audio. Keep the homepage DOM
   // and its cassette runtime alive, replacing only the visible page content.
